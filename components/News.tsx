@@ -15,7 +15,7 @@ const News: React.FC = () => {
           <SectionHeading
             eyebrow="NEWS"
             title="お知らせ"
-            lead="事業内容の更新や外部メディア掲載をお知らせします。"
+            lead="事業内容の更新や、外部メディアへの掲載をお知らせします。"
           />
 
           <ul className="divide-y divide-slate-200 border-y border-slate-300">

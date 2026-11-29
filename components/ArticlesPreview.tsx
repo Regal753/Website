@@ -16,7 +16,7 @@ const ArticlesPreview: React.FC = () => {
           id="articles-preview-title"
           eyebrow="ARTICLES"
           title="記事"
-          lead="BGMの権利やYouTube運用で、実際に確認していることをまとめています。"
+          lead="BGMの権利やYouTube運用について、実務で気をつけていることを書いています。"
         />
         <ArticleList items={articles.slice(0, 3)} />
         {articles.length > 3 ? (
