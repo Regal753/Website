@@ -42,7 +42,7 @@ const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const AUTORESPONSE_MESSAGE =
   'お問い合わせありがとうございます。内容を確認のうえ、原則1営業日以内にご連絡いたします。';
 const GENERIC_SUBMIT_ERROR =
-  'サイト内フォームから送信できませんでした。入力内容を残したまま、下のメール導線またはGoogleフォームをご利用ください。';
+  'このフォームからは送信できませんでした。入力した内容は消えていません。下のボタンから、メールかGoogleフォームでお送りください。';
 const DEFAULT_CONTACT_ENDPOINT = 'https://contact-api.regalocom.net';
 const CONFIGURED_CONTACT_ENDPOINT = (
   import.meta.env.VITE_CONTACT_ENDPOINT || DEFAULT_CONTACT_ENDPOINT
@@ -441,7 +441,7 @@ const Contact: React.FC = () => {
                 className="border-t border-slate-300 pt-5"
               >
                 <p className="text-xs font-semibold tracking-widest text-brand-primary-700">
-                  {contactEndpointState === 'checking' ? '送信経路を確認中' : '受付中の連絡方法'}
+                  {contactEndpointState === 'checking' ? 'フォームを準備中' : '受付中の連絡方法'}
                 </p>
                 <h3 className="mt-3 text-xl font-semibold text-brand-ink">
                   Googleフォームから送信できます
@@ -694,7 +694,7 @@ const Contact: React.FC = () => {
                     </p>
                   )}
                   <p className="text-xs leading-6 text-slate-600">
-                    入力内容は当社の受付システムを通じてGoogleフォームへ送信され、株式会社Regaloが確認します。
+                    入力した内容は、当社の受付システムを通じてGoogleフォームに送られ、株式会社Regaloが読みます。
                   </p>
                 </div>
               </div>
@@ -714,7 +714,7 @@ const Contact: React.FC = () => {
                       className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-300 bg-white px-4 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
                     >
                       <Mail className="h-4 w-4" />
-                      入力内容をメールで続ける
+                      入力内容をメールで送る
                     </a>
                     <a
                       href={siteConfig.contactFormUrl}
