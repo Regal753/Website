@@ -96,7 +96,7 @@ const ServiceDetailPage: React.FC = () => {
               </p>
               {service.slug === 'music-publishing' && (
                 <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">
-                  当社管理楽曲の著作権管理はJASRACへ委託しています。楽曲の利用許諾や使用料は、権利者・管理団体等の判断に従います。
+                  当社が管理する楽曲の著作権は、JASRACに管理を委託しています。楽曲の利用を許可するかどうかや使用料は、権利者や管理団体が決めます。
                 </p>
               )}
 
