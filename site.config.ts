@@ -4,7 +4,7 @@ const CONTACT_EMAIL = 'contact@regalocom.net';
 export const JASRAC_RELATION_LABEL = 'JASRACへの管理委託';
 const BRAND_POSITIONING = {
   homepageSummary:
-    '株式会社Regaloは、BGMの制作、楽曲の権利・契約情報の整理、YouTube動画の企画・投稿を行っています。進捗共有やレポート作成の自動化にも対応します。',
+    '株式会社Regaloは、BGMの制作、YouTube動画の企画・投稿、進捗共有やレポート作成の自動化を行っています。楽曲の権利・契約情報は誰が見ても分かる形に整理し、作業範囲・納品物・費用はご発注前にお示しします。',
   companySummary:
     '株式会社Regaloは京都府長岡京市を拠点に、BGM制作、音楽出版、YouTube・SNS運用、業務自動化を行っています。',
   crossFunctionalLabel: '音楽・動画・制作進行に対応',
