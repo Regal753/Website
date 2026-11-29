@@ -50,10 +50,10 @@ const CompanyInfo: React.FC = () => (
           <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">REPRESENTATIVE</p>
           <h2 className="mt-4 text-2xl font-semibold text-brand-ink">代表・相談窓口</h2>
           <p className="mt-4 text-base leading-8 text-slate-700">
-            代表の{companyProfile.representative}がご相談内容を確認し、対応範囲と確認結果を取りまとめます。
+            代表の{companyProfile.representative}がご相談の内容を伺い、お手伝いできる範囲と見通しをまとめてお返しします。
           </p>
           <p className="mt-4 text-sm leading-7 text-slate-700">
-            ご提案時に担当する工程、納品物、スケジュール、費用を明示します。専門家による確認が必要な事項は、その範囲もご案内します。
+            ご提案では、担当する工程・納品物・スケジュール・費用をはっきりお伝えします。専門家の確認が必要なことは、どこからがその範囲かもお伝えします。
           </p>
           <div className="mt-7 border-t border-slate-300 pt-5">
             <p className="text-sm font-medium leading-7 text-brand-ink">2025年度 音楽著作権管理者養成講座 修了</p>

@@ -119,7 +119,7 @@ describe('site audit remediation', () => {
   it('uses calm public contact copy', () => {
     expect(contactSource).not.toContain('送信できない画面');
     expect(contactSource).toContain('ご都合のよい方法をお選びください');
-    expect(contactSource).toContain('初回返信後に共有方法をご案内します');
+    expect(contactSource).toContain('最初の返信のあとで共有方法をお伝えします');
     expect(contactSource).not.toContain('メールへ直接添付してください');
   });
 
