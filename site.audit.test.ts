@@ -128,8 +128,7 @@ describe('site audit remediation', () => {
       (match) => match[1],
     );
     expect(lastModifiedDates).toHaveLength(9);
-    expect(lastModifiedDates.filter((date) => date === '2026-11-27')).toHaveLength(6);
-    expect(lastModifiedDates.filter((date) => date === '2026-09-28')).toHaveLength(2);
+    expect(lastModifiedDates.filter((date) => date === '2026-11-30')).toHaveLength(8);
     expect(lastModifiedDates.filter((date) => date === '2026-08-10')).toHaveLength(1);
   });
 

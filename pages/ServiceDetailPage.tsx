@@ -63,7 +63,7 @@ const ServiceDetailPage: React.FC = () => {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-brand-primary-700 transition-colors hover:text-brand-primary-800"
+          className="inline-flex items-center gap-2 py-2 text-sm text-brand-primary-700 transition-colors hover:text-brand-primary-800"
         >
           <ArrowLeft className="h-4 w-4" />
           トップへ戻る

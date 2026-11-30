@@ -17,14 +17,14 @@ const Footer: React.FC = () => {
 
         <div>
           <p className="mb-3 text-xs font-semibold tracking-widest text-white/70">事業一覧</p>
-          <div className="flex flex-col gap-2 text-sm">
-            <Link to="/services/music-publishing/" className="text-white/70 transition-colors hover:text-white">
+          <div className="flex flex-col gap-1 text-sm">
+            <Link to="/services/music-publishing/" className="py-1 text-white/70 transition-colors hover:text-white">
               音楽出版・BGM制作
             </Link>
-            <Link to="/services/sns-management/" className="text-white/70 transition-colors hover:text-white">
+            <Link to="/services/sns-management/" className="py-1 text-white/70 transition-colors hover:text-white">
               YouTube・SNS運用
             </Link>
-            <Link to="/services/workflow-automation/" className="text-white/70 transition-colors hover:text-white">
+            <Link to="/services/workflow-automation/" className="py-1 text-white/70 transition-colors hover:text-white">
               制作進行・業務自動化
             </Link>
           </div>
@@ -32,15 +32,15 @@ const Footer: React.FC = () => {
 
         <div>
           <p className="mb-3 text-xs font-semibold tracking-widest text-white/70">お問い合わせ</p>
-          <div className="flex flex-col gap-2 text-sm">
+          <div className="flex flex-col gap-1 text-sm">
             {phone && (
-              <a href={`tel:${phoneHref}`} className="font-semibold text-white transition-colors hover:text-amber-200">
+              <a href={`tel:${phoneHref}`} className="py-1 font-semibold text-white transition-colors hover:text-amber-200">
                 TEL: {phone}
               </a>
             )}
             <a
               href={`mailto:${siteConfig.companyProfile.contactEmail}`}
-              className="text-white/70 transition-colors hover:text-white"
+              className="py-1 text-white/70 transition-colors hover:text-white"
             >
               {siteConfig.companyProfile.contactEmail}
             </a>
@@ -49,7 +49,7 @@ const Footer: React.FC = () => {
               href="https://www.instagram.com/regalo0610/"
               target="_blank"
               rel="noreferrer"
-              className="text-white/70 transition-colors hover:text-white"
+              className="py-1 text-white/70 transition-colors hover:text-white"
             >
               Instagram @regalo0610
             </a>
@@ -58,14 +58,14 @@ const Footer: React.FC = () => {
 
         <div>
           <p className="mb-3 text-xs font-semibold tracking-widest text-white/70">ガイド</p>
-          <div className="flex flex-col gap-2 text-sm">
-            <Link to="/company" className="text-white/70 transition-colors hover:text-white">
+          <div className="flex flex-col gap-1 text-sm">
+            <Link to="/company" className="py-1 text-white/70 transition-colors hover:text-white">
               会社情報
             </Link>
-            <Link to="/privacy" className="text-white/70 transition-colors hover:text-white">
+            <Link to="/privacy" className="py-1 text-white/70 transition-colors hover:text-white">
               プライバシーポリシー
             </Link>
-            <Link to="/terms" className="text-white/70 transition-colors hover:text-white">
+            <Link to="/terms" className="py-1 text-white/70 transition-colors hover:text-white">
               利用規約
             </Link>
           </div>
@@ -79,7 +79,7 @@ const Footer: React.FC = () => {
             <span>代表者 {siteConfig.companyProfile.representative}</span>
             <span>法人番号 {siteConfig.companyProfile.corporateNumber}</span>
           </div>
-          <Link to="/company" className="font-semibold text-white/70 transition-colors hover:text-white">
+          <Link to="/company" className="py-1.5 font-semibold text-white/70 transition-colors hover:text-white">
             法人情報・外部確認先を見る
           </Link>
         </div>

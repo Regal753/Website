@@ -32,7 +32,7 @@ const Hero: React.FC = () => {
             <a
               href={`#${SectionId.SERVICES}`}
               onClick={() => trackEvent('cta_click', { placement: 'hero_secondary', target: 'services' })}
-              className="text-sm font-semibold text-brand-ink underline decoration-slate-400 underline-offset-4 transition-colors hover:text-brand-primary-700"
+              className="inline-block py-3 text-sm font-semibold text-brand-ink underline decoration-slate-400 underline-offset-4 transition-colors hover:text-brand-primary-700"
             >
               事業内容を見る
             </a>

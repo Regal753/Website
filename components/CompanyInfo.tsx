@@ -39,7 +39,7 @@ const CompanyInfo: React.FC = () => (
               <div key={row.label} className="grid gap-1 border-b border-slate-200 py-4 text-sm sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6">
                 <dt className="font-medium text-slate-600">{row.label}</dt>
                 <dd className="break-words leading-7 text-brand-ink">
-                  {'href' in row && row.href ? <a href={row.href} className="text-brand-primary-700 underline underline-offset-4 hover:text-brand-primary-800">{row.value}</a> : row.value}
+                  {'href' in row && row.href ? <a href={row.href} className="inline-block py-1 text-brand-primary-700 underline underline-offset-4 hover:text-brand-primary-800">{row.value}</a> : row.value}
                 </dd>
               </div>
             ))}
@@ -57,7 +57,7 @@ const CompanyInfo: React.FC = () => (
           </p>
           <div className="mt-7 border-t border-slate-300 pt-5">
             <p className="text-sm font-medium leading-7 text-brand-ink">2025年度 音楽著作権管理者養成講座 修了</p>
-            <a href={siteConfig.verificationLinks.trainingProgram} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-brand-primary-700 hover:text-brand-primary-800">
+            <a href={siteConfig.verificationLinks.trainingProgram} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-2 py-1.5 text-xs font-semibold text-brand-primary-700 hover:text-brand-primary-800">
               主催講座の概要を見る <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
