@@ -3,8 +3,11 @@ import { siteConfig } from '../site.config';
 import { shouldDisplayNews, sortValidNewsItems } from '../utils/news';
 import SectionHeading from './SectionHeading';
 
+// トップには新しい順に3件だけ出す
+const HOME_NEWS_LIMIT = 3;
+
 const News: React.FC = () => {
-  const items = useMemo(() => sortValidNewsItems(siteConfig.newsItems), []);
+  const items = useMemo(() => sortValidNewsItems(siteConfig.newsItems).slice(0, HOME_NEWS_LIMIT), []);
 
   if (!shouldDisplayNews(items)) return null;
 

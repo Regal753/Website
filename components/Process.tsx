@@ -44,19 +44,19 @@ const Process: React.FC = () => {
           {STEPS.map((step, index) => (
             <li
               key={step.title}
-              className="border-b border-slate-200 px-1 py-6 last:border-b-0 md:px-5 md:[&:nth-last-child(-n+2)]:border-b-0 xl:border-b-0 first:xl:pl-0 last:xl:pr-0"
+              className="border-b border-slate-200 px-1 py-5 last:border-b-0 md:py-6 md:px-5 md:[&:nth-last-child(-n+2)]:border-b-0 xl:border-b-0 first:xl:pl-0 last:xl:pr-0"
             >
               <div className="flex items-center gap-4">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-paper-alt text-brand-ink">
+                <span className="inline-flex h-10 w-10 items-center md:h-12 md:w-12 justify-center rounded-lg bg-paper-alt text-brand-ink">
                   <step.icon className="h-5 w-5" />
                 </span>
                 <span className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">
                   STEP {index + 1}
                 </span>
               </div>
-              <h3 className="mt-5 text-xl font-semibold text-brand-ink">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">{step.description}</p>
-              <p className="mt-5 text-xs font-semibold text-slate-600">{step.note}</p>
+              <h3 className="mt-3 text-xl font-semibold text-brand-ink md:mt-5">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 md:mt-3">{step.description}</p>
+              <p className="mt-3 text-xs font-semibold text-slate-600 md:mt-5">{step.note}</p>
             </li>
           ))}
         </ol>
