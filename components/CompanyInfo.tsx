@@ -39,7 +39,7 @@ const CompanyInfo: React.FC = () => (
               <div key={row.label} className="grid gap-1 border-b border-slate-200 py-4 text-sm sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6">
                 <dt className="font-medium text-slate-600">{row.label}</dt>
                 <dd className="break-words leading-7 text-brand-ink">
-                  {'href' in row && row.href ? <a href={row.href} className="text-brand-primary-700 underline underline-offset-4 hover:text-brand-primary-800">{row.value}</a> : row.value}
+                  {'href' in row && row.href ? <a href={row.href} className="inline-block py-1 text-brand-primary-700 underline underline-offset-4 hover:text-brand-primary-800">{row.value}</a> : row.value}
                 </dd>
               </div>
             ))}
@@ -50,14 +50,14 @@ const CompanyInfo: React.FC = () => (
           <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">REPRESENTATIVE</p>
           <h2 className="mt-4 text-2xl font-semibold text-brand-ink">代表・相談窓口</h2>
           <p className="mt-4 text-base leading-8 text-slate-700">
-            代表の{companyProfile.representative}がご相談内容を確認し、対応範囲と確認結果を取りまとめます。
+            代表の{companyProfile.representative}がご相談の内容を伺い、お手伝いできる範囲と見通しをまとめてお返しします。
           </p>
           <p className="mt-4 text-sm leading-7 text-slate-700">
-            ご提案時に担当する工程、納品物、スケジュール、費用を明示します。専門家による確認が必要な事項は、その範囲もご案内します。
+            ご提案では、担当する工程・納品物・スケジュール・費用をはっきりお伝えします。専門家の確認が必要なことは、どこからがその範囲かもお伝えします。
           </p>
           <div className="mt-7 border-t border-slate-300 pt-5">
             <p className="text-sm font-medium leading-7 text-brand-ink">2025年度 音楽著作権管理者養成講座 修了</p>
-            <a href={siteConfig.verificationLinks.trainingProgram} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-brand-primary-700 hover:text-brand-primary-800">
+            <a href={siteConfig.verificationLinks.trainingProgram} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-2 py-1.5 text-xs font-semibold text-brand-primary-700 hover:text-brand-primary-800">
               主催講座の概要を見る <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>

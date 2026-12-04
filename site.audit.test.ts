@@ -119,7 +119,7 @@ describe('site audit remediation', () => {
   it('uses calm public contact copy', () => {
     expect(contactSource).not.toContain('送信できない画面');
     expect(contactSource).toContain('ご都合のよい方法をお選びください');
-    expect(contactSource).toContain('初回返信後に共有方法をご案内します');
+    expect(contactSource).toContain('最初の返信のあとで共有方法をお伝えします');
     expect(contactSource).not.toContain('メールへ直接添付してください');
   });
 
@@ -128,8 +128,7 @@ describe('site audit remediation', () => {
       (match) => match[1],
     );
     expect(lastModifiedDates).toHaveLength(9);
-    expect(lastModifiedDates.filter((date) => date === '2026-11-27')).toHaveLength(6);
-    expect(lastModifiedDates.filter((date) => date === '2026-09-28')).toHaveLength(2);
+    expect(lastModifiedDates.filter((date) => date === '2026-11-30')).toHaveLength(8);
     expect(lastModifiedDates.filter((date) => date === '2026-08-10')).toHaveLength(1);
   });
 

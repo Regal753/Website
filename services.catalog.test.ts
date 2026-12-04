@@ -57,10 +57,10 @@ describe('service catalog', () => {
   it('states the music-rights decision boundary without claiming authority', () => {
     const music = serviceCatalog.find((service) => service.slug === 'music-publishing');
     expect(music?.boundaries).toContain(
-      '利用許諾の可否や使用料は、権利者、管理団体等の判断に従います。',
+      '利用を許可するかどうかや使用料は、権利者や管理団体が決めます。',
     );
     expect(music?.boundaries).toContain(
-      '個別案件の法的判断や権利侵害がないことの保証は行いません。',
+      '個別の案件について法的な判断はしません。権利侵害がないことの保証もしていません。',
     );
   });
 

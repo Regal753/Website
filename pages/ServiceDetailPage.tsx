@@ -63,7 +63,7 @@ const ServiceDetailPage: React.FC = () => {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-brand-primary-700 transition-colors hover:text-brand-primary-800"
+          className="inline-flex items-center gap-2 py-2 text-sm text-brand-primary-700 transition-colors hover:text-brand-primary-800"
         >
           <ArrowLeft className="h-4 w-4" />
           トップへ戻る
@@ -96,7 +96,7 @@ const ServiceDetailPage: React.FC = () => {
               </p>
               {service.slug === 'music-publishing' && (
                 <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">
-                  当社管理楽曲の著作権管理はJASRACへ委託しています。楽曲の利用許諾や使用料は、権利者・管理団体等の判断に従います。
+                  当社が管理する楽曲の著作権は、JASRACに管理を委託しています。楽曲の利用を許可するかどうかや使用料は、権利者や管理団体が決めます。
                 </p>
               )}
 
@@ -198,7 +198,7 @@ const ServiceDetailPage: React.FC = () => {
                 ))}
               </div>
               <p className="mt-4 text-xs leading-6 text-slate-600">
-                ※ 実際の支援範囲とお見積りは、資料・権利関係・現在の運用体制を確認したうえで個別にご案内します。
+                ※ 実際にお手伝いする範囲とお見積りは、資料・権利関係・今の運用体制を伺ってからお伝えします。
               </p>
             </section>
           )}
@@ -220,7 +220,7 @@ const ServiceDetailPage: React.FC = () => {
             <div className="border-t border-slate-300 pt-5">
               <h2 className="text-xl font-semibold text-brand-ink">対応可能な環境</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                利用中のツールとアクセス権限を確認し、対応できる環境をお見積り時にお伝えします。
+                使っているツールとアクセス権限を伺い、対応できるかどうかをお見積りのときにお伝えします。
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {service.techStack.map((tech) => (
@@ -274,7 +274,7 @@ const ServiceDetailPage: React.FC = () => {
           <div className="mt-8 rounded-lg border border-brand-primary-200 bg-brand-primary-50 p-5">
             <h2 className="text-xl font-semibold text-brand-ink">ご相談・お見積り</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              現在の運用状況とご希望を確認し、対応内容、納品物、スケジュール、費用をお見積りで提示します。
+              今の運用状況とご希望を伺い、作業内容・納品物・スケジュール・費用をお見積りでお出しします。
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link

@@ -12,7 +12,7 @@ const ArticlesPage: React.FC = () => {
         <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">ARTICLES</p>
         <h1 className="mt-3 text-4xl font-semibold leading-tight text-brand-ink md:text-5xl">記事</h1>
         <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700">
-          BGMの権利やYouTube運用で、実際に確認していることをまとめています。
+          BGMの権利やYouTube運用について、実務で気をつけていることを書いています。
         </p>
         <div className="mt-12">
           <ArticleList items={articles} />

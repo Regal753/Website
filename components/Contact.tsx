@@ -42,7 +42,7 @@ const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const AUTORESPONSE_MESSAGE =
   'お問い合わせありがとうございます。内容を確認のうえ、原則1営業日以内にご連絡いたします。';
 const GENERIC_SUBMIT_ERROR =
-  'サイト内フォームから送信できませんでした。入力内容を残したまま、下のメール導線またはGoogleフォームをご利用ください。';
+  'このフォームからは送信できませんでした。入力した内容は消えていません。下のボタンから、メールかGoogleフォームでお送りください。';
 const DEFAULT_CONTACT_ENDPOINT = 'https://contact-api.regalocom.net';
 const CONFIGURED_CONTACT_ENDPOINT = (
   import.meta.env.VITE_CONTACT_ENDPOINT || DEFAULT_CONTACT_ENDPOINT
@@ -51,9 +51,9 @@ const CONTACT_HEALTH_TIMEOUT_MS = 4500;
 
 const CONTACT_PROMISES = ['原則1営業日以内に返信', '初回相談無料', 'フォームは24時間受付'] as const;
 const COMMON_ISSUES = [
-  '相談内容や依頼範囲が決まっていない',
-  'SNS運用と権利情報確認の担当が分かれている',
-  '制作進行や情報共有が担当者に依存している',
+  '何を頼めばいいか、まだ決まっていない',
+  'SNS運用と権利情報のチェックを、別々の人が担当している',
+  '制作進行や情報共有が、特定の担当者頼みになっている',
 ] as const;
 
 type ContactFieldErrorKey = 'name' | 'email' | 'type' | 'message' | 'consent' | 'attachments';
@@ -379,7 +379,7 @@ const Contact: React.FC = () => {
           <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">CONTACT</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-brand-ink md:text-5xl">お問い合わせ</h1>
           <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700">
-            音楽・YouTube・制作進行に関するご相談を受け付けています。依頼範囲が決まっていなくても、分かる範囲からお送りください。
+            音楽、YouTube、制作進行についてのご相談を受け付けています。頼みたいことがまだ固まっていなくても、分かる範囲でお送りください。
           </p>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
             {CONTACT_PROMISES.map((item) => <span key={item} className="border-l-2 border-brand-primary-700 pl-3">{item}</span>)}
@@ -428,8 +428,8 @@ const Contact: React.FC = () => {
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {contactEndpointState === 'available'
                   ? supportsAttachments
-                    ? 'フォーム送信後、内容を確認して担当よりご連絡します。添付ファイルも送信できます。'
-                    : 'フォーム送信後、内容を確認して担当よりご連絡します。契約書や管理台帳等の資料は、初回返信後に共有方法をご案内します。'
+                    ? '送信いただいた内容を読んだうえで、担当からご連絡します。添付ファイルも一緒に送れます。'
+                    : '送信いただいた内容を読んだうえで、担当からご連絡します。契約書や管理台帳などの資料は、最初の返信のあとで共有方法をお伝えします。'
                   : 'Googleフォーム、メール、電話で受け付けています。ご都合のよい方法をお選びください。'}
               </p>
             </div>
@@ -441,13 +441,13 @@ const Contact: React.FC = () => {
                 className="border-t border-slate-300 pt-5"
               >
                 <p className="text-xs font-semibold tracking-widest text-brand-primary-700">
-                  {contactEndpointState === 'checking' ? '送信経路を確認中' : '受付中の連絡方法'}
+                  {contactEndpointState === 'checking' ? 'フォームを準備中' : '受付中の連絡方法'}
                 </p>
                 <h3 className="mt-3 text-xl font-semibold text-brand-ink">
                   Googleフォームから送信できます
                 </h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600">
-                  別タブでRegaloの問い合わせフォームを開きます。原則1営業日以内に確認します。
+                  別のタブでRegaloの問い合わせフォームが開きます。原則1営業日以内にお返事します。
                 </p>
                 <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                   <a
@@ -475,7 +475,7 @@ const Contact: React.FC = () => {
                   </a>
                 </div>
                 <p className="mt-4 text-xs leading-6 text-slate-600">
-                  契約書や管理台帳等の資料は、初回返信後に共有方法をご案内します。
+                  契約書や管理台帳などの資料は、最初の返信のあとで共有方法をお伝えします。
                 </p>
               </div>
             ) : (
@@ -694,7 +694,7 @@ const Contact: React.FC = () => {
                     </p>
                   )}
                   <p className="text-xs leading-6 text-slate-600">
-                    入力内容は当社の受付システムを通じてGoogleフォームへ送信され、株式会社Regaloが確認します。
+                    入力した内容は、当社の受付システムを通じてGoogleフォームに送られ、株式会社Regaloが読みます。
                   </p>
                 </div>
               </div>
@@ -714,7 +714,7 @@ const Contact: React.FC = () => {
                       className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-300 bg-white px-4 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
                     >
                       <Mail className="h-4 w-4" />
-                      入力内容をメールで続ける
+                      入力内容をメールで送る
                     </a>
                     <a
                       href={siteConfig.contactFormUrl}
