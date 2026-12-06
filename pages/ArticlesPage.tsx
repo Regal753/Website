@@ -1,22 +1,48 @@
 import React from 'react';
-import ArticleList from '../components/ArticleList';
-import { articles } from '../utils/articles';
+import { Link } from 'react-router';
+import { ArrowRight } from 'lucide-react';
+import { getServiceBySlug } from '../services.catalog';
+import { articles, formatArticleDate } from '../utils/articles';
+import '../styles/journal.css';
 import NotFoundPage from './NotFoundPage';
 
 const ArticlesPage: React.FC = () => {
   if (articles.length === 0) return <NotFoundPage />;
 
   return (
-    <section className="bg-paper pb-20 pt-28 md:pb-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">ARTICLES</p>
-        <h1 className="mt-3 text-4xl font-semibold leading-tight text-brand-ink md:text-5xl">記事</h1>
-        <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700">
-          BGMの権利やYouTube運用について、実務で気をつけていることを書いています。
-        </p>
-        <div className="mt-12">
-          <ArticleList items={articles} />
-        </div>
+    <section className="journal-index">
+      <div className="journal-shell">
+        <header className="journal-masthead">
+          <h1>記事</h1>
+          <p>BGMの権利やYouTube運用について、実務で気をつけていることを書いています。</p>
+        </header>
+
+        <ul className="journal-grid">
+          {articles.map((article) => {
+            const service = article.service ? getServiceBySlug(article.service) : undefined;
+            const headingId = `article-${article.slug}`;
+            return (
+              <li key={article.slug}>
+                <Link to={`/articles/${article.slug}/`} className="journal-card" aria-labelledby={headingId}>
+                  {service && (
+                    <div className="journal-card-art">
+                      <img src={import.meta.env.BASE_URL + service.media.listImage} alt="" width={1350} height={900} />
+                    </div>
+                  )}
+                  <div className="journal-card-copy">
+                    {service && <p className="journal-category">{service.title}</p>}
+                    <h2 id={headingId}>{article.title}</h2>
+                    <p className="journal-card-summary">{article.description}</p>
+                    <div className="journal-card-meta">
+                      <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </div>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

@@ -109,6 +109,8 @@ export const renderInline = (text: string, keyPrefix = 'i'): React.ReactNode[] =
   return nodes;
 };
 
+export const markdownHeadingId = (index: number) => `section-${index + 1}`;
+
 export const Markdown: React.FC<{ source: string }> = ({ source }) => (
   <>
     {parseBlocks(source).map((block, index) => {
@@ -116,7 +118,7 @@ export const Markdown: React.FC<{ source: string }> = ({ source }) => (
       switch (block.kind) {
         case 'heading':
           return block.level === 2 ? (
-            <h2 key={key} className="mt-12 text-2xl font-semibold leading-snug text-brand-ink">{renderInline(block.text, key)}</h2>
+            <h2 key={key} id={markdownHeadingId(index)} className="mt-12 text-2xl font-semibold leading-snug text-brand-ink">{renderInline(block.text, key)}</h2>
           ) : (
             <h3 key={key} className="mt-8 text-xl font-semibold leading-snug text-brand-ink">{renderInline(block.text, key)}</h3>
           );
