@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
   <!-- 案A：流れ図型。楽曲 → 権利情報 → 運用 → 分配を、ロゴのリボンでつなぐ -->
-  <rect width="900" height="600" fill="#f3efe1"/>
+  <rect width="900" height="600" fill="#ffffff"/>
   <circle cx="190" cy="230" r="150" fill="#e8e4d2"/>
   <circle cx="660" cy="200" r="170" fill="#e4e9e6"/>
   <circle cx="760" cy="470" r="110" fill="#ece2cc"/>
