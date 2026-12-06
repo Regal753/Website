@@ -439,6 +439,37 @@
 
   .journal-card-summary { font-size: .88rem; }
 
+  .journal-grid:has(> li:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journal-grid > li:only-child .journal-card:has(.journal-card-art) {
+    display: grid;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  }
+
+  .journal-grid > li:only-child .journal-card-art {
+    display: grid;
+    align-items: center;
+    border-bottom: 0;
+    border-inline-end: 1px solid #e5e0d0;
+  }
+
+  .journal-grid > li:only-child .journal-card-copy {
+    justify-content: center;
+    padding: clamp(1.5rem, 3.5vw, 2.65rem);
+  }
+
+  .journal-grid > li:only-child .journal-card h2 {
+    max-width: 27rem;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    text-wrap: balance;
+  }
+
+  .journal-grid > li:only-child .journal-card-meta {
+    margin-top: 1.05rem;
+  }
+
   .journal-article-header:has(.journal-header-art) {
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 17.25rem);
   }
