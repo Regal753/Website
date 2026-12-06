@@ -289,6 +289,6 @@ describe('site audit remediation', () => {
     expect(homeSources).not.toMatch(/bg-\[#(fbf8ee|e1e2d2|eeeee0|f3f1e7|fffde9)\]/);
     expect(homeSources).not.toContain('rounded-[28px]');
     expect(homeSources).not.toContain('blur-3xl');
-    expect(indexHtml).toContain('<meta name="theme-color" content="#fbf8ee" />');
+    expect(indexHtml).toContain('<meta name="theme-color" content="#fcfbf7" />');
   });
 });

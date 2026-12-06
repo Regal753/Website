@@ -24,7 +24,7 @@ module.exports = {
       colors: {
         // 背景は3色だけ使う：基本・交互の節・カード
         paper: {
-          DEFAULT: '#fbf8ee',
+          DEFAULT: '#fcfbf7',
           alt: '#efede1',
           card: '#fffdf4',
         },
