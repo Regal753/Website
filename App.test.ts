@@ -16,8 +16,22 @@ describe('route metadata', () => {
       title: '音楽出版・BGM制作 | Regalo',
       canonicalPath: '/services/music-publishing/',
       imagePath: '/images/services/music-cover.webp',
+      imageWidth: 1350,
+      imageHeight: 900,
     });
   });
+
+  it.each(['/articles/', '/articles/bgm-revenue-share/'])(
+    'sets the hero image dimensions for %s after leaving a service',
+    (path) => {
+      expect(getRouteMeta(path)).toMatchObject({
+        canonicalPath: path,
+        imagePath: '/images/hero.webp',
+        imageWidth: 1200,
+        imageHeight: 630,
+      });
+    },
+  );
 
   it('publishes Service and BreadcrumbList data for canonical and legacy service paths', () => {
     for (const path of ['/services/music-publishing/', '/services/rights-management']) {
