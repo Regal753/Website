@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import siteWorker, { parseRange } from './infrastructure/cloudflare/site-worker/src/index';
+import siteWorker, { SECURITY_HEADERS, parseRange } from './infrastructure/cloudflare/site-worker/src/index';
 
 const audioBytes = new Uint8Array(1000).map((_, i) => i % 256);
 
@@ -8,9 +9,12 @@ const env = {
     async fetch(request: Request) {
       const path = new URL(request.url).pathname;
       if (path === '/audio/samples/sample.mp3') {
-        return new Response(audioBytes, {
+        if (request.headers.get('If-None-Match') === '"abc"') {
+          return new Response(null, { status: 304, headers: { ETag: '"abc"' } });
+        }
+        return new Response(request.method === 'HEAD' ? null : audioBytes, {
           status: 200,
-          headers: { 'Content-Type': 'audio/mpeg', ETag: '"abc"' },
+          headers: { 'Content-Type': 'audio/mpeg', ETag: '"abc"', 'Content-Length': '1000' },
         });
       }
       if (path === '/articles/') return new Response('<html></html>', { status: 200 });
@@ -22,12 +26,32 @@ const env = {
 const get = (path: string, headers: Record<string, string> = {}, method = 'GET') =>
   siteWorker.fetch(new Request(`https://www.regalocom.net${path}`, { method, headers }), env);
 
+const expectSecurityHeaders = (res: Response) => {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    expect(res.headers.get(name)).toBe(value);
+  }
+};
+
 describe('site worker range support for /audio/', () => {
+  it('keeps the security headers in step with public/_headers', () => {
+    const block = readFileSync('./public/_headers', 'utf8').split(/\r?\n\r?\n/)[0];
+    const fromFile = Object.fromEntries(
+      block
+        .split(/\r?\n/)
+        .slice(1)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).trim()]),
+    );
+    expect(SECURITY_HEADERS).toEqual(fromFile);
+  });
+
   it('returns the whole file with Accept-Ranges when no Range is sent', async () => {
     const res = await get('/audio/samples/sample.mp3');
     expect(res.status).toBe(200);
     expect(res.headers.get('Accept-Ranges')).toBe('bytes');
     expect(res.headers.get('Content-Type')).toBe('audio/mpeg');
+    expectSecurityHeaders(res);
     expect((await res.arrayBuffer()).byteLength).toBe(1000);
   });
 
@@ -36,6 +60,7 @@ describe('site worker range support for /audio/', () => {
     expect(res.status).toBe(206);
     expect(res.headers.get('Content-Range')).toBe('bytes 0-1/1000');
     expect(res.headers.get('Content-Length')).toBe('2');
+    expectSecurityHeaders(res);
     expect(Array.from(new Uint8Array(await res.arrayBuffer()))).toEqual([0, 1]);
   });
 
@@ -47,6 +72,10 @@ describe('site worker range support for /audio/', () => {
     const suffix = await get('/audio/samples/sample.mp3', { Range: 'bytes=-100' });
     expect(suffix.headers.get('Content-Range')).toBe('bytes 900-999/1000');
 
+    const hugeSuffix = await get('/audio/samples/sample.mp3', { Range: 'bytes=-9007199254740992' });
+    expect(hugeSuffix.status).toBe(206);
+    expect(hugeSuffix.headers.get('Content-Range')).toBe('bytes 0-999/1000');
+
     const clamped = await get('/audio/samples/sample.mp3', { Range: 'bytes=990-5000' });
     expect(clamped.headers.get('Content-Range')).toBe('bytes 990-999/1000');
     expect((await clamped.arrayBuffer()).byteLength).toBe(10);
@@ -56,6 +85,7 @@ describe('site worker range support for /audio/', () => {
     const res = await get('/audio/samples/sample.mp3', { Range: 'bytes=1000-' });
     expect(res.status).toBe(416);
     expect(res.headers.get('Content-Range')).toBe('bytes */1000');
+    expectSecurityHeaders(res);
   });
 
   it('falls back to the whole file for multi-range or a stale If-Range', async () => {
@@ -64,15 +94,24 @@ describe('site worker range support for /audio/', () => {
     expect((await get('/audio/samples/sample.mp3', { Range: 'bytes=0-1', 'If-Range': '"abc"' })).status).toBe(206);
   });
 
-  it('answers HEAD without a body', async () => {
+  it('ignores Range on HEAD', async () => {
     const res = await get('/audio/samples/sample.mp3', { Range: 'bytes=0-1' }, 'HEAD');
-    expect(res.status).toBe(206);
-    expect(res.headers.get('Content-Length')).toBe('2');
+    expect(res.status).toBe(200);
+    expect(res.headers.has('Content-Range')).toBe(false);
+    expect(res.headers.get('Accept-Ranges')).toBe('bytes');
     expect(res.body).toBeNull();
+  });
+
+  it('keeps a 304 from the assets before looking at Range', async () => {
+    const res = await get('/audio/samples/sample.mp3', { Range: 'bytes=0-1', 'If-None-Match': '"abc"' });
+    expect(res.status).toBe(304);
+    expect(res.body).toBeNull();
+    expect(res.headers.has('Content-Range')).toBe(false);
   });
 
   it('passes missing audio and other paths straight to the assets', async () => {
     expect((await get('/audio/samples/missing.mp3', { Range: 'bytes=0-1' })).status).toBe(404);
+    expect((await get('/audio/samples/missing.mp3')).status).toBe(404);
     expect((await get('/articles/')).status).toBe(200);
   });
 
@@ -80,6 +119,7 @@ describe('site worker range support for /audio/', () => {
     expect(parseRange('bytes=0-1', 10)).toEqual({ start: 0, end: 1 });
     expect(parseRange('bytes=-0', 10)).toBe('unsatisfiable');
     expect(parseRange('bytes=5-2', 10)).toBe('unsatisfiable');
+    expect(parseRange('bytes=-20', 10)).toEqual({ start: 0, end: 9 });
     expect(parseRange('items=0-1', 10)).toBeNull();
     expect(parseRange('bytes=-', 10)).toBeNull();
   });
