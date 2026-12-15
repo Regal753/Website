@@ -82,6 +82,21 @@ describe('articles', () => {
     expect(html).toContain('&lt;script&gt;');
   });
 
+  it('renders audio players only for mp3 files under /audio/', () => {
+    const html = renderMarkdown('@audio[明るい曲](/audio/samples/sample-bright.mp3)');
+    expect(html).toContain('<audio');
+    expect(html).toContain('src="/audio/samples/sample-bright.mp3"');
+    expect(html).toContain('明るい曲');
+    for (const unsafe of [
+      '@audio[x](https://example.com/a.mp3)',
+      '@audio[x](/audio/../secret.mp3)',
+      '@audio[x](javascript:alert(1))',
+      '@audio[x](/images/a.mp3)',
+    ]) {
+      expect(renderMarkdown(unsafe)).not.toContain('<audio');
+    }
+  });
+
   it('does not turn unsafe link targets into links', () => {
     const html = renderMarkdown('[押す](javascript:alert(1))');
     expect(html).not.toContain('href=');
