@@ -1,4 +1,5 @@
 name = "regalo-site"
+main = "src/index.ts"
 compatibility_date = "2026-07-21"
 workers_dev = true
 
@@ -8,4 +9,7 @@ zone_name = "regalocom.net"
 
 [assets]
 directory = "../../../dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
+# iPhone の Safari は音声の部分取得（206）が必須。/audio/* だけ Worker で Range に応える
+run_worker_first = ["/audio/*"]
