@@ -6,69 +6,38 @@ import SectionHeading from './SectionHeading';
 import { SectionId } from '../types';
 import { trackEvent } from '../utils/analytics';
 
-// カバー画像はすべて3:2の線画（design/illustrations から書き出し）
-const COVER_WIDTH = 1350;
-const COVER_HEIGHT = 900;
+// 事業は並び順だけで主力を示す（serviceCatalog の先頭が主力）。絵は使わず、文字だけで組む
+const Services: React.FC = () => (
+  <section id={SectionId.SERVICES} className="scroll-mt-20 bg-paper-alt py-16 md:py-24">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading eyebrow="SERVICES" title="事業内容" />
 
-const Services: React.FC = () => {
-  const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-  const coverVariant = (path: string, width: 480 | 640) =>
-    path.replace(/\.webp$/i, `-${width}.webp`);
-
-  return (
-    <section id={SectionId.SERVICES} className="scroll-mt-20 bg-paper-alt py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="SERVICES" title="事業内容" />
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          {serviceCatalog.map((service, index) => {
-            const isPrimary = index === 0;
-
-            return (
-              <article
-                key={service.slug}
-                className={`grid overflow-hidden rounded-lg border border-slate-200 bg-paper-card ${
-                  isPrimary ? 'lg:col-span-2 lg:grid-cols-[1fr_1fr]' : ''
-                }`}
-              >
-                <div className={`order-2 flex flex-col p-6 md:p-8 ${isPrimary ? 'lg:order-1 lg:p-10' : ''}`}>
-                  <h3 className={`font-semibold text-brand-ink ${isPrimary ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl'}`}>
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-7 text-slate-700 md:text-base">{service.description}</p>
-                  <ul className="mt-5 grid gap-x-6 gap-y-2 text-sm text-slate-700 sm:grid-cols-2">
-                    {service.items.map((item) => (
-                      <li key={item} className="border-l-2 border-slate-300 pl-3">{item}</li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={`/services/${service.slug}/`}
-                    onClick={() => trackEvent('service_detail_click', { placement: 'services_cta', service: service.slug })}
-                    className="mt-auto inline-flex w-fit items-center gap-2 pt-6 text-sm font-semibold text-brand-primary-700 transition-colors hover:text-brand-primary-800"
-                  >
-                    詳しく見る
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-
-                <img
-                  src={asset(coverVariant(service.media.listImage, 480))}
-                  srcSet={`${asset(coverVariant(service.media.listImage, 480))} 480w, ${asset(coverVariant(service.media.listImage, 640))} 640w`}
-                  sizes={isPrimary ? '(min-width: 1024px) 46vw, 100vw' : '(min-width: 1024px) 44vw, 100vw'}
-                  alt=""
-                  width={COVER_WIDTH}
-                  height={COVER_HEIGHT}
-                  loading="lazy"
-                  decoding="async"
-                  className={`order-1 aspect-[16/9] h-auto w-full object-cover ${isPrimary ? 'lg:order-2 lg:aspect-auto lg:h-full' : ''}`}
-                />
-              </article>
-            );
-          })}
-        </div>
+      <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+        {serviceCatalog.map((service) => (
+          <article key={service.slug} className="flex flex-col border-t-2 border-brand-ink pt-6">
+            <h3 className="text-xl font-bold leading-snug text-brand-ink md:text-2xl">{service.title}</h3>
+            <p className="mt-4 text-base leading-8 text-slate-700">{service.description}</p>
+            <ul className="mt-5 space-y-2 text-sm text-slate-700">
+              {service.items.map((item) => (
+                <li key={item} className="flex items-baseline gap-3">
+                  <span aria-hidden="true" className="h-px w-3 shrink-0 translate-y-[-0.25em] bg-slate-400" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link
+              to={`/services/${service.slug}/`}
+              onClick={() => trackEvent('service_detail_click', { placement: 'services_cta', service: service.slug })}
+              className="mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-accent-700"
+            >
+              詳しく見る
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </article>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Services;

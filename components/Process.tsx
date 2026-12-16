@@ -50,7 +50,7 @@ const Process: React.FC = () => {
                 <span className="inline-flex h-10 w-10 items-center md:h-12 md:w-12 justify-center rounded-lg bg-paper-alt text-brand-ink">
                   <step.icon className="h-5 w-5" />
                 </span>
-                <span className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">
+                <span className="text-xs font-semibold text-brand-primary-700">
                   STEP {index + 1}
                 </span>
               </div>

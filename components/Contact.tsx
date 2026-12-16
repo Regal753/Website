@@ -376,7 +376,6 @@ const Contact: React.FC = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="border-b border-slate-300 pb-8">
-          <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">CONTACT</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-brand-ink md:text-5xl">お問い合わせ</h1>
           <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700">
             音楽、YouTube、制作進行についてのご相談を受け付けています。頼みたいことがまだ固まっていなくても、分かる範囲でお送りください。
@@ -440,7 +439,7 @@ const Contact: React.FC = () => {
                 role="status"
                 className="border-t border-slate-300 pt-5"
               >
-                <p className="text-xs font-semibold tracking-widest text-brand-primary-700">
+                <p className="text-xs font-semibold text-brand-primary-700">
                   {contactEndpointState === 'checking' ? 'フォームを準備中' : '受付中の連絡方法'}
                 </p>
                 <h3 className="mt-3 text-xl font-semibold text-brand-ink">
@@ -743,7 +742,7 @@ const Contact: React.FC = () => {
 
           <aside className="space-y-4">
             <div className="border-t border-slate-300 pt-5 text-brand-ink">
-              <p className="text-xs font-semibold tracking-widest text-slate-600">電話窓口</p>
+              <p className="text-xs font-semibold text-slate-600">電話窓口</p>
               <h2 className="mt-3 text-xl font-semibold text-brand-ink">お電話でのお問い合わせ</h2>
               {companyPhoneHref ? (
                 <a

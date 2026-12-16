@@ -152,7 +152,7 @@ describe('site audit remediation', () => {
   it('keeps service imagery and corporate trust information without duplicate proof cards', () => {
     expect(heroSource).not.toContain('主な確認内容');
     expect(heroSource).not.toContain('楽曲・権利情報と運用手順を整理');
-    expect(heroSource).toContain('hero-illustration.svg');
+    expect(heroSource).toContain('audio/samples/sample-calm.mp3');
     expect(heroSource).not.toContain('PROOF_POINTS.map');
     expect(homePageSource).toContain('<BusinessTrust />');
     expect(processSource).not.toContain('お見積り前の確認事項');
@@ -268,12 +268,13 @@ describe('site audit remediation', () => {
     expect(newsSource).toContain('siteConfig.newsItems');
   });
 
-  it('uses an uncropped line-art hero and responsive service covers', () => {
-    expect(heroSource).toContain('hero-illustration.svg');
-    expect(heroSource).toContain('width={900}');
-    expect(heroSource).toContain('aspect-[3/2]');
-    expect(heroSource).not.toContain('object-cover');
-    expect(read('./components/Services.tsx')).toContain('coverVariant(service.media.listImage, 480)');
+  it('uses a real BGM sample with its measured waveform as the hero picture', () => {
+    expect(heroSource).toContain('const WAVEFORM = [');
+    expect(heroSource).toContain('preload="none"');
+    expect(heroSource).toContain('著作権使用料の80%');
+    expect(heroSource).toContain('いつでも。違約金はありません');
+    expect(read('./content/articles/bgm-revenue-share-how-we-work.md')).toContain('違約金はありません');
+    expect(read('./components/Services.tsx')).not.toContain('<img');
     expect(read('./components/Header.tsx')).toContain('images/logo-80.webp');
   });
 
@@ -315,6 +316,6 @@ describe('site audit remediation', () => {
     expect(homeSources).not.toMatch(/bg-\[#(fbf8ee|e1e2d2|eeeee0|f3f1e7|fffde9)\]/);
     expect(homeSources).not.toContain('rounded-[28px]');
     expect(homeSources).not.toContain('blur-3xl');
-    expect(indexHtml).toContain('<meta name="theme-color" content="#fcfbf7" />');
+    expect(indexHtml).toContain('<meta name="theme-color" content="#ffffff" />');
   });
 });

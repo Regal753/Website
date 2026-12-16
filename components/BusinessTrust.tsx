@@ -9,7 +9,6 @@ const BusinessTrust: React.FC = () => (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
         <div>
-          <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">ABOUT REGALO</p>
           <h2 id="business-trust-title" className="mt-3 text-3xl font-semibold leading-tight text-brand-ink md:text-4xl">
             会社情報
           </h2>
@@ -27,7 +26,7 @@ const BusinessTrust: React.FC = () => (
         </div>
 
         <div className="border-t border-slate-300 pt-6 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-1">
-          <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">INTERVIEW</p>
+          <p className="text-xs font-semibold text-brand-primary-700">取材</p>
           <h3 className="mt-4 text-xl font-semibold leading-snug text-brand-ink md:text-2xl">外部制作者の選定・発注について、<br className="hidden sm:block" />取材を受けました。</h3>
           <p className="mt-4 text-sm leading-7 text-slate-700">
             クラウドワークスの企業インタビューで、動画編集や台本制作を依頼する際の考え方を紹介しています。
@@ -44,7 +43,7 @@ const BusinessTrust: React.FC = () => (
           <p className="mt-4 text-xs leading-6 text-slate-600">掲載内容はクラウドワークスの利用についての取材です。</p>
 
           <div className="mt-8 border-t border-slate-300 pt-6">
-            <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">事業協力</p>
+            <p className="text-xs font-semibold text-brand-primary-700">事業協力</p>
             <a
               href={siteConfig.businessCooperation.acrCloud.href}
               target="_blank"

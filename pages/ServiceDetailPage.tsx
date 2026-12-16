@@ -81,9 +81,6 @@ const ServiceDetailPage: React.FC = () => {
                   <Icon className="h-6 w-6 text-brand-primary-700" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">
-                    {siteConfig.positioning.serviceDetailEyebrow}
-                  </p>
                   <h1 className="mt-1 text-3xl font-semibold text-brand-ink md:text-4xl">
                     {service.slug === 'music-publishing' ? (
                       <>音楽出版・<br className="md:hidden" />BGM制作</>
