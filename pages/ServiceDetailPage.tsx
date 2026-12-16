@@ -8,6 +8,7 @@ import { trackEvent } from '../utils/analytics';
 import { ArticleServiceSlug, getArticlesByService } from '../utils/articles';
 import ArticleList from '../components/ArticleList';
 import BgmRevenueFlow from '../components/BgmRevenueFlow';
+import BgmSamplePlayer from '../components/BgmSamplePlayer';
 import DeliverableSample from '../components/DeliverableSample';
 
 const ServiceDetailPage: React.FC = () => {
@@ -116,8 +117,9 @@ const ServiceDetailPage: React.FC = () => {
           </div>
 
           {service.slug === 'music-publishing' && (
-            <section className="mt-10" aria-label="BGMの無料制作とお金の流れ">
+            <section className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14" aria-label="BGMの無料制作とお金の流れ">
               <BgmRevenueFlow placement="service_detail" />
+              <BgmSamplePlayer placement="service_detail" />
             </section>
           )}
 

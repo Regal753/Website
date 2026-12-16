@@ -1,6 +1,5 @@
 import React from 'react';
 import ArticlesPreview from '../components/ArticlesPreview';
-import BgmRevenueFlow from '../components/BgmRevenueFlow';
 import BusinessTrust from '../components/BusinessTrust';
 import BusinessFAQ from '../components/BusinessFAQ';
 import Cases from '../components/Cases';
@@ -9,14 +8,10 @@ import News from '../components/News';
 import Process from '../components/Process';
 import Services from '../components/Services';
 
+// トップは会社全体の顔。事業ごとの宣伝（BGMの試聴や条件など）は事業内容の枠と各事業ページに置く
 const HomePage: React.FC = () => (
   <>
     <Hero />
-    <section className="bg-paper py-16 md:py-24" aria-label="BGMの無料制作とお金の流れ">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <BgmRevenueFlow placement="home" />
-      </div>
-    </section>
     <Services />
     <Cases />
     <ArticlesPreview />

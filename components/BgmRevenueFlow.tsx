@@ -26,7 +26,7 @@ const BgmRevenueFlow: React.FC<Props> = ({ placement }) => (
       制作費も月額費もいただきません。BGMの著作権は当社が持ち、音楽著作権の管理団体に登録しています。動画で使われると、お金は次の順に流れます。
     </p>
 
-    <ol className="mt-10 grid gap-6 md:grid-cols-4 md:gap-0">
+    <ol className={`mt-10 grid gap-6 md:gap-x-0 ${placement === 'service_detail' ? 'md:grid-cols-2 md:gap-y-8' : 'md:grid-cols-4 md:gap-y-0'}`}>
       {STEPS.map((step, index) => {
         const isLast = index === STEPS.length - 1;
         return (

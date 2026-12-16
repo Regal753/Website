@@ -23,6 +23,7 @@ const corporateCopySource = [
   read('./components/Cases.tsx'),
   read('./components/DeliverableSample.tsx'),
   read('./components/BgmRevenueFlow.tsx'),
+  read('./components/BgmSamplePlayer.tsx'),
   businessTrustSource,
   read('./components/Process.tsx'),
   read('./components/BusinessFAQ.tsx'),
@@ -152,7 +153,6 @@ describe('site audit remediation', () => {
   it('keeps service imagery and corporate trust information without duplicate proof cards', () => {
     expect(heroSource).not.toContain('主な確認内容');
     expect(heroSource).not.toContain('楽曲・権利情報と運用手順を整理');
-    expect(heroSource).toContain('audio/samples/sample-calm.mp3');
     expect(heroSource).not.toContain('PROOF_POINTS.map');
     expect(homePageSource).toContain('<BusinessTrust />');
     expect(processSource).not.toContain('お見積り前の確認事項');
@@ -196,7 +196,8 @@ describe('site audit remediation', () => {
   it('keeps the BGM money flow identical to the published article', () => {
     const flowSource = read('./components/BgmRevenueFlow.tsx');
     const article = read('./content/articles/bgm-revenue-share-how-we-work.md');
-    expect(homePageSource).toContain('<BgmRevenueFlow placement="home" />');
+    // トップは会社全体の顔なので、BGMのお金の流れはBGM事業ページにだけ置く
+    expect(homePageSource).not.toContain('BgmRevenueFlow');
     expect(serviceDetailSource).toContain('<BgmRevenueFlow placement="service_detail" />');
     expect(flowSource).toContain("'/articles/bgm-revenue-share-how-we-work/'");
     for (const fact of ['80%', '制作費も月額費もいただきません', '手数料を差し引', '見込み額のお約束はしていません']) {
@@ -268,11 +269,17 @@ describe('site audit remediation', () => {
     expect(newsSource).toContain('siteConfig.newsItems');
   });
 
-  it('uses a real BGM sample with its measured waveform as the hero picture', () => {
-    expect(heroSource).toContain('const WAVEFORM = [');
-    expect(heroSource).toContain('preload="none"');
-    expect(heroSource).toContain('著作権使用料の80%');
-    expect(heroSource).toContain('いつでも。違約金はありません');
+  it('keeps the hero company-wide and puts the BGM sample in the BGM business slots', () => {
+    const playerSource = read('./components/BgmSamplePlayer.tsx');
+    expect(heroSource).toContain('serviceCatalog.map');
+    expect(heroSource).not.toContain('BgmSamplePlayer');
+    expect(heroSource).not.toContain('sample-calm');
+    expect(read('./components/Services.tsx')).toContain('<BgmSamplePlayer placement="home_services" />');
+    expect(serviceDetailSource).toContain('<BgmSamplePlayer placement="service_detail" />');
+    expect(playerSource).toContain('const WAVEFORM = [');
+    expect(playerSource).toContain('preload="none"');
+    expect(playerSource).toContain('著作権使用料の80%');
+    expect(playerSource).toContain('いつでも。違約金はありません');
     expect(read('./content/articles/bgm-revenue-share-how-we-work.md')).toContain('違約金はありません');
     expect(read('./components/Services.tsx')).not.toContain('<img');
     expect(read('./components/Header.tsx')).toContain('images/logo-80.webp');
