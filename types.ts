@@ -17,6 +17,14 @@ export interface CaseStudy {
   outcome: string;
   results: string[];
   deliverables: string[];
+  // 納品物のうち1つを、架空のデータで見せる見本
+  sample: DeliverableSample;
+}
+
+export interface DeliverableSample {
+  name: string;
+  columns: string[];
+  rows: string[][];
 }
 
 export interface NewsItem {

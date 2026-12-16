@@ -21,6 +21,8 @@ const corporateCopySource = [
   read('./components/Header.tsx'),
   read('./components/Services.tsx'),
   read('./components/Cases.tsx'),
+  read('./components/DeliverableSample.tsx'),
+  read('./components/BgmRevenueFlow.tsx'),
   businessTrustSource,
   read('./components/Process.tsx'),
   read('./components/BusinessFAQ.tsx'),
@@ -94,7 +96,7 @@ describe('site audit remediation', () => {
   });
 
   it('presents support examples without defensive disclaimers', () => {
-    expect(serviceDetailSource).toContain('対応例');
+    expect(serviceDetailSource).toContain('納品するもの');
     expect(serviceDetailSource).not.toContain('顧客実績ではありません');
     expect(serviceDetailSource).not.toContain('公開している改善事例');
   });
@@ -159,7 +161,8 @@ describe('site audit remediation', () => {
   it('uses direct corporate headings and excludes vague campaign copy', () => {
     expect(corporateCopySource).toContain('会社情報');
     expect(corporateCopySource).not.toContain('法人情報と発注前の確認事項');
-    expect(corporateCopySource).toContain('ご相談の例');
+    expect(corporateCopySource).toContain('納品するもの');
+    expect(corporateCopySource).not.toContain('ご相談の例');
     expect(corporateCopySource).toContain('ご発注までの流れ');
 
     for (const phrase of [
@@ -179,6 +182,29 @@ describe('site audit remediation', () => {
     ]) {
       expect(corporateCopySource).not.toContain(phrase);
     }
+  });
+
+  it('shows deliverables as labeled fictional samples, not customer proof', () => {
+    const casesSource = read('./components/Cases.tsx');
+    const sampleSource = read('./components/DeliverableSample.tsx');
+    expect(casesSource).toContain('表の中身は架空の見本です。');
+    expect(serviceDetailSource).toContain('表の中身は架空の見本です。');
+    expect(sampleSource).toContain('見本');
+    expect(casesSource + sampleSource).not.toMatch(/導入社数|顧客満足度|成功率|実績\s*\d+/);
+  });
+
+  it('keeps the BGM money flow identical to the published article', () => {
+    const flowSource = read('./components/BgmRevenueFlow.tsx');
+    const article = read('./content/articles/bgm-revenue-share-how-we-work.md');
+    expect(homePageSource).toContain('<BgmRevenueFlow placement="home" />');
+    expect(serviceDetailSource).toContain('<BgmRevenueFlow placement="service_detail" />');
+    expect(flowSource).toContain("'/articles/bgm-revenue-share-how-we-work/'");
+    for (const fact of ['80%', '制作費も月額費もいただきません', '手数料を差し引', '見込み額のお約束はしていません']) {
+      expect(flowSource).toContain(fact);
+      expect(article).toContain(fact);
+    }
+    expect(flowSource).toContain('管理団体が手数料を差し引いて当社に分配した額に対する割合です');
+    expect(article).toContain('管理団体が手数料を差し引いて当社に分配した額に対する割合です');
   });
 
   it('describes the legal entity in Organization structured data', () => {

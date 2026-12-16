@@ -7,6 +7,8 @@ import { siteConfig } from '../site.config';
 import { trackEvent } from '../utils/analytics';
 import { ArticleServiceSlug, getArticlesByService } from '../utils/articles';
 import ArticleList from '../components/ArticleList';
+import BgmRevenueFlow from '../components/BgmRevenueFlow';
+import DeliverableSample from '../components/DeliverableSample';
 
 const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -116,6 +118,12 @@ const ServiceDetailPage: React.FC = () => {
             </div>
           </div>
 
+          {service.slug === 'music-publishing' && (
+            <section className="mt-10" aria-label="BGMの無料制作とお金の流れ">
+              <BgmRevenueFlow placement="service_detail" />
+            </section>
+          )}
+
           <section className="mt-10 border-y border-slate-200" aria-label="発注前の確認事項">
             <div className="grid lg:grid-cols-3 lg:divide-x lg:divide-slate-200">
               {[
@@ -173,7 +181,8 @@ const ServiceDetailPage: React.FC = () => {
 
           {relatedCases.length > 0 && (
             <section className="mt-8">
-              <h2 className="mb-4 text-xl font-semibold text-brand-ink">対応例</h2>
+              <h2 className="mb-2 text-xl font-semibold text-brand-ink">納品するもの</h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">表の中身は架空の見本です。</p>
               <div className="divide-y divide-slate-200 border-y border-slate-200">
                 {relatedCases.map((item) => (
                   <article key={item.title} className="grid gap-4 py-6 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -181,6 +190,9 @@ const ServiceDetailPage: React.FC = () => {
                       <h3 className="text-lg font-semibold text-brand-ink">{item.title}</h3>
                     </div>
                     <div>
+                      <div className="max-w-xl">
+                        <DeliverableSample sample={item.sample} />
+                      </div>
                       <p className="mt-3 text-sm leading-relaxed text-slate-700">{item.challenge}</p>
                       <p className="mt-3 text-sm font-semibold text-brand-primary-700">{item.outcome}</p>
                       <div className="mt-4 flex flex-wrap gap-2">
