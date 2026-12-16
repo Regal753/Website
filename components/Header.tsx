@@ -83,7 +83,7 @@ const Header: React.FC = () => {
           <Link
             to="/contact"
             onClick={handleNavClick}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand-primary-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-800"
+            className="inline-flex items-center gap-2 bg-brand-primary-700 px-5 py-2.5 text-sm font-bold tracking-[0.06em] text-white transition-colors hover:bg-brand-primary-800"
           >
             お問い合わせ
             <ArrowRight className="h-4 w-4" />
@@ -132,7 +132,7 @@ const Header: React.FC = () => {
           <Link
             to="/contact"
             onClick={handleNavClick}
-            className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-brand-primary-700 px-4 py-3 text-sm font-semibold text-white"
+            className="mt-1 inline-flex items-center justify-center gap-2 bg-brand-primary-700 px-4 py-3 text-sm font-semibold text-white"
           >
             お問い合わせ
             <ArrowRight className="h-4 w-4" />

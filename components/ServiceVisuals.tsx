@@ -14,7 +14,7 @@ const VIDEOS = [
 ] as const;
 
 const ProductionBoard: React.FC = () => (
-  <figure className="rounded-2xl bg-brand-night p-5 text-white sm:p-7">
+  <figure className="rounded-sm bg-brand-night p-5 text-white sm:p-7">
     <figcaption className="flex items-baseline justify-between gap-4">
       <span className="text-sm font-semibold">動画の進行表</span>
       <span className="text-xs text-slate-400">架空の記入例</span>
@@ -69,7 +69,7 @@ const FLOW = [
 ] as const;
 
 const AutomationFlow: React.FC = () => (
-  <figure className="rounded-2xl bg-brand-night p-5 text-white sm:p-7">
+  <figure className="rounded-sm bg-brand-night p-5 text-white sm:p-7">
     <figcaption className="flex items-baseline justify-between gap-4">
       <span className="text-sm font-semibold">素材が届いてから承認まで</span>
       <span className="text-xs text-slate-400">架空の記入例</span>
@@ -80,7 +80,7 @@ const AutomationFlow: React.FC = () => (
         return (
           <li
             key={step.what}
-            className={`flex items-center gap-4 rounded-lg px-4 py-3 text-[13px] leading-6 ${
+            className={`flex items-center gap-4 rounded-sm px-4 py-3 text-[13px] leading-6 ${
               isHuman ? 'bg-white text-brand-ink' : 'bg-white/[0.06]'
             }`}
           >

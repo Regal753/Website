@@ -64,7 +64,7 @@ const BgmSamplePlayer: React.FC<Props> = ({ placement }) => {
   const progress = elapsed / SAMPLE_SECONDS;
 
   return (
-    <div className="rounded-2xl bg-brand-night p-5 text-white sm:p-7">
+    <div className="rounded-sm bg-brand-night p-5 text-white sm:p-7">
       <div className="flex items-center gap-4">
         <button
           type="button"

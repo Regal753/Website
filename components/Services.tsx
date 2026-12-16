@@ -3,62 +3,79 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { serviceCatalog } from '../services.catalog';
 import { siteConfig } from '../site.config';
+import { photoAt, sitePhotos } from '../site.photos';
 import ServiceVisual from './ServiceVisuals';
 import SectionHeading from './SectionHeading';
 import { SectionId } from '../types';
 import { trackEvent } from '../utils/analytics';
+import { SERVICE_EN } from '../utils/serviceLabels';
 
-// 事業ごとに「何をするか・何を納品するか」と、仕事の中身が見える図を1つずつ並べる。
-// serviceCatalog の先頭を、いま前に出す事業として太い罫線と大きい見出しで見せる。並べ替えれば主力が入れ替わる
+// 事業ごとに、写真の帯 → 「何をするか・何を納品するか」と仕事の中身が見える図、の順で並べる。
+// serviceCatalog の並び順がそのまま表示順になり、先頭がいま前に出す事業になる
 const Services: React.FC = () => (
-  <section id={SectionId.SERVICES} className="scroll-mt-20 bg-paper py-16 md:py-24">
+  <section id={SectionId.SERVICES} className="scroll-mt-20 bg-paper py-20 md:py-28">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="SERVICES"
+        eyebrow="SERVICE"
         title="事業内容"
         lead="事業ごとに、お引き受けする仕事と、最後にお渡しするものをまとめています。図の中身は架空の記入例です。"
       />
 
-      <div className="space-y-16 md:space-y-24">
+      <div className="space-y-20 md:space-y-28">
         {serviceCatalog.map((service, index) => {
-          const isLead = index === 0;
           const deliverables = siteConfig.cases.find((c) => c.serviceSlug === service.slug)?.deliverables ?? [];
+          const photo = sitePhotos.services[service.slug];
+          const number = String(index + 1).padStart(2, '0');
           return (
-            <article
-              key={service.slug}
-              className={`grid gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 ${
-                isLead ? 'border-t-2 border-brand-ink' : 'border-t border-slate-300'
-              }`}
-            >
-              <div className="flex flex-col">
-                <h3
-                  className={`font-bold leading-snug text-brand-ink ${isLead ? 'text-2xl md:text-[2rem]' : 'text-xl md:text-2xl'}`}
-                >
-                  {service.title}
-                </h3>
-                <p className="mt-4 text-base leading-8 text-slate-700">{service.description}</p>
-                <dl className="mt-6 grid gap-5 text-sm leading-7 sm:grid-cols-2">
-                  <div>
-                    <dt className="font-semibold text-brand-ink">お引き受けすること</dt>
-                    <dd className="mt-1 text-slate-700">{service.items.join('・')}</dd>
-                  </div>
-                  {deliverables.length > 0 ? (
-                    <div>
-                      <dt className="font-semibold text-brand-ink">お渡しするもの</dt>
-                      <dd className="mt-1 text-slate-700">{deliverables.join('・')}</dd>
-                    </div>
-                  ) : null}
-                </dl>
-                <Link
-                  to={`/services/${service.slug}/`}
-                  onClick={() => trackEvent('service_detail_click', { placement: 'services_cta', service: service.slug })}
-                  className="mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold text-brand-ink transition-colors hover:text-brand-accent-700"
-                >
-                  詳しく見る
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+            <article key={service.slug} aria-labelledby={`service-${service.slug}`}>
+              <div className="relative isolate flex min-h-[15rem] items-end overflow-hidden bg-brand-night md:min-h-[22rem]">
+                {photo ? (
+                  <img
+                    src={photoAt(photo, 1400)}
+                    srcSet={`${photoAt(photo, 700)} 700w, ${photoAt(photo, 1400)} 1400w, ${photoAt(photo, 2000)} 2000w`}
+                    sizes="(min-width: 1280px) 1216px, 100vw"
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="absolute inset-0 -z-10 h-full w-full object-cover"
+                  />
+                ) : null}
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-night/90 via-brand-night/40 to-transparent" />
+                <div className="w-full p-6 text-white md:p-10">
+                  <p className="text-xs font-bold tracking-[0.22em] text-brand-accent-300">
+                    SERVICE {number} — {SERVICE_EN[service.slug] ?? ''}
+                  </p>
+                  <h3 id={`service-${service.slug}`} className="mt-3 text-[1.7rem] font-bold leading-snug tracking-[0.02em] md:text-[2.2rem]">
+                    {service.title}
+                  </h3>
+                </div>
               </div>
-              <ServiceVisual slug={service.slug} />
+
+              <div className="grid gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+                <div className="flex flex-col">
+                  <p className="text-[1.05rem] leading-9 text-slate-700">{service.description}</p>
+                  <dl className="mt-8 divide-y divide-slate-200 border-y border-slate-200 text-sm leading-7">
+                    <div className="grid gap-1 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6">
+                      <dt className="font-bold text-brand-ink">お引き受けすること</dt>
+                      <dd className="text-slate-700">{service.items.join('・')}</dd>
+                    </div>
+                    {deliverables.length > 0 ? (
+                      <div className="grid gap-1 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6">
+                        <dt className="font-bold text-brand-ink">お渡しするもの</dt>
+                        <dd className="text-slate-700">{deliverables.join('・')}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                  <Link
+                    to={`/services/${service.slug}/`}
+                    onClick={() => trackEvent('service_detail_click', { placement: 'services_cta', service: service.slug })}
+                    className="mt-8 inline-flex w-fit items-center gap-3 border border-brand-primary-700 px-6 py-3.5 text-sm font-bold tracking-[0.08em] text-brand-primary-700 transition-colors hover:bg-brand-primary-700 hover:text-white"
+                  >
+                    詳しく見る
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+                <ServiceVisual slug={service.slug} />
+              </div>
             </article>
           );
         })}

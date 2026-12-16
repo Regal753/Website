@@ -24,7 +24,8 @@ const HomePage: React.FC = () => (
     <section className="bg-brand-night py-16 text-white md:py-20" aria-labelledby="home-contact-title">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
         <div className="max-w-2xl">
-          <h2 id="home-contact-title" className="text-[1.85rem] font-bold leading-[1.2] md:text-[2.4rem]">
+          <p className="text-xs font-bold tracking-[0.22em] text-brand-accent-300">CONTACT</p>
+          <h2 id="home-contact-title" className="mt-4 text-[1.85rem] font-bold leading-[1.25] tracking-[0.02em] md:text-[2.4rem]">
             ご相談・お見積り
           </h2>
           <p className="mt-4 text-base leading-8 text-slate-300">
@@ -34,7 +35,7 @@ const HomePage: React.FC = () => (
         <Link
           to="/contact"
           onClick={() => trackEvent('cta_click', { placement: 'home_closing', target: 'contact' })}
-          className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-brand-ink transition-colors hover:bg-slate-200"
+          className="inline-flex w-fit shrink-0 items-center gap-3 bg-brand-accent-500 px-7 py-4 text-sm font-bold tracking-[0.08em] text-brand-night transition-colors hover:bg-brand-accent-400"
         >
           お問い合わせ
           <ArrowRight className="h-4 w-4" />

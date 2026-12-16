@@ -285,7 +285,10 @@ describe('site audit remediation', () => {
     expect(playerSource).toContain('3,000円に届かない期は次の期に繰り越します');
     expect(playerSource).toContain('BGM_ARTICLE_PATH');
     expect(read('./content/articles/bgm-revenue-share-how-we-work.md')).toContain('違約金はありません');
-    expect(read('./components/Services.tsx')).not.toContain('<img');
+    // 事業の写真は site.photos.ts で一元管理し、線画やAI生成の画像（services/*-gallery など）は使わない
+    expect(read('./components/Services.tsx')).toContain('sitePhotos.services[service.slug]');
+    expect(read('./components/Services.tsx')).not.toContain('coverVariant');
+    expect(read('./site.photos.ts')).not.toMatch(/gallery|placeholders|hero-illustration/);
     expect(read('./components/Header.tsx')).toContain('images/logo-80.webp');
   });
 
