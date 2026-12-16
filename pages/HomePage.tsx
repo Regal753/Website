@@ -1,24 +1,46 @@
 import React from 'react';
+import { Link } from 'react-router';
+import { ArrowRight } from 'lucide-react';
 import ArticlesPreview from '../components/ArticlesPreview';
 import BusinessTrust from '../components/BusinessTrust';
 import BusinessFAQ from '../components/BusinessFAQ';
-import Cases from '../components/Cases';
 import Hero from '../components/Hero';
 import News from '../components/News';
 import Process from '../components/Process';
 import Services from '../components/Services';
+import { trackEvent } from '../utils/analytics';
 
-// トップは会社全体の顔。事業ごとの宣伝（BGMの試聴や条件など）は事業内容の枠と各事業ページに置く
+// トップは会社全体の顔。事業ごとの宣伝（BGMの試聴や条件など）は事業内容の枠と各事業ページに置く。
+// 順番：会社 → 事業と納品物 → 会社情報・協業 → 記事 → 流れ・FAQ → お知らせ → お問い合わせ
 const HomePage: React.FC = () => (
   <>
     <Hero />
     <Services />
-    <Cases />
-    <ArticlesPreview />
     <BusinessTrust />
+    <ArticlesPreview />
     <Process />
     <BusinessFAQ />
     <News />
+    <section className="bg-brand-night py-16 text-white md:py-20" aria-labelledby="home-contact-title">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+        <div className="max-w-2xl">
+          <h2 id="home-contact-title" className="text-[1.85rem] font-bold leading-[1.2] md:text-[2.4rem]">
+            ご相談・お見積り
+          </h2>
+          <p className="mt-4 text-base leading-8 text-slate-300">
+            頼みたいことがまだ固まっていなくても構いません。分かる範囲で内容をお送りいただければ、お手伝いできる範囲と費用をお返しします。
+          </p>
+        </div>
+        <Link
+          to="/contact"
+          onClick={() => trackEvent('cta_click', { placement: 'home_closing', target: 'contact' })}
+          className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-brand-ink transition-colors hover:bg-slate-200"
+        >
+          お問い合わせ
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </section>
   </>
 );
 

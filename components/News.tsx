@@ -15,7 +15,7 @@ const News: React.FC = () => {
     <section className="bg-paper py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-          <SectionHeading
+          <SectionHeading size="sub"
             eyebrow="NEWS"
             title="お知らせ"
             lead="事業内容の更新や、外部メディアへの掲載をお知らせします。"

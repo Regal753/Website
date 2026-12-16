@@ -181,7 +181,7 @@ const ServiceDetailPage: React.FC = () => {
           {relatedCases.length > 0 && (
             <section className="mt-8">
               <h2 className="mb-2 text-xl font-semibold text-brand-ink">納品するもの</h2>
-              <p className="mb-4 text-sm leading-7 text-slate-700">表の中身は架空の見本です。</p>
+              <p className="mb-4 text-sm leading-7 text-slate-700">表の中身は架空の記入例です。</p>
               <div className="divide-y divide-slate-200 border-y border-slate-200">
                 {relatedCases.map((item) => (
                   <article key={item.title} className="grid gap-4 py-6 lg:grid-cols-[220px_minmax(0,1fr)]">

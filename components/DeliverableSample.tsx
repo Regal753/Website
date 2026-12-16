@@ -5,11 +5,11 @@ import { DeliverableSample as Sample } from '../types';
 const DeliverableSample: React.FC<{ sample: Sample }> = ({ sample }) => (
   <figure className="overflow-hidden rounded-md border border-slate-300 bg-white">
     <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-paper-alt px-3 py-2">
-      <p className="text-xs font-semibold text-brand-ink">{sample.name}</p>
-      <p className="shrink-0 text-[11px] font-medium text-slate-600">見本</p>
+      <p className="text-sm font-semibold text-brand-ink">{sample.name}</p>
+      <p className="shrink-0 text-xs font-medium text-slate-600">架空の記入例</p>
     </div>
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[17rem] border-collapse text-left text-[11px] leading-5 text-slate-700 sm:text-xs">
+      <table className="w-full min-w-[18rem] border-collapse text-left text-[13px] leading-6 text-slate-700 sm:text-sm">
         <thead>
           <tr className="border-b border-slate-200">
             {sample.columns.map((column) => (

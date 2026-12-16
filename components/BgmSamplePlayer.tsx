@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Link } from 'react-router';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
+import { BGM_ARTICLE_PATH } from './BgmRevenueFlow';
 
 // 試聴曲「落ち着いた曲」（public/audio/samples/sample-calm.mp3）の音量を72区間で測った値。
 // 曲を差し替えたら、同じ方法で測り直す。
@@ -12,12 +14,13 @@ const WAVEFORM = [
 ];
 const SAMPLE_SECONDS = 30;
 
-// 記事「YouTubeチャンネルにBGMを無料で提供できる理由と、80%をお支払いする仕組み」と同じ条件
+// 記事「YouTubeチャンネルにBGMを無料で提供できる理由と、80%をお支払いする仕組み」と同じ条件。
+// 80%は、管理団体が手数料を差し引いて当社に分配した額に対する割合（記事の「お金の流れ」の節）
 const TERMS = [
-  { label: '制作費', value: '無料。月額費もありません' },
-  { label: 'お支払い', value: '著作権使用料の80%' },
-  { label: '使える場所', value: 'YouTubeと、ほかのSNS' },
-  { label: '解約', value: 'いつでも。違約金はありません' },
+  { label: '制作費', value: '無料・月額費なし' },
+  { label: 'お支払い', value: '当社が受け取る分配額の80%' },
+  { label: '使える場所', value: 'YouTube・ほかのSNS' },
+  { label: '解約', value: 'いつでも可能・違約金なし' },
 ] as const;
 
 const formatTime = (seconds: number) => `0:${String(Math.floor(seconds)).padStart(2, '0')}`;
@@ -102,8 +105,15 @@ const BgmSamplePlayer: React.FC<Props> = ({ placement }) => {
         ))}
       </dl>
       <p className="mt-5 text-xs leading-6 text-slate-400">
-        YouTubeチャンネル向けのBGMの条件です。実際の曲は、チャンネルに合わせて一から制作します。
+        YouTubeチャンネル向けのBGMの条件です。実際の曲は、チャンネルに合わせて一から制作します。契約は1年の自動更新で、3,000円に届かない期は次の期に繰り越します。
       </p>
+      <Link
+        to={BGM_ARTICLE_PATH}
+        onClick={() => trackEvent('article_click', { placement: `bgm_player_${placement}`, target: 'bgm-revenue-share-how-we-work' })}
+        className="mt-4 inline-flex items-center gap-2 border-b border-white/40 pb-0.5 text-sm font-semibold hover:border-white"
+      >
+        分配額の計算・お支払い・解約後の扱いを読む <ArrowRight className="h-4 w-4" />
+      </Link>
     </div>
   );
 };

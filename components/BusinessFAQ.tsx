@@ -34,7 +34,7 @@ const BusinessFAQ: React.FC = () => {
   return (
     <section id="faq" className="bg-paper-alt py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
+        <SectionHeading size="sub"
           eyebrow="FAQ"
           title="発注前のご質問"
           lead="費用、必要な資料、BGMの権利について、お問い合わせの前によく聞かれることをまとめました。"

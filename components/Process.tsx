@@ -34,7 +34,7 @@ const Process: React.FC = () => {
   return (
     <section id={SectionId.PROCESS} className="bg-paper py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
+        <SectionHeading size="sub"
           eyebrow="FLOW"
           title="ご発注までの流れ"
           lead="まず資料とご希望を伺い、お手伝いできる範囲と費用をお出しします。作業は、ご発注をいただいてから始めます。"

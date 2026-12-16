@@ -20,7 +20,7 @@ const corporateCopySource = [
   heroSource,
   read('./components/Header.tsx'),
   read('./components/Services.tsx'),
-  read('./components/Cases.tsx'),
+  read('./components/ServiceVisuals.tsx'),
   read('./components/DeliverableSample.tsx'),
   read('./components/BgmRevenueFlow.tsx'),
   read('./components/BgmSamplePlayer.tsx'),
@@ -161,7 +161,7 @@ describe('site audit remediation', () => {
   it('uses direct corporate headings and excludes vague campaign copy', () => {
     expect(corporateCopySource).toContain('会社情報');
     expect(corporateCopySource).not.toContain('法人情報と発注前の確認事項');
-    expect(corporateCopySource).toContain('納品するもの');
+    expect(corporateCopySource).toContain('お渡しするもの');
     expect(corporateCopySource).not.toContain('ご相談の例');
     expect(corporateCopySource).toContain('ご発注までの流れ');
 
@@ -185,11 +185,12 @@ describe('site audit remediation', () => {
   });
 
   it('shows deliverables as labeled fictional samples, not customer proof', () => {
-    const casesSource = read('./components/Cases.tsx');
+    const casesSource = read('./components/Services.tsx') + read('./components/ServiceVisuals.tsx');
     const sampleSource = read('./components/DeliverableSample.tsx');
-    expect(casesSource).toContain('表の中身は架空の見本です。');
-    expect(serviceDetailSource).toContain('表の中身は架空の見本です。');
-    expect(sampleSource).toContain('見本');
+    expect(casesSource).toContain('図の中身は架空の記入例です。');
+    expect(read('./components/ServiceVisuals.tsx').match(/架空の記入例<\/span>/g)?.length).toBe(2);
+    expect(serviceDetailSource).toContain('表の中身は架空の記入例です。');
+    expect(sampleSource).toContain('架空の記入例');
     expect(casesSource + sampleSource).not.toMatch(/導入社数|顧客満足度|成功率|実績\s*\d+/);
   });
 
@@ -274,12 +275,15 @@ describe('site audit remediation', () => {
     expect(heroSource).toContain('serviceCatalog.map');
     expect(heroSource).not.toContain('BgmSamplePlayer');
     expect(heroSource).not.toContain('sample-calm');
-    expect(read('./components/Services.tsx')).toContain('<BgmSamplePlayer placement="home_services" />');
+    expect(read('./components/ServiceVisuals.tsx')).toContain('<BgmSamplePlayer placement="home_services" />');
+    expect(read('./components/Services.tsx')).toContain('<ServiceVisual slug={service.slug} />');
     expect(serviceDetailSource).toContain('<BgmSamplePlayer placement="service_detail" />');
     expect(playerSource).toContain('const WAVEFORM = [');
     expect(playerSource).toContain('preload="none"');
-    expect(playerSource).toContain('著作権使用料の80%');
-    expect(playerSource).toContain('いつでも。違約金はありません');
+    expect(playerSource).toContain('当社が受け取る分配額の80%');
+    expect(playerSource).toContain('いつでも可能・違約金なし');
+    expect(playerSource).toContain('3,000円に届かない期は次の期に繰り越します');
+    expect(playerSource).toContain('BGM_ARTICLE_PATH');
     expect(read('./content/articles/bgm-revenue-share-how-we-work.md')).toContain('違約金はありません');
     expect(read('./components/Services.tsx')).not.toContain('<img');
     expect(read('./components/Header.tsx')).toContain('images/logo-80.webp');
@@ -297,7 +301,7 @@ describe('site audit remediation', () => {
   });
 
   it('keeps small text at WCAG AA contrast on the cream palette', () => {
-    const sources = ['Cases', 'BusinessTrust', 'News', 'CompanyInfo', 'Contact', 'Footer', 'BusinessFAQ']
+    const sources = ['ServiceVisuals', 'BusinessTrust', 'News', 'CompanyInfo', 'Contact', 'Footer', 'BusinessFAQ']
       .map((component) => read(`./components/${component}.tsx`))
       .concat(serviceDetailSource)
       .join('\n');
@@ -314,10 +318,10 @@ describe('site audit remediation', () => {
   });
 
   it('keeps one section-heading pattern and a small surface palette', () => {
-    for (const component of ['Services', 'Cases', 'Process', 'BusinessFAQ', 'News']) {
+    for (const component of ['Services', 'Process', 'BusinessFAQ', 'News']) {
       expect(read(`./components/${component}.tsx`)).toContain('<SectionHeading');
     }
-    const homeSources = ['Hero', 'Services', 'Cases', 'BusinessTrust', 'Process', 'BusinessFAQ', 'News', 'Header', 'Footer']
+    const homeSources = ['Hero', 'Services', 'ServiceVisuals', 'BgmSamplePlayer', 'BusinessTrust', 'Process', 'BusinessFAQ', 'News', 'Header', 'Footer']
       .map((component) => read(`./components/${component}.tsx`))
       .join('\n');
     expect(homeSources).not.toMatch(/bg-\[#(fbf8ee|e1e2d2|eeeee0|f3f1e7|fffde9)\]/);

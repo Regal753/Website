@@ -36,7 +36,17 @@ const BgmRevenueFlow: React.FC<Props> = ({ placement }) => (
               isLast ? 'border-brand-accent-600' : 'border-slate-300'
             }`}
           >
-            <p className={`text-sm font-bold ${isLast ? 'text-brand-accent-700' : 'text-slate-600'}`}>{step.who}</p>
+            <p className={`flex items-center gap-2.5 text-sm font-bold ${isLast ? 'text-brand-accent-700' : 'text-slate-600'}`}>
+              <span
+                aria-hidden="true"
+                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs tabular-nums ${
+                  isLast ? 'bg-brand-accent-600 text-white' : 'bg-slate-200 text-brand-ink'
+                }`}
+              >
+                {index + 1}
+              </span>
+              {step.who}
+            </p>
             <p className={`mt-1.5 text-base leading-7 ${isLast ? 'font-semibold text-brand-ink' : 'text-slate-700'}`}>
               {step.what}
             </p>
