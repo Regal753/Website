@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import NotFoundPage from './NotFoundPage';
 import { getServiceBySlug, serviceCatalog } from '../services.catalog';
 import { siteConfig } from '../site.config';
@@ -10,13 +10,15 @@ import ArticleList from '../components/ArticleList';
 import BgmRevenueFlow from '../components/BgmRevenueFlow';
 import BgmSamplePlayer from '../components/BgmSamplePlayer';
 import DeliverableSample from '../components/DeliverableSample';
+import PageHero from '../components/PageHero';
+import { photoAt, sitePhotos } from '../site.photos';
+import { SERVICE_EN } from '../utils/serviceLabels';
 
 const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const navigate = useNavigate();
   const service = slug ? getServiceBySlug(slug) : undefined;
-  const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
   useEffect(() => {
     if (slug && service) {
@@ -31,11 +33,6 @@ const ServiceDetailPage: React.FC = () => {
     () => (service ? getArticlesByService(service.slug as ArticleServiceSlug) : []),
     [service],
   );
-
-  const slideImagePaths = useMemo(() => {
-    if (!service) return [];
-    return [service.media.listImage];
-  }, [service]);
 
   const otherServices = useMemo(() => {
     if (!service) return [];
@@ -57,41 +54,27 @@ const ServiceDetailPage: React.FC = () => {
     return <NotFoundPage />;
   }
 
-  const Icon = service.icon;
   const phoneDisplay = siteConfig.companyProfile.phone || '';
   const phoneHref = phoneDisplay.replace(/[^\d+]/g, '');
 
-  return (
-    <section className="bg-paper pt-28 pb-20 md:pb-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 py-2 text-sm text-brand-primary-700 transition-colors hover:text-brand-primary-800"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          トップへ戻る
-        </Link>
+  const serviceNumber = serviceCatalog.findIndex((item) => item.slug === service.slug) + 1;
 
-        <article className="mt-4 border-y border-slate-300 px-1 py-8 md:px-8 md:py-10">
+  return (
+    <section className="bg-paper pb-20 md:pb-24">
+      <PageHero
+        eyebrow={`SERVICE 0${serviceNumber} — ${SERVICE_EN[service.slug] ?? ''}`}
+        title={service.slug === 'music-publishing' ? (
+          <>音楽出版・<br className="md:hidden" />BGM制作</>
+        ) : service.title}
+        lead={service.detailLead}
+        photo={sitePhotos.services[service.slug]}
+        back={{ to: '/', label: 'トップへ戻る' }}
+      />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <article className="pt-12 md:pt-16">
           <div>
             <div>
-              <div className="flex items-start gap-4">
-                <div
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-paper-alt"
-                >
-                  <Icon className="h-6 w-6 text-brand-primary-700" />
-                </div>
-                <div>
-                  <h1 className="mt-1 text-3xl font-semibold text-brand-ink md:text-4xl">
-                    {service.slug === 'music-publishing' ? (
-                      <>音楽出版・<br className="md:hidden" />BGM制作</>
-                    ) : service.title}
-                  </h1>
-                  <p className="mt-4 leading-relaxed text-slate-600">{service.detailLead}</p>
-                </div>
-              </div>
-
-              <p className="mt-5 max-w-3xl text-sm leading-relaxed text-slate-600 md:text-base">
+              <p className="max-w-3xl text-base leading-8 text-slate-700">
                 {service.detailSummary}
               </p>
               {service.slug === 'music-publishing' && (
@@ -162,13 +145,6 @@ const ServiceDetailPage: React.FC = () => {
                 </div>
               ))}
             </div>
-          </section>
-
-          <section className="mt-10" aria-label={`${service.title}の掲載画像`}>
-            {slideImagePaths.map((imagePath) => (
-              <img key={imagePath} src={asset(imagePath)} alt={`${service.title}の掲載画像`} width={1350} height={900} className="aspect-[3/2] h-auto w-full max-w-2xl rounded-lg border border-slate-200" loading="lazy" decoding="async" />
-            ))}
-            <p className="mt-2 text-xs text-slate-600">サービス内容を表すイラストです。</p>
           </section>
 
           {relatedArticles.length > 0 && (
@@ -282,18 +258,22 @@ const ServiceDetailPage: React.FC = () => {
             </div>
           </section>
 
-          <div className="mt-8 rounded-lg border border-brand-primary-200 bg-brand-primary-50 p-5">
-            <h2 className="text-xl font-semibold text-brand-ink">ご相談・お見積り</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+          <div className="mt-12 bg-brand-night px-6 py-8 text-white md:px-10 md:py-10">
+            <p className="flex items-center gap-3 text-xs font-bold tracking-[0.22em] text-brand-accent-300">
+              <span aria-hidden="true" className="h-px w-8 bg-brand-accent-300" />
+              CONTACT
+            </p>
+            <h2 className="mt-4 text-2xl font-bold">ご相談・お見積り</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/80">
               今の運用状況とご希望を伺い、作業内容・納品物・スケジュール・費用をお見積りでお出しします。
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/contact"
                 onClick={() =>
                   trackEvent('cta_click', { placement: 'service_detail', service: service.slug, target: 'contact' })
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-primary-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-800"
+                className="inline-flex items-center justify-center gap-3 bg-brand-accent-500 px-6 py-3.5 text-sm font-bold tracking-[0.06em] text-brand-night transition-colors hover:bg-brand-accent-400"
               >
                 お問い合わせフォーム
                 <ArrowRight className="h-4 w-4" />
@@ -302,7 +282,7 @@ const ServiceDetailPage: React.FC = () => {
                 <a
                   href={`tel:${phoneHref}`}
                   onClick={() => trackEvent('phone_click', { placement: 'service_detail', service: service.slug })}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100"
+                  className="inline-flex items-center justify-center gap-2 border border-white/50 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white hover:text-brand-night"
                 >
                   <Phone className="h-4 w-4" />
                   電話：{phoneDisplay}
@@ -312,19 +292,40 @@ const ServiceDetailPage: React.FC = () => {
           </div>
         </article>
 
-        <section className="mt-8">
-          <h2 className="mb-4 text-xl font-semibold text-brand-ink">その他の事業</h2>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {otherServices.map((item) => (
-              <Link
-                key={item.slug}
-                to={`/services/${item.slug}/`}
-                className="rounded-lg border border-slate-200 bg-paper-card p-4 transition-colors hover:border-brand-primary-300 hover:bg-brand-primary-50/40"
-              >
-                <p className="font-semibold text-brand-ink">{item.title}</p>
-                <p className="mt-1 text-sm text-slate-600">{item.description}</p>
-              </Link>
-            ))}
+        <section className="mt-16">
+          <p className="flex items-center gap-3 text-xs font-bold tracking-[0.22em] text-brand-accent-700">
+            <span aria-hidden="true" className="h-px w-8 bg-brand-accent-500" />
+            OTHER SERVICES
+          </p>
+          <h2 className="mb-6 mt-3 text-xl font-bold text-brand-ink">その他の事業</h2>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {otherServices.map((item) => {
+              const photo = sitePhotos.services[item.slug];
+              return (
+                <Link
+                  key={item.slug}
+                  to={`/services/${item.slug}/`}
+                  className="group relative isolate flex min-h-[11rem] flex-col justify-end overflow-hidden bg-brand-night p-6 text-white"
+                >
+                  {photo ? (
+                    <img
+                      src={photoAt(photo, 800)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : null}
+                  <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-night via-brand-night/75 to-brand-night/30" />
+                  <span className="text-xs font-bold tracking-[0.2em] text-brand-accent-300">{SERVICE_EN[item.slug] ?? ''}</span>
+                  <span className="mt-1.5 flex items-center justify-between gap-4 text-lg font-bold">
+                    {item.title}
+                    <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </span>
+                  <span className="mt-2 text-sm leading-6 text-white/80">{item.description}</span>
+                </Link>
+              );
+            })}
           </div>
         </section>
       </div>

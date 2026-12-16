@@ -2,7 +2,8 @@
 // 外部から直接読み込んでいる。本番に出す前に、本人の確認を取ってから public/images/photos/ に保存して差し替える。
 // AI生成の画像は使わない（2016〜2021年に投稿された写真から選んだ）。
 
-type Photo = { src: string; alt: string };
+export type SitePhoto = { src: string; alt: string };
+type Photo = SitePhoto;
 
 const unsplash = (id: string, alt: string): Photo => ({
   src: `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75`,

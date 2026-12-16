@@ -15,6 +15,7 @@ import {
 import { ContactFormState, SectionId } from '../types';
 import { siteConfig } from '../site.config';
 import { trackEvent } from '../utils/analytics';
+import PageHero from './PageHero';
 
 const INITIAL_FORM: ContactFormState = {
   name: '',
@@ -372,18 +373,18 @@ const Contact: React.FC = () => {
   return (
     <section
       id={SectionId.CONTACT}
-      className="bg-paper pt-28 pb-20 md:pb-24"
+      className="bg-paper pb-20 md:pb-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="border-b border-slate-300 pb-8">
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-brand-ink md:text-5xl">お問い合わせ</h1>
-          <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700">
-            音楽、YouTube、制作進行についてのご相談を受け付けています。頼みたいことがまだ固まっていなくても、分かる範囲でお送りください。
-          </p>
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
-            {CONTACT_PROMISES.map((item) => <span key={item} className="border-l-2 border-brand-primary-700 pl-3">{item}</span>)}
-          </div>
+      <PageHero
+        eyebrow="CONTACT"
+        title="お問い合わせ"
+        lead="音楽、YouTube、制作進行についてのご相談を受け付けています。頼みたいことがまだ固まっていなくても、分かる範囲でお送りください。"
+      >
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
+          {CONTACT_PROMISES.map((item) => <span key={item} className="border-l-2 border-brand-accent-400 pl-3">{item}</span>)}
         </div>
+      </PageHero>
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
 
         {isSubmitted && (
           <div
@@ -391,7 +392,7 @@ const Contact: React.FC = () => {
             role="status"
             aria-live="polite"
             tabIndex={-1}
-            className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50 px-5 py-4"
+            className="mt-6 rounded-sm border border-emerald-200 bg-emerald-50 px-5 py-4"
           >
             <p className="text-sm font-semibold text-emerald-800">お問い合わせを受け付けました。</p>
             <p className="mt-1 text-sm leading-relaxed text-emerald-900/90">
@@ -402,7 +403,7 @@ const Contact: React.FC = () => {
                 <a
                   href={`tel:${companyPhoneHref}`}
                   onClick={() => trackEvent('phone_click', { placement: 'contact_success_banner' })}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
                 >
                   <Phone className="h-4 w-4" />
                   電話する（{companyPhoneDisplay}）
@@ -410,7 +411,7 @@ const Contact: React.FC = () => {
               )}
               <Link
                 to="/"
-                className="inline-flex items-center justify-center rounded-lg border border-emerald-300 bg-white px-5 py-2.5 text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-100"
+                className="inline-flex items-center justify-center rounded-sm border border-emerald-300 bg-white px-5 py-2.5 text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-100"
               >
                 トップへ戻る
               </Link>
@@ -504,7 +505,7 @@ const Contact: React.FC = () => {
                       name="name"
                       value={form.name}
                       onChange={(event) => updateField('name', event.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
+                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
                       autoComplete="name"
                       aria-invalid={fieldErrors.name ? 'true' : 'false'}
                       aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
@@ -524,7 +525,7 @@ const Contact: React.FC = () => {
                       name="company"
                       value={company}
                       onChange={(event) => setCompany(event.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
+                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
                       autoComplete="organization"
                     />
                   </label>
@@ -537,7 +538,7 @@ const Contact: React.FC = () => {
                       name="email"
                       value={form.email}
                       onChange={(event) => updateField('email', event.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
+                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
                       autoComplete="email"
                       inputMode="email"
                       spellCheck={false}
@@ -559,7 +560,7 @@ const Contact: React.FC = () => {
                       name="phone"
                       value={phone}
                       onChange={(event) => setPhone(event.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
+                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
                       autoComplete="tel"
                       inputMode="tel"
                     />
@@ -577,7 +578,7 @@ const Contact: React.FC = () => {
                       name="inquiry_type"
                       value={form.type}
                       onChange={(event) => updateField('type', event.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
+                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
                       aria-invalid={fieldErrors.type ? 'true' : 'false'}
                       aria-describedby={fieldErrors.type ? 'contact-type-error' : undefined}
                       required
@@ -604,7 +605,7 @@ const Contact: React.FC = () => {
                       value={form.message}
                       onChange={(event) => updateField('message', event.target.value)}
                       rows={7}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
+                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-primary-500"
                       aria-invalid={fieldErrors.message ? 'true' : 'false'}
                       aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
                       required
@@ -633,7 +634,7 @@ const Contact: React.FC = () => {
                       multiple
                       onChange={handleFileChange}
                       accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.png,.jpg,.jpeg,.webp,.mp4,.mov"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-slate-700"
+                      className="mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-slate-900 file:mr-3 file:rounded-none file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-slate-700"
                       aria-invalid={fieldErrors.attachments ? 'true' : 'false'}
                       aria-describedby={fieldErrors.attachments ? 'contact-attachments-error' : undefined}
                     />
@@ -652,7 +653,7 @@ const Contact: React.FC = () => {
                     </label>
                   )}
 
-                  <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-4">
+                  <label className="flex cursor-pointer items-start gap-3 rounded-sm border border-slate-200 bg-white p-4">
                     <input
                       ref={consentInputRef}
                       type="checkbox"
@@ -704,13 +705,13 @@ const Contact: React.FC = () => {
                   role="alert"
                   aria-live="assertive"
                   tabIndex={-1}
-                  className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                  className="rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
                 >
                   <p>{error}</p>
                   <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                     <a
                       href={fallbackMailHref}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-300 bg-white px-4 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
+                      className="inline-flex items-center justify-center gap-2 rounded-sm border border-red-300 bg-white px-4 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
                     >
                       <Mail className="h-4 w-4" />
                       入力内容をメールで送る
@@ -719,7 +720,7 @@ const Contact: React.FC = () => {
                       href={siteConfig.contactFormUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-300 bg-white px-4 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
+                      className="inline-flex items-center justify-center gap-2 rounded-sm border border-red-300 bg-white px-4 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
                     >
                       <FileText className="h-4 w-4" />
                       Googleフォームを開く
@@ -731,7 +732,7 @@ const Contact: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-primary-700 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-primary-800 disabled:cursor-not-allowed disabled:opacity-70"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand-primary-700 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-primary-800 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
                 {isSubmitting ? '送信中…' : 'お問い合わせを送信'}
@@ -792,9 +793,9 @@ const Contact: React.FC = () => {
                       placement: 'contact_sidebar',
                     })
                   }
-                  className="flex items-start gap-3 rounded-lg border border-brand-primary-100 bg-brand-primary-50/70 p-4 transition-colors hover:bg-brand-primary-50"
+                  className="flex items-start gap-3 rounded-sm border border-brand-primary-100 bg-brand-primary-50/70 p-4 transition-colors hover:bg-brand-primary-50"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white text-brand-primary-700">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-white text-brand-primary-700">
                     <FileText className="h-5 w-5" />
                   </span>
                   <span>
@@ -811,9 +812,9 @@ const Contact: React.FC = () => {
 
                 <a
                   href={fallbackMailHref}
-                  className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50/80 p-4 transition-colors hover:bg-slate-50"
+                  className="flex items-start gap-3 rounded-sm border border-slate-200 bg-slate-50/80 p-4 transition-colors hover:bg-slate-50"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white text-brand-primary-700">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-white text-brand-primary-700">
                     <Mail className="h-5 w-5" />
                   </span>
                   <span>

@@ -103,8 +103,10 @@ describe('site audit remediation', () => {
   });
 
   it('keeps service images and publishes pre-contract scope information', () => {
-    expect(serviceDetailSource).toContain('slideImagePaths.map');
-    expect(serviceDetailSource).toContain('の掲載画像');
+    // 線画のイラストはやめ、トップと同じ写真の見出しの帯（PageHero）に事業の写真を敷く
+    expect(serviceDetailSource).toContain('<PageHero');
+    expect(serviceDetailSource).toContain('photo={sitePhotos.services[service.slug]}');
+    expect(serviceDetailSource).not.toContain('サービス内容を表すイラスト');
     expect(serviceDetailSource).not.toContain('業務イメージ');
     expect(serviceDetailSource).toContain('対象となる企業');
     expect(serviceDetailSource).toContain('ご相談時に必要な情報');
