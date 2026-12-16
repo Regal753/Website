@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const read = (relativePath: string): string =>
@@ -291,6 +291,14 @@ describe('site audit remediation', () => {
     expect(read('./components/Services.tsx')).toContain('sitePhotos.services[service.slug]');
     expect(read('./components/Services.tsx')).not.toContain('coverVariant');
     expect(read('./site.photos.ts')).not.toMatch(/gallery|placeholders|hero-illustration/);
+    // 写真はサイト内に保存したものだけを使い、外部から直接読み込まない
+    expect(read('./site.photos.ts')).toContain('images/photos/');
+    expect(read('./site.photos.ts')).not.toContain('`https://images.unsplash.com/${');
+    for (const name of ['kyoto-alley', 'music-publishing', 'sns-management', 'workflow-automation']) {
+      for (const width of [800, 1600]) {
+        expect(existsSync(`./public/images/photos/${name}-${width}.jpg`)).toBe(true);
+      }
+    }
     expect(read('./components/Header.tsx')).toContain('images/logo-80.webp');
   });
 

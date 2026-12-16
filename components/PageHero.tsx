@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
-import { photoAt, type SitePhoto } from '../site.photos';
+import { photoAt, photoSrcSet, type SitePhoto } from '../site.photos';
 
 type PageHeroProps = {
   // 英字の小見出し（真鍮色・字間を広げて表示）
@@ -21,7 +21,7 @@ const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, lead, photo, back, 
       <>
         <img
           src={photoAt(photo, 1600)}
-          srcSet={`${photoAt(photo, 800)} 800w, ${photoAt(photo, 1600)} 1600w, ${photoAt(photo, 2400)} 2400w`}
+          srcSet={photoSrcSet(photo)}
           sizes="100vw"
           alt={photo.alt}
           fetchPriority="high"

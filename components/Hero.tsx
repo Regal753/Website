@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '../site.config';
 import { serviceCatalog } from '../services.catalog';
-import { photoAt, sitePhotos } from '../site.photos';
+import { photoAt, photoSrcSet, sitePhotos } from '../site.photos';
 import { SectionId } from '../types';
 import { trackEvent } from '../utils/analytics';
 import { SERVICE_EN } from '../utils/serviceLabels';
@@ -15,7 +15,7 @@ const Hero: React.FC = () => {
     <section id={SectionId.HOME} className="relative isolate overflow-hidden bg-brand-night text-white">
       <img
         src={photoAt(photo, 1600)}
-        srcSet={`${photoAt(photo, 800)} 800w, ${photoAt(photo, 1600)} 1600w, ${photoAt(photo, 2400)} 2400w`}
+        srcSet={photoSrcSet(photo)}
         sizes="100vw"
         alt={photo.alt}
         fetchPriority="high"

@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { serviceCatalog } from '../services.catalog';
 import { siteConfig } from '../site.config';
-import { photoAt, sitePhotos } from '../site.photos';
+import { photoAt, photoSrcSet, sitePhotos } from '../site.photos';
 import ServiceVisual from './ServiceVisuals';
 import SectionHeading from './SectionHeading';
 import { SectionId } from '../types';
@@ -32,7 +32,7 @@ const Services: React.FC = () => (
                 {photo ? (
                   <img
                     src={photoAt(photo, 1400)}
-                    srcSet={`${photoAt(photo, 700)} 700w, ${photoAt(photo, 1400)} 1400w, ${photoAt(photo, 2000)} 2000w`}
+                    srcSet={photoSrcSet(photo)}
                     sizes="(min-width: 1280px) 1216px, 100vw"
                     alt={photo.alt}
                     loading="lazy"
