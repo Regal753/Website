@@ -10,10 +10,11 @@ const ArticlesPreview: React.FC = () => {
   if (!hasArticles) return null;
 
   return (
-    <section className="border-t border-slate-200 bg-paper py-16 md:py-24" aria-labelledby="articles-preview-title">
+    <section className="bg-paper-alt py-14 md:py-24" aria-labelledby="articles-preview-title">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="articles-preview-title"
+          size="sub"
           eyebrow="ARTICLES"
           title="記事"
           lead="BGMの権利やYouTube運用について、実務で気をつけていることを書いています。"

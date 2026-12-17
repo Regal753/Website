@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const read = (relativePath: string): string =>
@@ -20,7 +20,10 @@ const corporateCopySource = [
   heroSource,
   read('./components/Header.tsx'),
   read('./components/Services.tsx'),
-  read('./components/Cases.tsx'),
+  read('./components/ServiceVisuals.tsx'),
+  read('./components/DeliverableSample.tsx'),
+  read('./components/BgmRevenueFlow.tsx'),
+  read('./components/BgmSamplePlayer.tsx'),
   businessTrustSource,
   read('./components/Process.tsx'),
   read('./components/BusinessFAQ.tsx'),
@@ -94,14 +97,16 @@ describe('site audit remediation', () => {
   });
 
   it('presents support examples without defensive disclaimers', () => {
-    expect(serviceDetailSource).toContain('対応例');
+    expect(serviceDetailSource).toContain('納品するもの');
     expect(serviceDetailSource).not.toContain('顧客実績ではありません');
     expect(serviceDetailSource).not.toContain('公開している改善事例');
   });
 
   it('keeps service images and publishes pre-contract scope information', () => {
-    expect(serviceDetailSource).toContain('slideImagePaths.map');
-    expect(serviceDetailSource).toContain('の掲載画像');
+    // 線画のイラストはやめ、トップと同じ写真の見出しの帯（PageHero）に事業の写真を敷く
+    expect(serviceDetailSource).toContain('<PageHero');
+    expect(serviceDetailSource).toContain('photo={sitePhotos.services[service.slug]}');
+    expect(serviceDetailSource).not.toContain('サービス内容を表すイラスト');
     expect(serviceDetailSource).not.toContain('業務イメージ');
     expect(serviceDetailSource).toContain('対象となる企業');
     expect(serviceDetailSource).toContain('ご相談時に必要な情報');
@@ -112,8 +117,9 @@ describe('site audit remediation', () => {
   });
 
   it('keeps the inquiry flow estimate-first without publishing a price table', () => {
-    expect(serviceDetailSource).toContain('>お見積り</h2>');
-    expect(serviceDetailSource).not.toContain('>料金</h2>');
+    // 見出しは頭に真鍮色の線（H2_MARK）を付けるので、閉じタグ側で確かめる
+    expect(serviceDetailSource).toContain('お見積り</h2>');
+    expect(serviceDetailSource).not.toContain('料金</h2>');
   });
 
   it('uses calm public contact copy', () => {
@@ -150,7 +156,6 @@ describe('site audit remediation', () => {
   it('keeps service imagery and corporate trust information without duplicate proof cards', () => {
     expect(heroSource).not.toContain('主な確認内容');
     expect(heroSource).not.toContain('楽曲・権利情報と運用手順を整理');
-    expect(heroSource).toContain('hero-illustration.svg');
     expect(heroSource).not.toContain('PROOF_POINTS.map');
     expect(homePageSource).toContain('<BusinessTrust />');
     expect(processSource).not.toContain('お見積り前の確認事項');
@@ -159,7 +164,8 @@ describe('site audit remediation', () => {
   it('uses direct corporate headings and excludes vague campaign copy', () => {
     expect(corporateCopySource).toContain('会社情報');
     expect(corporateCopySource).not.toContain('法人情報と発注前の確認事項');
-    expect(corporateCopySource).toContain('ご相談の例');
+    expect(corporateCopySource).toContain('お渡しするもの');
+    expect(corporateCopySource).not.toContain('ご相談の例');
     expect(corporateCopySource).toContain('ご発注までの流れ');
 
     for (const phrase of [
@@ -179,6 +185,31 @@ describe('site audit remediation', () => {
     ]) {
       expect(corporateCopySource).not.toContain(phrase);
     }
+  });
+
+  it('shows deliverables as labeled fictional samples, not customer proof', () => {
+    const casesSource = read('./components/Services.tsx') + read('./components/ServiceVisuals.tsx');
+    const sampleSource = read('./components/DeliverableSample.tsx');
+    expect(casesSource).toContain('図の中身は架空の記入例です。');
+    expect(read('./components/ServiceVisuals.tsx').match(/架空の記入例<\/span>/g)?.length).toBe(2);
+    expect(serviceDetailSource).toContain('表の中身は架空の記入例です。');
+    expect(sampleSource).toContain('架空の記入例');
+    expect(casesSource + sampleSource).not.toMatch(/導入社数|顧客満足度|成功率|実績\s*\d+/);
+  });
+
+  it('keeps the BGM money flow identical to the published article', () => {
+    const flowSource = read('./components/BgmRevenueFlow.tsx');
+    const article = read('./content/articles/bgm-revenue-share-how-we-work.md');
+    // トップは会社全体の顔なので、BGMのお金の流れはBGM事業ページにだけ置く
+    expect(homePageSource).not.toContain('BgmRevenueFlow');
+    expect(serviceDetailSource).toContain('<BgmRevenueFlow placement="service_detail" />');
+    expect(flowSource).toContain("'/articles/bgm-revenue-share-how-we-work/'");
+    for (const fact of ['80%', '制作費も月額費もいただきません', '手数料を差し引', '見込み額のお約束はしていません']) {
+      expect(flowSource).toContain(fact);
+      expect(article).toContain(fact);
+    }
+    expect(flowSource).toContain('管理団体が手数料を差し引いて当社に分配した額に対する割合です');
+    expect(article).toContain('管理団体が手数料を差し引いて当社に分配した額に対する割合です');
   });
 
   it('describes the legal entity in Organization structured data', () => {
@@ -236,18 +267,41 @@ describe('site audit remediation', () => {
 
   it('publishes service-specific questions and a current factual update', () => {
     expect(serviceDetailSource).toContain('よくあるご質問');
-    expect(serviceDetailSource).toContain('service.faqs.map');
+    // 質問の一覧はトップと共通の部品（FaqList）で出す
+    expect(serviceDetailSource).toContain('<FaqList items={service.faqs} />');
+    expect(read('./components/BusinessFAQ.tsx')).toContain('<FaqList items={faqs} />');
     expect(siteConfigSource).toContain("date: '2026.08.15'");
     expect(siteConfigSource).toContain('発注前のFAQ、法務ページを更新');
     expect(newsSource).toContain('siteConfig.newsItems');
   });
 
-  it('uses an uncropped line-art hero and responsive service covers', () => {
-    expect(heroSource).toContain('hero-illustration.svg');
-    expect(heroSource).toContain('width={900}');
-    expect(heroSource).toContain('aspect-[3/2]');
-    expect(heroSource).not.toContain('object-cover');
-    expect(read('./components/Services.tsx')).toContain('coverVariant(service.media.listImage, 480)');
+  it('keeps the hero company-wide and puts the BGM sample in the BGM business slots', () => {
+    const playerSource = read('./components/BgmSamplePlayer.tsx');
+    expect(heroSource).toContain('serviceCatalog.map');
+    expect(heroSource).not.toContain('BgmSamplePlayer');
+    expect(heroSource).not.toContain('sample-calm');
+    expect(read('./components/ServiceVisuals.tsx')).toContain('<BgmSamplePlayer placement="home_services" />');
+    expect(read('./components/Services.tsx')).toContain('<ServiceVisual slug={service.slug} />');
+    expect(serviceDetailSource).toContain('<BgmSamplePlayer placement="service_detail" />');
+    expect(playerSource).toContain('const WAVEFORM = [');
+    expect(playerSource).toContain('preload="none"');
+    expect(playerSource).toContain('当社が受け取る分配額の80%');
+    expect(playerSource).toContain('いつでも可能・違約金なし');
+    expect(playerSource).toContain('3,000円に届かない期は次の期に繰り越します');
+    expect(playerSource).toContain('BGM_ARTICLE_PATH');
+    expect(read('./content/articles/bgm-revenue-share-how-we-work.md')).toContain('違約金はありません');
+    // 事業の写真は site.photos.ts で一元管理し、線画やAI生成の画像（services/*-gallery など）は使わない
+    expect(read('./components/Services.tsx')).toContain('sitePhotos.services[service.slug]');
+    expect(read('./components/Services.tsx')).not.toContain('coverVariant');
+    expect(read('./site.photos.ts')).not.toMatch(/gallery|placeholders|hero-illustration/);
+    // 写真はサイト内に保存したものだけを使い、外部から直接読み込まない
+    expect(read('./site.photos.ts')).toContain('images/photos/');
+    expect(read('./site.photos.ts')).not.toContain('`https://images.unsplash.com/${');
+    for (const name of ['meeting-room', 'music-publishing', 'sns-management', 'workflow-automation']) {
+      for (const width of [800, 1600]) {
+        expect(existsSync(`./public/images/photos/${name}-${width}.jpg`)).toBe(true);
+      }
+    }
     expect(read('./components/Header.tsx')).toContain('images/logo-80.webp');
   });
 
@@ -263,7 +317,7 @@ describe('site audit remediation', () => {
   });
 
   it('keeps small text at WCAG AA contrast on the cream palette', () => {
-    const sources = ['Cases', 'BusinessTrust', 'News', 'CompanyInfo', 'Contact', 'Footer', 'BusinessFAQ']
+    const sources = ['ServiceVisuals', 'BusinessTrust', 'News', 'CompanyInfo', 'Contact', 'Footer', 'BusinessFAQ']
       .map((component) => read(`./components/${component}.tsx`))
       .concat(serviceDetailSource)
       .join('\n');
@@ -280,15 +334,15 @@ describe('site audit remediation', () => {
   });
 
   it('keeps one section-heading pattern and a small surface palette', () => {
-    for (const component of ['Services', 'Cases', 'Process', 'BusinessFAQ', 'News']) {
+    for (const component of ['Services', 'Process', 'BusinessFAQ', 'News']) {
       expect(read(`./components/${component}.tsx`)).toContain('<SectionHeading');
     }
-    const homeSources = ['Hero', 'Services', 'Cases', 'BusinessTrust', 'Process', 'BusinessFAQ', 'News', 'Header', 'Footer']
+    const homeSources = ['Hero', 'Services', 'ServiceVisuals', 'BgmSamplePlayer', 'BusinessTrust', 'Process', 'BusinessFAQ', 'News', 'Header', 'Footer']
       .map((component) => read(`./components/${component}.tsx`))
       .join('\n');
     expect(homeSources).not.toMatch(/bg-\[#(fbf8ee|e1e2d2|eeeee0|f3f1e7|fffde9)\]/);
     expect(homeSources).not.toContain('rounded-[28px]');
     expect(homeSources).not.toContain('blur-3xl');
-    expect(indexHtml).toContain('<meta name="theme-color" content="#fcfbf7" />');
+    expect(indexHtml).toContain('<meta name="theme-color" content="#ffffff" />');
   });
 });

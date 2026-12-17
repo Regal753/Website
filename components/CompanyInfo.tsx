@@ -4,6 +4,8 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { companyProfile, siteConfig } from '../site.config';
 import { serviceCatalog } from '../services.catalog';
 import { SectionId } from '../types';
+import { sitePhotos } from '../site.photos';
+import PageHero from './PageHero';
 
 const rows = [
   { label: '法人名', value: companyProfile.legalName },
@@ -18,18 +20,16 @@ const rows = [
 ] as const;
 
 const CompanyInfo: React.FC = () => (
-  <section id={SectionId.COMPANY} className="bg-paper pb-20 pt-28 md:pb-24">
+  <section id={SectionId.COMPANY} className="bg-paper pb-20 md:pb-24">
+    <PageHero eyebrow="COMPANY" title="会社情報" lead={siteConfig.positioning.companySummary} photo={sitePhotos.hero}>
+      <Link
+        to="/contact"
+        className="mt-8 inline-flex items-center gap-3 bg-brand-accent-500 px-6 py-3.5 text-sm font-bold tracking-[0.06em] text-brand-night transition-colors hover:bg-brand-accent-400"
+      >
+        お問い合わせ <ArrowRight className="h-4 w-4" />
+      </Link>
+    </PageHero>
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="border-b border-slate-300 pb-10 md:pb-12">
-        <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">COMPANY</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-brand-ink md:text-5xl">会社情報</h1>
-        <p className="mt-5 max-w-3xl text-base leading-8 text-slate-700">
-          {siteConfig.positioning.companySummary}
-        </p>
-        <Link to="/contact" className="mt-6 inline-flex items-center gap-2 border-b border-brand-primary-700 pb-1 text-sm font-semibold text-brand-primary-700 hover:text-brand-primary-800">
-          お問い合わせ <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
 
       <div className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.8fr)] lg:gap-20 md:py-16">
         <section aria-labelledby="company-facts-title">
@@ -47,7 +47,6 @@ const CompanyInfo: React.FC = () => (
         </section>
 
         <aside className="border-t border-slate-300 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-1">
-          <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">REPRESENTATIVE</p>
           <h2 className="mt-4 text-2xl font-semibold text-brand-ink">代表・相談窓口</h2>
           <p className="mt-4 text-base leading-8 text-slate-700">
             代表の{companyProfile.representative}がご相談の内容を伺い、お手伝いできる範囲と見通しをまとめてお返しします。
@@ -65,7 +64,6 @@ const CompanyInfo: React.FC = () => (
       </div>
 
       <section className="border-t border-slate-300 py-12 md:py-16" aria-labelledby="company-services-title">
-        <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">SERVICES</p>
         <h2 id="company-services-title" className="mt-3 text-2xl font-semibold text-brand-ink">事業内容</h2>
         <div className="mt-7 grid gap-7 md:grid-cols-3">
           {serviceCatalog.map((service) => (
@@ -79,7 +77,6 @@ const CompanyInfo: React.FC = () => (
       </section>
 
       <section className="border-t border-slate-300 pt-10" aria-labelledby="company-evidence-title">
-        <p className="text-xs font-semibold tracking-[0.12em] text-brand-primary-700">PUBLIC INFORMATION</p>
         <h2 id="company-evidence-title" className="mt-3 text-2xl font-semibold text-brand-ink">外部サイトで確認できる情報</h2>
         <div className="mt-7 grid gap-5 md:grid-cols-2">
           <a href={siteConfig.verificationLinks.corporateRegistry} target="_blank" rel="noreferrer" className="group border-l-2 border-slate-300 py-1 pl-5 hover:border-brand-primary-700">

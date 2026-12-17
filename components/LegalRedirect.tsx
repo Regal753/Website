@@ -23,7 +23,7 @@ const LegalRedirect: React.FC<LegalRedirectProps> = ({ title, target }) => {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={target}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-primary-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-800"
+              className="inline-flex items-center justify-center gap-2 bg-brand-primary-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-800"
             >
               {title}を開く
               <ArrowRight className="h-4 w-4" />

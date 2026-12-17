@@ -6,6 +6,7 @@ import { formatArticleDate, getArticleBySlug } from '../utils/articles';
 import { Markdown, markdownHeadingId, parseBlocks } from '../utils/markdown';
 import '../styles/journal.css';
 import NotFoundPage from './NotFoundPage';
+import { photoAt, sitePhotos } from '../site.photos';
 
 const ArticlePage: React.FC = () => {
   const { slug = '' } = useParams();
@@ -53,9 +54,9 @@ const ArticlePage: React.FC = () => {
             <p className="journal-lead">{article.description}</p>
             <p className="journal-byline">株式会社Regalo</p>
           </div>
-          {service && (
+          {service && sitePhotos.services[service.slug] && (
             <div className="journal-header-art">
-              <img src={import.meta.env.BASE_URL + service.media.listImage} alt="" width={1350} height={900} />
+              <img src={photoAt(sitePhotos.services[service.slug], 800)} alt="" width={800} height={533} decoding="async" />
             </div>
           )}
         </header>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import FaqList from './FaqList';
 import SectionHeading from './SectionHeading';
 
 const faqs = [
@@ -30,35 +30,21 @@ const faqs = [
   },
 ] as const;
 
+// 左に見出し、右に質問の行（お知らせの節と同じ組み方）
 const BusinessFAQ: React.FC = () => {
   return (
-    <section id="faq" className="bg-paper-alt py-16 md:py-24">
+    <section id="faq" className="bg-paper py-14 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="発注前のご質問"
-          lead="費用、必要な資料、BGMの権利について、お問い合わせの前によく聞かれることをまとめました。"
-        />
-
-        <div className="max-w-4xl space-y-3">
-          {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="group overflow-hidden rounded-lg border border-slate-200 bg-paper-card open:border-brand-primary-200"
-            >
-              <summary className="flex min-h-20 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold leading-6 text-slate-900 marker:content-none md:px-6">
-                <span>{faq.question}</span>
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-all group-open:rotate-180 group-open:bg-brand-primary-50 group-open:text-brand-primary-700">
-                  <ChevronDown className="h-4 w-4" />
-                </span>
-              </summary>
-              <div className="border-t border-slate-100 px-5 py-5 text-sm leading-7 text-slate-600 md:px-6">
-                {faq.answer}
-              </div>
-            </details>
-          ))}
+        <div className="grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
+          <SectionHeading
+            size="sub"
+            flush
+            eyebrow="FAQ"
+            title="発注前のご質問"
+            lead="費用、必要な資料、BGMの権利について、お問い合わせの前によく聞かれることをまとめました。"
+          />
+          <FaqList items={faqs} />
         </div>
-
       </div>
     </section>
   );

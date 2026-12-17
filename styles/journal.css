@@ -1,12 +1,12 @@
 .journal-index,
 .journal-article {
-  --journal-paper: #fcfbf7;
-  --journal-cream: #fffdf4;
-  --journal-ink: #26362e;
-  --journal-text: #454a3c;
-  --journal-link: #163d58;
-  --journal-rule: #dcd7c7;
-  --journal-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --journal-paper: #ffffff;
+  --journal-cream: #ffffff;
+  --journal-ink: #15202c;
+  --journal-text: #3b4651;
+  --journal-link: #1b3a5f;
+  --journal-rule: #dfe3e8;
+  --journal-serif: inherit;
   min-width: 0;
   padding-block: 6.75rem 5rem;
   background: var(--journal-paper);
@@ -17,6 +17,10 @@
   width: min(100% - 2.25rem, 70rem);
   margin-inline: auto;
 }
+
+.journal-index { padding-top: 0; }
+
+.journal-index .journal-shell { margin-top: 2.5rem; }
 
 .journal-masthead {
   display: grid;
@@ -64,14 +68,14 @@
   height: 100%;
   overflow: hidden;
   border: 1px solid var(--journal-rule);
-  border-radius: 1rem;
+  border-radius: 0;
   background: var(--journal-cream);
   color: inherit;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 
 .journal-card:hover {
-  border-color: #7e9694;
+  border-color: #1b3a5f;
   box-shadow: 0 .45rem 1.1rem #26362e12;
 }
 
@@ -90,8 +94,8 @@
   inset: .9rem .85rem auto auto;
   width: var(--journal-thumb);
   overflow: hidden;
-  border-radius: .55rem;
-  background: #f3efe3;
+  border-radius: 0;
+  background: #0f2440;
 }
 
 .journal-card-art img,
@@ -100,7 +104,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .journal-card-copy {
@@ -178,7 +182,7 @@
 }
 
 .journal-article-meta {
-  color: #5d6051;
+  color: #4f5a66;
   font-size: .73rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
@@ -191,7 +195,7 @@
   min-height: 2.75rem;
   padding-inline: .78rem;
   border: 1px solid var(--journal-rule);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--journal-cream);
   color: var(--journal-link);
   font-size: .83rem;
@@ -199,7 +203,7 @@
 }
 
 .journal-back:hover {
-  border-color: #7e9694;
+  border-color: #1b3a5f;
 }
 
 .journal-article-header {
@@ -231,7 +235,7 @@
 
 .journal-byline {
   margin-top: .64rem;
-  color: #5d6051;
+  color: #4f5a66;
   font-size: .76rem;
   line-height: 1.5;
 }
@@ -308,7 +312,7 @@
 .journal-prose > h2 {
   margin-top: 2em;
   padding-left: .62em;
-  border-left: .17em solid #97aea7;
+  border-left: .17em solid #b38b30;
   font-size: clamp(1.15rem, 2.8vw, 1.46rem);
 }
 
@@ -336,8 +340,8 @@
   margin-top: 2.7rem;
   padding: clamp(1.1rem, 3.8vw, 1.8rem);
   border: 1px solid var(--journal-rule);
-  border-radius: .9rem;
-  background: #efede1;
+  border-radius: 0;
+  background: #f4f5f6;
 }
 
 .journal-contact h2 {
@@ -373,13 +377,13 @@
 .journal-contact-button {
   gap: .65rem;
   padding-inline: .95rem;
-  border-radius: .45rem;
+  border-radius: 0;
   background: var(--journal-link);
   color: var(--journal-cream);
 }
 
 .journal-contact-button:hover {
-  background: #103047;
+  background: #132b49;
 }
 
 .journal-contact-service {
@@ -388,8 +392,8 @@
 }
 
 @media (min-width: 40rem) {
-  .journal-index,
   .journal-article { padding-top: 7.35rem; }
+  .journal-index .journal-shell { margin-top: 4rem; }
   .journal-shell { width: min(100% - 4rem, 70rem); }
   .journal-card { --journal-thumb: 6rem; }
   .journal-card-copy { padding: 1.15rem; }
@@ -420,13 +424,13 @@
   .journal-card-art {
     position: static;
     width: 100%;
-    border-bottom: 1px solid #e5e0d0;
+    border-bottom: 0;
     border-radius: 0;
   }
 
   .journal-card-art img {
     aspect-ratio: 1.85 / 1;
-    object-fit: contain;
+    object-fit: cover;
   }
 
   .journal-card-copy { padding: clamp(1.05rem, 2vw, 1.5rem); }
@@ -452,7 +456,7 @@
     display: grid;
     align-items: center;
     border-bottom: 0;
-    border-inline-end: 1px solid #e5e0d0;
+    border-inline-end: 0;
   }
 
   .journal-grid > li:only-child .journal-card-copy {
@@ -477,9 +481,9 @@
   .journal-header-art {
     display: block;
     overflow: hidden;
-    border: 1px solid #e5e0d0;
-    border-radius: .9rem;
-    background: #f3efe3;
+    border: 0;
+    border-radius: 0;
+    background: #0f2440;
   }
 
   .journal-reading { margin-top: 1.65rem; }
