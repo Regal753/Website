@@ -93,7 +93,7 @@ const Header: React.FC = () => {
         <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
-            className="rounded-lg border border-slate-300 bg-transparent p-2 text-slate-700 hover:text-slate-900"
+            className="border border-slate-300 bg-transparent p-2 text-slate-700 hover:text-slate-900"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? 'メニューを閉じる' : 'メニューを開く'}
             aria-expanded={isMobileMenuOpen}

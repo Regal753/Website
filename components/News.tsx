@@ -12,10 +12,12 @@ const News: React.FC = () => {
   if (!shouldDisplayNews(items)) return null;
 
   return (
-    <section className="bg-paper py-16 md:py-24">
+    <section className="bg-paper py-14 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-          <SectionHeading size="sub"
+        <div className="grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
+          <SectionHeading
+            size="sub"
+            flush
             eyebrow="NEWS"
             title="お知らせ"
             lead="事業内容の更新や、外部メディアへの掲載をお知らせします。"
@@ -34,7 +36,7 @@ const News: React.FC = () => {
                     {item.date}
                   </time>
                   <div className="flex-1">
-                    <p className="text-sm leading-relaxed text-slate-700 sm:text-base">{item.title}</p>
+                    <p className="text-base leading-7 text-brand-ink">{item.title}</p>
                     {item.href ? (
                       <a
                         href={item.href}

@@ -41,7 +41,7 @@ const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, lead, photo, back, 
         <span aria-hidden="true" className="h-px w-8 bg-brand-accent-300" />
         {eyebrow}
       </p>
-      <h1 className="mt-5 text-[2.1rem] font-bold leading-[1.25] tracking-[0.02em] md:text-5xl">{title}</h1>
+      <h1 className="mt-5 text-3xl font-bold leading-[1.25] tracking-[0.02em] md:text-5xl">{title}</h1>
       {lead ? <p className="mt-6 max-w-3xl text-base leading-8 text-white/80">{lead}</p> : null}
       {children}
     </div>

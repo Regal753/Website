@@ -18,7 +18,7 @@ type Props = { placement: 'home' | 'service_detail' };
 
 const BgmRevenueFlow: React.FC<Props> = ({ placement }) => (
   <div>
-    <h2 className="max-w-3xl text-[1.85rem] font-bold leading-[1.2] tracking-[-0.01em] text-brand-ink md:text-[2.6rem]">
+    <h2 className="max-w-3xl text-2xl font-bold leading-[1.35] tracking-[0.02em] text-brand-ink md:text-3xl">
       <span className="inline-block">BGMを無料で制作して、</span>
       <span className="inline-block">80%をお支払いできる理由</span>
     </h2>
@@ -39,7 +39,7 @@ const BgmRevenueFlow: React.FC<Props> = ({ placement }) => (
             <p className={`flex items-center gap-2.5 text-sm font-bold ${isLast ? 'text-brand-accent-700' : 'text-slate-600'}`}>
               <span
                 aria-hidden="true"
-                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs tabular-nums ${
+                className={`flex h-6 w-6 items-center justify-center text-xs tabular-nums ${
                   isLast ? 'bg-brand-accent-600 text-white' : 'bg-slate-200 text-brand-ink'
                 }`}
               >

@@ -21,6 +21,10 @@ module.exports = {
           'sans-serif',
         ],
       },
+      fontSize: {
+        // 最小の文字は13px。12pxは小さすぎて読みにくいので、text-xs を13pxに引き上げる
+        xs: ['0.8125rem', { lineHeight: '1.25rem' }],
+      },
       colors: {
         // 白地に紺の文字と帯。差し色は真鍮色1つだけ。背景は3色：基本・交互の節・カード
         paper: {
@@ -69,6 +73,8 @@ module.exports = {
             900: '#433214',
           },
           night: '#0f2440',
+          // フッター用の一段暗い紺。直前の紺の帯とつながって見えないようにする
+          'night-deep': '#0a1930',
           ink: '#15202c',
           muted: '#4f5a66',
         },

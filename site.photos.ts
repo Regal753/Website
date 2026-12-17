@@ -8,8 +8,9 @@ export type SitePhoto = { name: string; alt: string };
 const photo = (name: string, alt: string): SitePhoto => ({ name, alt });
 
 export const sitePhotos = {
-  // photo-1561503972-839d0c56de17
-  hero: photo('kyoto-alley', ''),
+  // photo-1462826303086-329426d1aef5（窓際の会議室。撮影地の記載なし、2016年公開）
+  // 以前の路地の写真は東京で撮られたもので、看板も写り込んでいたため差し替えた
+  hero: photo('meeting-room', ''),
   services: {
     // photo-1634041695335-ee19a4155abd
     'music-publishing': photo('music-publishing', 'ヘッドホンと鍵盤が並ぶ作曲用の机'),

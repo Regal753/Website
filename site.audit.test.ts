@@ -117,8 +117,9 @@ describe('site audit remediation', () => {
   });
 
   it('keeps the inquiry flow estimate-first without publishing a price table', () => {
-    expect(serviceDetailSource).toContain('>お見積り</h2>');
-    expect(serviceDetailSource).not.toContain('>料金</h2>');
+    // 見出しは頭に真鍮色の線（H2_MARK）を付けるので、閉じタグ側で確かめる
+    expect(serviceDetailSource).toContain('お見積り</h2>');
+    expect(serviceDetailSource).not.toContain('料金</h2>');
   });
 
   it('uses calm public contact copy', () => {
@@ -266,7 +267,9 @@ describe('site audit remediation', () => {
 
   it('publishes service-specific questions and a current factual update', () => {
     expect(serviceDetailSource).toContain('よくあるご質問');
-    expect(serviceDetailSource).toContain('service.faqs.map');
+    // 質問の一覧はトップと共通の部品（FaqList）で出す
+    expect(serviceDetailSource).toContain('<FaqList items={service.faqs} />');
+    expect(read('./components/BusinessFAQ.tsx')).toContain('<FaqList items={faqs} />');
     expect(siteConfigSource).toContain("date: '2026.08.15'");
     expect(siteConfigSource).toContain('発注前のFAQ、法務ページを更新');
     expect(newsSource).toContain('siteConfig.newsItems');
@@ -294,7 +297,7 @@ describe('site audit remediation', () => {
     // 写真はサイト内に保存したものだけを使い、外部から直接読み込まない
     expect(read('./site.photos.ts')).toContain('images/photos/');
     expect(read('./site.photos.ts')).not.toContain('`https://images.unsplash.com/${');
-    for (const name of ['kyoto-alley', 'music-publishing', 'sns-management', 'workflow-automation']) {
+    for (const name of ['meeting-room', 'music-publishing', 'sns-management', 'workflow-automation']) {
       for (const width of [800, 1600]) {
         expect(existsSync(`./public/images/photos/${name}-${width}.jpg`)).toBe(true);
       }

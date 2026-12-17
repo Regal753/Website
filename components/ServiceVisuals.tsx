@@ -20,7 +20,7 @@ const ProductionBoard: React.FC = () => (
       <span className="text-xs text-slate-400">架空の記入例</span>
     </figcaption>
     <div className="mt-6 overflow-x-auto">
-      <table className="w-full min-w-[20rem] border-collapse text-left text-[13px]">
+      <table className="w-full min-w-[20rem] border-collapse text-left text-xs">
         <thead>
           <tr className="text-xs text-slate-400">
             <th scope="col" className="pb-3 pr-3 font-medium">公開日・動画</th>
@@ -80,7 +80,7 @@ const AutomationFlow: React.FC = () => (
         return (
           <li
             key={step.what}
-            className={`flex items-center gap-4 rounded-sm px-4 py-3 text-[13px] leading-6 ${
+            className={`flex items-center gap-4 rounded-sm px-4 py-3 text-xs leading-6 ${
               isHuman ? 'bg-white text-brand-ink' : 'bg-white/[0.06]'
             }`}
           >

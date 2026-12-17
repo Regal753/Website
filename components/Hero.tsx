@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
           <span className="block">YouTube運用も、</span>
           <span className="block">透明に。</span>
         </h1>
-        <p className="mt-8 max-w-xl text-base leading-8 text-white/80 sm:text-[1.05rem]">
+        <p className="mt-8 max-w-xl text-base leading-8 text-white/80">
           {siteConfig.positioning.homepageSummary}
         </p>
         <div className="mt-9 flex flex-wrap gap-4">

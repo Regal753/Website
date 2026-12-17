@@ -7,7 +7,7 @@ const Footer: React.FC = () => {
   const phoneHref = phone.replace(/[^\d+]/g, '');
 
   return (
-    <footer className="bg-brand-night py-14 text-white">
+    <footer className="bg-brand-night-deep py-14 text-white">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr] lg:px-8">
         <div>
           <h2 className="text-2xl font-semibold text-white">{siteConfig.companyName}</h2>
