@@ -1,6 +1,6 @@
 import React from 'react';
 import BgmSamplePlayer from './BgmSamplePlayer';
-import { SHEET_CLASS, SheetHeader } from './Sheet';
+import { SCROLL_REGION_CLASS, SHEET_CLASS, SheetHeader } from './Sheet';
 
 // 事業ごとの「仕事の中身が見えるもの」。3つとも同じ書類の外枠を使い、事業の並び順を変えても成立する。
 // 中身は架空の記入例で、お客さまの実績ではない。
@@ -11,14 +11,17 @@ const STAGES = ['企画', '台本', '編集', '承認', '公開'] as const;
 const VIDEOS = [
   { date: '12/20', title: '年末のまとめ', stage: 3, waiting: 'チャンネル' },
   { date: '12/27', title: '冬の献立5品', stage: 2, waiting: '制作' },
-  { date: '1/03', title: '新年の目標', stage: 1, waiting: '制作' },
+  { date: '12/30', title: '新年の目標', stage: 1, waiting: '制作' },
 ] as const;
 
-const ProductionBoard: React.FC = () => (
+const ProductionBoard: React.FC = () => {
+  const headingId = React.useId();
+  return (
   <figure className={SHEET_CLASS}>
-    <SheetHeader title="動画の進行表" meta="12月分" />
-    <div className="overflow-x-auto px-5 pb-5 sm:px-6">
-      <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
+    <SheetHeader id={headingId} title="動画の進行表" meta="12月分" />
+    <div className="px-5 pb-5 sm:px-6">
+    <div role="region" aria-labelledby={headingId} tabIndex={0} className={SCROLL_REGION_CLASS}>
+      <table aria-labelledby={headingId} className="w-full min-w-[26rem] border-collapse text-left text-sm">
         <thead>
           <tr className="whitespace-nowrap border-b border-slate-300 text-xs text-slate-600">
             <th scope="col" className="py-2.5 pr-3 font-semibold">公開日</th>
@@ -55,7 +58,8 @@ const ProductionBoard: React.FC = () => (
                 }
                 return (
                   <td key={stage} className="py-3 text-center text-slate-600">
-                    <span aria-label={`${stage}前`}>—</span>
+                    <span aria-hidden="true">—</span>
+                    <span className="sr-only">未着手</span>
                   </td>
                 );
               })}
@@ -64,12 +68,14 @@ const ProductionBoard: React.FC = () => (
           ))}
         </tbody>
       </table>
+    </div>
       <p className="mt-4 text-xs leading-6 text-slate-600">
         制作側とチャンネル側が同じ表を見て、どの動画が誰の確認待ちかを揃えます。
       </p>
     </div>
   </figure>
-);
+  );
+};
 
 // 架空の記入例：素材が届いてから承認されるまで。自動で動く所と、人が判断する所を分けて見せる
 const FLOW = [
@@ -80,11 +86,13 @@ const FLOW = [
   { who: '自動', what: '承認した日時と担当者を記録する' },
 ] as const;
 
-const AutomationFlow: React.FC = () => (
+const AutomationFlow: React.FC = () => {
+  const headingId = React.useId();
+  return (
   <figure className={SHEET_CLASS}>
-    <SheetHeader title="素材の受け取りから承認まで" meta="手順書" />
+    <SheetHeader id={headingId} title="素材の受け取りから承認まで" meta="手順書" />
     <div className="px-5 pb-5 sm:px-6">
-      <table className="w-full border-collapse text-left text-sm">
+      <table aria-labelledby={headingId} className="w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-slate-300 text-xs text-slate-600">
             <th scope="col" className="w-12 py-2.5 font-semibold">No.</th>
@@ -110,7 +118,8 @@ const AutomationFlow: React.FC = () => (
       </p>
     </div>
   </figure>
-);
+  );
+};
 
 export const ServiceVisual: React.FC<{ slug: string }> = ({ slug }) => {
   if (slug === 'music-publishing') return <BgmSamplePlayer placement="home_services" />;
