@@ -191,7 +191,9 @@ describe('site audit remediation', () => {
     const casesSource = read('./components/Services.tsx') + read('./components/ServiceVisuals.tsx');
     const sampleSource = read('./components/DeliverableSample.tsx');
     expect(casesSource).toContain('図の中身は架空の記入例です。');
-    expect(read('./components/ServiceVisuals.tsx').match(/架空の記入例<\/span>/g)?.length).toBe(2);
+    // 進行表と手順書は、どちらも「架空の記入例」を見出しに出す書類の外枠を使う
+    expect(read('./components/Sheet.tsx')).toContain('架空の記入例</span>');
+    expect(read('./components/ServiceVisuals.tsx').match(/<SheetHeader /g)?.length).toBe(2);
     expect(serviceDetailSource).toContain('表の中身は架空の記入例です。');
     expect(sampleSource).toContain('架空の記入例');
     expect(casesSource + sampleSource).not.toMatch(/導入社数|顧客満足度|成功率|実績\s*\d+/);

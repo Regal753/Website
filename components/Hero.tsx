@@ -21,9 +21,15 @@ const Hero: React.FC = () => {
         fetchPriority="high"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-night via-brand-night/85 to-brand-night/40" />
+      {/* 紺の重ね方は、画面の端ではなく文章の位置に合わせる。
+          画面の左端から暗くすると、広い画面では左の余白が平らな紺の壁になり、文章が真ん中に浮いて見えるため */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-brand-night/80 md:bg-transparent md:bg-[linear-gradient(90deg,rgba(15,36,64,0.72)_0%,rgba(15,36,64,0.9)_calc(50%-240px),rgba(15,36,64,0.78)_calc(50%+160px),rgba(15,36,64,0.4)_100%)]"
+      />
 
-      <div className="mx-auto flex min-h-[92svh] max-w-7xl flex-col px-4 pt-32 sm:px-6 md:pt-40 lg:px-8">
+      {/* 高さは画面いっぱいにせず上限を設ける。縦に長い画面で、ボタンと事業の入口の間が空きすぎないようにする */}
+      <div className="mx-auto flex max-w-7xl flex-col px-4 pt-32 sm:px-6 md:min-h-[min(88svh,840px)] md:pt-40 lg:px-8">
         <p className="flex items-center gap-3 text-xs font-bold tracking-[0.22em] text-brand-accent-300">
           <span aria-hidden="true" className="h-px w-8 bg-brand-accent-300" />
           REGALO INC. — KYOTO
@@ -36,7 +42,7 @@ const Hero: React.FC = () => {
         <p className="mt-8 max-w-xl text-base leading-8 text-white/80">
           {siteConfig.positioning.homepageSummary}
         </p>
-        <div className="mt-9 flex flex-wrap gap-4">
+        <div className="mb-16 mt-9 flex flex-wrap gap-4 md:mb-20">
           <Link
             to="/contact"
             onClick={() => trackEvent('cta_click', { placement: 'hero_primary', target: 'contact' })}
