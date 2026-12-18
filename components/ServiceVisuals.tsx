@@ -54,7 +54,7 @@ const ProductionBoard: React.FC = () => (
                   );
                 }
                 return (
-                  <td key={stage} className="py-3 text-center text-slate-400">
+                  <td key={stage} className="py-3 text-center text-slate-600">
                     <span aria-label={`${stage}前`}>—</span>
                   </td>
                 );
