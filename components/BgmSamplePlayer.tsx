@@ -63,12 +63,13 @@ const BgmSamplePlayer: React.FC<Props> = ({ placement }) => {
   };
 
   const progress = elapsed / SAMPLE_SECONDS;
+  const termsHeadingId = React.useId();
 
   // 進行表・手順書と同じ書類の外枠。こちらは実際の試聴曲と実際の条件なので「架空の記入例」は付けない
   return (
     <div className={SHEET_CLASS}>
       <div className="flex items-baseline justify-between gap-4 border-b-2 border-brand-ink px-5 pb-3 pt-5 sm:px-6">
-        <p className="text-base font-bold tracking-[0.04em] text-brand-ink">試聴と条件</p>
+        <p id={termsHeadingId} className="text-base font-bold tracking-[0.04em] text-brand-ink">試聴と条件</p>
         <p className="shrink-0 text-xs text-slate-600">YouTubeチャンネル向けBGM</p>
       </div>
 
@@ -102,7 +103,7 @@ const BgmSamplePlayer: React.FC<Props> = ({ placement }) => {
         </div>
         <audio ref={audioRef} src={`${import.meta.env.BASE_URL}audio/samples/sample-calm.mp3`} preload="none" />
 
-        <table className="mt-5 w-full border-collapse text-left text-sm">
+        <table aria-labelledby={termsHeadingId} className="mt-5 w-full border-collapse text-left text-sm">
           <tbody>
             {TERMS.map((term) => (
               <tr key={term.label} className="border-b border-slate-200">
