@@ -1,108 +1,38 @@
 # Claude Code 作業指示書
 
-このリポジトリは **1ページ構成のコーポレートサイト**（React + Vite + TypeScript）です。  
-AI Studio 由来のコードを含むため、**本番運用向けに整理・安全化**してください。
+Regalo公式サイト（https://www.regalocom.net）のリポジトリ。React + Vite + TypeScript で作り、ビルド時に主要ページを事前描画する。
 
----
+## 進め方
 
-## 目的
+- サイトのデザイン、構成、文言、実装はClaudeが自分で考えて作る。Codexへの委任は既定にしない。
+- 依頼から目標・成果物・検収基準を読み取り、手段は自分で選ぶ。「続けて」を待たずに検収まで進める。基準を満たさなければ原因を調べて直し、同じ基準で確かめ直す。依頼の範囲内で見つけた修正は尋ねずに行う。
+- 依頼者の判断を求めるのは、公開に関わる操作（push、PRのmerge、`wrangler deploy`）と、見た目の方向の採否だけ。どちらも、作業ツリーで仕上げた画面を見せてから求める。
 
-- 会社サイト（トップ/サービス/技術/お問い合わせ）の **見た目は維持しつつ**、
-- **運用しやすい形**（GitHubに置きやすい、依存が少ない、危険な実装を排除）にする。
+## 公開の流れ
 
----
+- このリポジトリは公開されている。pushした時点で誰でも内容を見られるため、push、merge、deployは依頼者の了承を得てから行う。
+- 本番は Cloudflare Worker `regalo-site` が `dist` を配信している（`infrastructure/cloudflare/site-worker/wrangler.toml`）。mergeやGitHub Pagesへの反映だけでは本番は変わらない。
+- 手順：作業ツリーで修正 → 画面を見せて了承 → task branchをpushしてPR → CIの合格とレビューの会話の解決 → squash merge → 最新の `origin/main` で `npm run build` → `wrangler deploy --config infrastructure/cloudflare/site-worker/wrangler.toml --message "<PR>"` → 本番でページと画像を確認。
+- 戻すときは `wrangler rollback`。
 
-## 最重要制約（P0）
+## 検収
 
-1. **フロントエンドにAPIキーを埋め込まない**
-   - `.env.*` のキーを JS に置換して配布する構成は **本番では禁止**。
-   - Gemini 連携（問い合わせ下書き生成）は **削除する**（またはバックエンド経由に移行する）。
+- `npm run typecheck`、`npm test`、`npm run build` が通る（CIと同じ）。
+- 変更したページをブラウザで開き、スマホ幅と広い画面で崩れがなく、コンソールにエラーがないことを確かめる。
+- 新しい文字を足して `font.coverage.test.ts` が落ちたら、`scripts/build-font-supplement.py` でフォントの補助分を作り直す。
+- 秘密情報をコミットしない。`.env` は除外し、`.env.example` だけを置く。`dist/` にも秘密情報を入れない。
 
-2. **お問い合わせは「実際に届く」導線にする**
-   - 現状は `setTimeout` のダミー送信。必ず実運用可能な方式に置換する。
-   - 方針（いずれか1つに統一）:
-     - A) `mailto:` でメールソフト起動
-     - B) Googleフォームへのリンク（ボタン or iframe）
-     - C) 自前エンドポイント（Cloud Functions / Apps Script）へ `fetch`（※今回は原則やらない）
+## 見た目と文言
 
-3. **秘密情報をコミットしない**
-   - `.env` / `.env.*` は `.gitignore` で除外（`.env.example` のみ許可）。
+- 紺と真鍮色、全面の写真に紺のグラデーション、事業ごとの写真の帯、英字の小見出し、四角いボタン。写真のない文字だけの版にはしない。
+- AI生成画像は使わない。
+- 強みを自称する見出しやキャッチは書かない。成果物の見本、お金の流れ、できないことの線引き、日付と出典で伝える。
+- 会社を1つの事業に固定せず、事業ごとに分けて並べる。今はBGM事業を先に出す。トップにBGMの試聴は置かず、事業ごとの宣伝は事業の枠と事業ページに置く。
+- 個人の体験談や経歴はそのまま載せず、考え方の記事にする。
 
----
+## 構成の手がかり
 
-## 現状把握（読み取り）
-
-- Gemini 連携は削除済み（フロントにAPIキーを埋め込まない）
-- `components/Contact.tsx` … mailto による実運用導線
-- `index.html` … AI Studio 由来の importmap 等は削除済み（このブランチでは整理済み）
-
----
-
-## 期待する最終状態（受け入れ基準）
-
-- `npm install` → `npm run dev` でローカル起動できる（エラーなし）
-- `npm run build` → `npm run preview` で確認できる（コンソールエラーなし）
-- 「お問い合わせ」から **実際にアクションが起こる**
-  - mailto ならメールクライアントが起動
-  - Googleフォームならフォームへ遷移/送信できる
-- フロント配布物（`dist/`）に **APIキーが含まれない**
-- 会社名・フッター表記・ナビラベル等の **プレースホルダ**を整理
-  - 会社名は暫定で `Regalo` などに置換するか、`site.config.ts` に集約
-
----
-
-## タスクリスト
-
-### P0: セキュリティ/運用の最低ライン
-
-1. **Gemini機能を削除**
-   - `@google/genai` 依存を削除（`package.json`）
-   - `services/geminiService.ts` を削除 or 未使用化
-   - `Contact.tsx` から「AIで下書き生成」UI/処理を削除
-   - `vite.config.ts` の `define: process.env.*` を削除（不要になるため）
-
-2. **お問い合わせ送信を本番化（A推奨: mailto）**
-   - 送信ボタンで `mailto:` を開く方式に変更
-   - 例：件名に問い合わせ種別、本文に名前/メール/本文を整形して入れる
-   - 送信成功UIは「mailto起動後に案内を出す」程度でOK
-
-3. **ブランド表記を統一**
-   - Footer の `NEXT CREATION / Next Creation Inc.` を差し替え
-   - `metadata.json` / `index.html title` を差し替え
-   - Header のナビ（Home/Services/Technology/Contact）を日本語化（任意）
-
-### P1: 仕上げ（品質/公開向け）
-
-4. **SEO最低限**
-   - `index.html` に description / OGP（暫定値で可）
-   - favicon（なければプレースホルダでも可）
-
-5. **GitHub Pages想定のビルド**
-   - ルーティング無しなので `vite.config.ts` に `base: "./"` を設定（推奨）
-
----
-
-## 実装方針
-
-- 可能なら **設定値を `site.config.ts` に集約**し、各コンポーネントから参照する  
-  （会社名、メール、コピーライト、ナビ文言など）
-- 外部サービスに依存しない（メール送信サーバ等は今回は追加しない）
-
----
-
-## コマンド
-
-```bash
-npm install
-npm run dev
-npm run build
-npm run preview
-```
-
----
-
-## 変更後に必ず行うこと
-
-- `npm run build` が通るか
-- `dist/` の JS に機密（APIキー）が混入していないか（検索）
-- Contact導線が期待通り動くか
+- お問い合わせ：`components/Contact.tsx` が `https://contact-api.regalocom.net`（`infrastructure/cloudflare/contact-worker`）の稼働を確かめてからフォームを出す。止まっていればGoogleフォームとメールに切り替える。
+- 会社情報と共通の文言は `site.config.ts`、事業一覧は `services.catalog.ts`、写真は `site.photos.ts`。
+- 線画の原本は `design/illustrations/*.svg`。書き出しは `scripts/render-illustrations.py`。
+- 事前描画は `entry-server.tsx` と `scripts/generate-spa-routes.mjs`。
