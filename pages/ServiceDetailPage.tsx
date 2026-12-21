@@ -169,7 +169,9 @@ const ServiceDetailPage: React.FC = () => {
                 ))}
               </div>
               <p className="mt-8 text-xs leading-6 text-slate-600">
-                ※ 実際にお手伝いする範囲とお見積りは、資料・権利関係・今の運用体制を伺ってからお伝えします。
+                ※ 実際にお手伝いする範囲とお見積りは、
+                {service.slug === 'music-publishing' ? '資料・権利関係・今の運用体制' : '資料と今の運用体制'}
+                を伺ってからお伝えします。
               </p>
             </div>
           </section>
