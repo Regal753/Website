@@ -19,17 +19,13 @@ npm run build
 npm run preview
 ```
 
-## ルーティング
+## ルーティングと配信
 
 - `BrowserRouter` を利用
-- GitHub Pages 直リンク対応のため、`public/404.html` で復元リダイレクトを実装
-- `BASE_PATH` を指定すればサブパス配信にも対応（既定 `/`）
-
-例:
-
-```bash
-BASE_PATH=/Website/ npm run build
-```
+- 主要ページと記事は、ビルド時に事前描画したHTMLを `dist` に書き出す（`scripts/generate-spa-routes.mjs`）
+- 本番は Cloudflare Workers の静的配信（`infrastructure/cloudflare/site-worker`）で `dist` を配信する
+- 応答ヘッダーは `public/_headers`、旧URLの転送は `public/_redirects` で設定する
+- 見つからないURLには `public/404.html` を返す
 
 ## 問い合わせフォーム
 

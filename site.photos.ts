@@ -1,5 +1,5 @@
 // サイトで使う写真。Unsplash（Unsplashライセンス：商用利用可・クレジット不要）から選び、
-// 2026-12-17に本人の了承を得て public/images/photos/ に保存した（幅800px・1600pxの2種類）。
+// 2026-12-17に public/images/photos/ に保存した（幅800px・1600pxの2種類）。
 // AI生成の画像は使わない（2016〜2021年に投稿された写真から選んだ）。
 // 出どころ：https://images.unsplash.com/<下のid>
 
