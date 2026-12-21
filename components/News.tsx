@@ -1,10 +1,14 @@
 import React, { useMemo } from 'react';
+import { Link } from 'react-router';
 import { siteConfig } from '../site.config';
 import { shouldDisplayNews, sortValidNewsItems } from '../utils/news';
 import SectionHeading from './SectionHeading';
 
 // トップには新しい順に3件だけ出す
 const HOME_NEWS_LIMIT = 3;
+
+const linkClassName =
+  'mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-primary-700 transition-colors hover:text-brand-primary-800';
 
 const News: React.FC = () => {
   const items = useMemo(() => sortValidNewsItems(siteConfig.newsItems).slice(0, HOME_NEWS_LIMIT), []);
@@ -37,16 +41,21 @@ const News: React.FC = () => {
                   </time>
                   <div className="flex-1">
                     <p className="text-base leading-7 text-brand-ink">{item.title}</p>
-                    {item.href ? (
+                    {item.href && isExternalLink ? (
                       <a
                         href={item.href}
-                        target={isExternalLink ? '_blank' : undefined}
-                        rel={isExternalLink ? 'noreferrer' : undefined}
-                        className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-primary-700 transition-colors hover:text-brand-primary-800"
+                        target="_blank"
+                        rel="noreferrer"
+                        className={linkClassName}
                       >
-                        {isExternalLink ? '掲載記事を見る' : '詳しく見る'}
-                        <span aria-hidden="true">{isExternalLink ? '↗' : '→'}</span>
+                        掲載記事を見る
+                        <span aria-hidden="true">↗</span>
                       </a>
+                    ) : item.href ? (
+                      <Link to={item.href} className={linkClassName}>
+                        詳しく見る
+                        <span aria-hidden="true">→</span>
+                      </Link>
                     ) : null}
                   </div>
                 </li>

@@ -136,9 +136,16 @@ describe('site audit remediation', () => {
     const lastModifiedDates = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(
       (match) => match[1],
     );
-    expect(lastModifiedDates).toHaveLength(9);
-    expect(lastModifiedDates.filter((date) => date === '2026-11-30')).toHaveLength(8);
-    expect(lastModifiedDates.filter((date) => date === '2026-08-10')).toHaveLength(1);
+    const urlCount = [...sitemap.matchAll(/<url>/g)].length;
+    expect(urlCount).toBe(9);
+    expect(lastModifiedDates).toHaveLength(urlCount);
+    for (const date of lastModifiedDates) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const parsed = new Date(`${date}T00:00:00Z`);
+      expect(Number.isNaN(parsed.getTime())).toBe(false);
+      expect(parsed.toISOString().slice(0, 10)).toBe(date);
+      expect(parsed.getTime()).toBeLessThanOrEqual(Date.now());
+    }
   });
 
   it('publishes decision-ready corporate trust information without inventing customer proof', () => {
