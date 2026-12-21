@@ -313,7 +313,7 @@ const main = async () => {
   const { render, getArticleEntrypoints } = await import(pathToFileURL(ssrEntryPath).href);
   const articleEntrypoints = createArticleEntrypoints(getArticleEntrypoints(siteUrl));
 
-  await writeEntrypoint('services/index.html', indexHtml);
+  // /services/ は事業一覧ページがないため HTML を書き出さず、_redirects の301でトップへ移す
   await writeFile(indexHtmlPath, withPrerenderedBody(indexHtml, render('/'), '/'), 'utf8');
   let prerenderedCount = 1;
 

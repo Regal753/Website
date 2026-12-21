@@ -30,6 +30,14 @@ describe('route metadata', () => {
     }
   });
 
+  it('keeps unknown pages out of search results', () => {
+    expect(getRouteMeta('/services/')).toMatchObject({ noindex: true });
+    expect(getRouteMeta('/nonexistent-page')).toMatchObject({ noindex: true });
+    for (const path of ['/', '/company', '/contact', '/services/music-publishing/']) {
+      expect(getRouteMeta(path).noindex).toBeFalsy();
+    }
+  });
+
   it('does not add service schema to non-service pages', () => {
     expect(getRouteStructuredData('/company')).toBeNull();
   });

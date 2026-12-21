@@ -279,6 +279,10 @@ describe('site audit remediation', () => {
     expect(cloudflareRedirects).toContain('/services/sns-operations /services/sns-management/ 301');
     expect(cloudflareRedirects).toContain('/services/ai-marketing-strategy /services/workflow-automation/ 301');
     expect(siteWorkerConfig).toContain('not_found_handling = "404-page"');
+    // 事業一覧ページはまだないので、/services/ は空の殻を書き出さずトップへ転送する
+    expect(cloudflareRedirects).toMatch(/^\/services \/ 301\r?$/m);
+    expect(cloudflareRedirects).toMatch(/^\/services\/ \/ 301\r?$/m);
+    expect(read('./scripts/generate-spa-routes.mjs')).not.toContain("writeEntrypoint('services/index.html'");
     expect(appSource).toContain('path="/services/rights-management" element={<Navigate to="/services/music-publishing/"');
   });
 

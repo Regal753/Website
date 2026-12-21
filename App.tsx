@@ -22,9 +22,13 @@ type RouteMeta = {
   canonicalPath: string;
   imagePath: string;
   imageAlt: string;
+  // 見つからないページだけ true。検索結果に載せない
+  noindex?: boolean;
 };
 
 const DEFAULT_SITE_URL = 'https://www.regalocom.net';
+// index.html の robots と同じ値
+const INDEXABLE_ROBOTS = 'index,follow,max-image-preview:large';
 
 export const getRouterBasename = (): string | undefined => {
   const baseUrl = import.meta.env.BASE_URL || '/';
@@ -179,6 +183,7 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         canonicalPath: pathname || '/',
         imagePath: '/images/hero.webp',
         imageAlt: 'Regaloのサービスイメージ',
+        noindex: true,
       };
   }
 };
@@ -295,6 +300,7 @@ const RouteTracker: React.FC = () => {
     const imageUrl = `${getSiteUrl()}${imagePath}`;
 
     document.title = routeMeta.title;
+    upsertMetaTag('robots', routeMeta.noindex ? 'noindex,follow' : INDEXABLE_ROBOTS);
     upsertMetaTag('description', routeMeta.description);
     upsertMetaTag('twitter:title', routeMeta.title);
     upsertMetaTag('twitter:description', routeMeta.description);
