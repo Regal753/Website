@@ -141,7 +141,7 @@ export const siteConfig = {
   newsItems,
   navItems: [
     { label: 'ホーム', href: '/' },
-    { label: '音楽・権利情報', href: '/services/music-publishing/' },
+    { label: '音楽出版・BGM制作', href: '/services/music-publishing/' },
     { label: 'YouTube・SNS', href: '/services/sns-management/' },
     { label: '制作進行・自動化', href: '/services/workflow-automation/' },
     { label: '会社情報', href: '/company' },
