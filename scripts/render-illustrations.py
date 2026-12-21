@@ -45,8 +45,6 @@ def services() -> None:
     for name in ("music-cover", "sns-cover", "ai-cover"):
         svg = SRC / f"{name}.svg"
         save_webp(render(svg, 1350), OUT / "services" / f"{name}.webp")
-        for w in (480, 640):
-            save_webp(render(svg, w), OUT / "services" / f"{name}-{w}.webp")
 
 
 def logos() -> None:

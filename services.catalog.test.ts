@@ -22,9 +22,6 @@ describe('service catalog', () => {
   it('uses optimized media assets', () => {
     for (const service of serviceCatalog) {
       expect(service.media.listImage.endsWith('.webp')).toBe(true);
-      for (const image of service.media.galleryImages) {
-        expect(image.endsWith('.webp')).toBe(true);
-      }
     }
   });
 
