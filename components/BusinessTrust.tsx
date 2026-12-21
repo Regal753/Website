@@ -9,6 +9,13 @@ const LABEL = 'text-xs font-bold tracking-[0.08em] text-brand-accent-700';
 const TEXT_LINK =
   'inline-flex items-center gap-2 border-b border-brand-primary-700 pb-1 text-sm font-semibold text-brand-primary-700 hover:text-brand-primary-800';
 
+// 取材記事の掲載日（お知らせの同じ記事の日付から取る）。例：2026.03.30 → 2026年3月30日
+const coverageDate = (() => {
+  const item = siteConfig.newsItems.find((news) => news.href === siteConfig.verificationLinks.mediaCoverage);
+  const match = item?.date.match(/^(\d{4})\.(\d{2})\.(\d{2})$/);
+  return match ? `${match[1]}年${Number(match[2])}月${Number(match[3])}日` : null;
+})();
+
 // 会社の基本情報と、外から確かめられる関係（取材・事業協力）を並べる
 const BusinessTrust: React.FC = () => (
   <section className="bg-paper-alt py-14 md:py-24" aria-labelledby="business-trust-title">
@@ -43,7 +50,12 @@ const BusinessTrust: React.FC = () => (
         </div>
 
         <div className="bg-paper-card p-7 md:p-10">
-          <p className={LABEL}>取材</p>
+          <p className={LABEL}>
+            取材
+            {coverageDate && (
+              <span className="ml-3 font-semibold tracking-normal text-slate-600">{coverageDate}掲載</span>
+            )}
+          </p>
           <h3 className="mt-3 text-xl font-bold leading-snug text-brand-ink md:text-2xl">
             外部制作者の選定・発注について、<br className="hidden sm:block" />取材を受けました。
           </h3>
