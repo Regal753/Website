@@ -4,6 +4,9 @@ import { StaticRouter } from 'react-router';
 import { AppRoutes, createArticleStructuredData, getRouterBasename } from './App';
 import { articles } from './utils/articles';
 
+// 書き出すHTMLのタイトル・説明文・共有画像・構造化データを、ブラウザ側と同じ定義から作るために渡す
+export { getRouteMeta, getRouteStructuredData } from './App';
+
 // 記事ページの書き出し用に、公開する記事の情報と構造化データを渡す
 export const getArticleEntrypoints = (siteUrl: string) =>
   articles.map((article) => ({

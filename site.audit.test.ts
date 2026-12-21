@@ -253,9 +253,11 @@ describe('site audit remediation', () => {
     expect(appSource).toContain("imagePath: `/${service.media.listImage}`");
     expect(appSource).toContain("'@type': 'Service'");
     expect(appSource).toContain("'@type': 'BreadcrumbList'");
-    expect(routeGeneratorSource).toContain('/images/services/music-cover.webp');
-    expect(routeGeneratorSource).toContain('/images/services/sns-cover.webp');
-    expect(routeGeneratorSource).toContain('/images/services/ai-cover.webp');
+    // 書き出すHTMLのメタ情報は App.tsx と同じ定義から作り、スクリプトに文言や画像を手書きしない
+    expect(routeGeneratorSource).toContain('getRouteMeta(entry.source)');
+    expect(routeGeneratorSource).toContain('getRouteStructuredData(entry.source, siteUrl)');
+    expect(routeGeneratorSource).not.toMatch(/description:\s*'/);
+    expect(routeGeneratorSource).not.toContain('/images/');
     expect(routeGeneratorSource).toContain('id="route-structured-data"');
   });
 
@@ -311,7 +313,7 @@ describe('site audit remediation', () => {
     expect(playerSource).toContain('3,000円に届かない期は次の期に繰り越します');
     expect(playerSource).toContain('BGM_ARTICLE_PATH');
     expect(read('./content/articles/bgm-revenue-share-how-we-work.md')).toContain('違約金はありません');
-    // 事業の写真は site.photos.ts で一元管理し、線画やAI生成の画像（services/*-gallery など）は使わない
+    // 事業の写真は site.photos.ts で一元管理する（出どころを記録した写真だけを使う）
     expect(read('./components/Services.tsx')).toContain('sitePhotos.services[service.slug]');
     expect(read('./components/Services.tsx')).not.toContain('coverVariant');
     expect(read('./site.photos.ts')).not.toMatch(/gallery|placeholders|hero-illustration/);

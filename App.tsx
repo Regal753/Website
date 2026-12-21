@@ -111,7 +111,7 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         title: `${article.title} | ${siteConfig.companyName}`,
         description: article.description,
         canonicalPath: `/articles/${article.slug}/`,
-        imagePath: '/images/hero.webp',
+        imagePath: '/images/og/articles.jpg',
         imageAlt: `${article.title}（株式会社Regaloの記事）`,
       };
     }
@@ -121,7 +121,7 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
       title: `記事 | ${siteConfig.companyName}`,
       description: 'BGMの権利やYouTube運用で、株式会社Regaloが実際に確認していることをまとめています。',
       canonicalPath: '/articles/',
-      imagePath: '/images/hero.webp',
+      imagePath: '/images/og/articles.jpg',
       imageAlt: '株式会社Regaloの記事一覧',
     };
   }
@@ -139,8 +139,8 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         title: siteConfig.siteTitle,
         description: siteConfig.siteDescription,
         canonicalPath: '/',
-        imagePath: '/images/hero.webp',
-        imageAlt: 'Regaloのサービスイメージ',
+        imagePath: '/images/og/home.jpg',
+        imageAlt: '株式会社Regalo',
       };
     case '/company':
       return {
@@ -148,16 +148,16 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         description:
           '株式会社Regaloの会社概要、代表者、所在地、事業内容、外部確認先を掲載しています。',
         canonicalPath: '/company',
-        imagePath: '/images/hero.webp',
+        imagePath: '/images/og/company.jpg',
         imageAlt: '株式会社Regaloの会社情報',
       };
     case '/contact':
       return {
         title: `お問い合わせ | ${siteConfig.companyName}`,
         description:
-          'YouTube・SNS運用、音楽の権利情報管理、制作進行に関するお問い合わせを24時間受け付けています。原則1営業日以内にご連絡します。',
+          '音楽出版・BGM制作、YouTube・SNS運用、制作進行・業務自動化のご相談を、フォームで24時間受け付けています。原則1営業日以内にご連絡します。',
         canonicalPath: '/contact',
-        imagePath: '/images/hero.webp',
+        imagePath: '/images/og/contact.jpg',
         imageAlt: '株式会社Regaloのお問い合わせ窓口',
       };
     case '/privacy':
@@ -165,7 +165,7 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         title: `プライバシーポリシー | ${siteConfig.companyName}`,
         description: `${siteConfig.companyName}の個人情報保護方針です。`,
         canonicalPath: '/privacy',
-        imagePath: '/images/hero.webp',
+        imagePath: '/images/og/home.jpg',
         imageAlt: '株式会社Regaloのプライバシーポリシー',
       };
     case '/terms':
@@ -173,7 +173,7 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         title: `利用規約 | ${siteConfig.companyName}`,
         description: `${siteConfig.companyName}のサービス利用条件です。`,
         canonicalPath: '/terms',
-        imagePath: '/images/hero.webp',
+        imagePath: '/images/og/home.jpg',
         imageAlt: '株式会社Regaloの利用規約',
       };
     default:
@@ -181,8 +181,8 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         title: `ページが見つかりません | ${siteConfig.companyName}`,
         description: siteConfig.siteDescription,
         canonicalPath: pathname || '/',
-        imagePath: '/images/hero.webp',
-        imageAlt: 'Regaloのサービスイメージ',
+        imagePath: '/images/og/home.jpg',
+        imageAlt: '株式会社Regalo',
         noindex: true,
       };
   }
