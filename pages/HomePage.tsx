@@ -30,10 +30,10 @@ const HomePage: React.FC = () => (
             CONTACT
           </p>
           <h2 id="home-contact-title" className="mt-4 text-2xl font-bold leading-[1.3] tracking-[0.02em] md:text-3xl">
-            ご相談・お見積り
+            ご相談・お問い合わせ
           </h2>
           <p className="mt-4 text-base leading-8 text-white/75">
-            頼みたいことがまだ固まっていなくても構いません。分かる範囲で内容をお送りいただければ、お手伝いできる範囲と費用をお返しします。
+            BGMのご提供は、チャンネルのURLをお送りいただければ、合うかどうかを先にお返事します。YouTube運用や業務自動化は、頼みたいことが固まっていなくても構いません。分かる範囲で内容をお送りいただければ、お手伝いできる範囲と費用をお返しします。
           </p>
         </div>
         <Link

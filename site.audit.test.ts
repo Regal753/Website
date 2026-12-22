@@ -176,7 +176,7 @@ describe('site audit remediation', () => {
     expect(corporateCopySource).not.toContain('法人情報と発注前の確認事項');
     expect(corporateCopySource).toContain('お渡しするもの');
     expect(corporateCopySource).not.toContain('ご相談の例');
-    expect(corporateCopySource).toContain('ご発注までの流れ');
+    expect(corporateCopySource).toContain('ご相談からの流れ');
 
     for (const phrase of [
       'まずは、',
