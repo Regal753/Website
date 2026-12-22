@@ -3,8 +3,10 @@ import { NavItem, CompanyProfile, CaseStudy, NewsItem } from './types';
 const CONTACT_EMAIL = 'contact@regalocom.net';
 export const JASRAC_RELATION_LABEL = 'JASRACへの管理委託';
 const BRAND_POSITIONING = {
-  homepageSummary:
-    '株式会社Regaloは、BGMの制作、YouTube動画の企画・投稿、進捗共有やレポート作成の自動化を行っています。楽曲の権利・契約情報は誰が見ても分かる形に整理し、作業範囲・納品物・費用はご発注前にお示しします。',
+  homepageOffer:
+    'YouTubeチャンネルに合わせたオリジナルBGMを、制作費・月額費なしで作ります。そのBGMを使った動画の著作権使用料は、管理団体から当社に分配された額の80%を、チャンネル運営者の方にお支払いします。',
+  homepageOtherServices:
+    'ほかに、YouTube動画の企画・投稿と、進捗共有やレポート作成の自動化を行っています。こちらは作業範囲と費用をお見積りしてから始めます。',
   companySummary:
     '株式会社Regaloは京都府長岡京市を拠点に、BGM制作、音楽出版、YouTube・SNS運用、業務自動化を行っています。',
   crossFunctionalLabel: '音楽・動画・制作進行に対応',
