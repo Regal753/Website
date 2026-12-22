@@ -14,6 +14,10 @@ const VIDEOS = [
   { date: '12/30', title: '新年の目標', stage: 1, waiting: '制作' },
 ] as const;
 
+// スマホでは全動画で同じ表示になる「企画」（済）と「公開」（未着手）の列、公開日の列を畳み、要点の「確認待ち」を画面内に収める
+// （公開日は動画名の下に出す）
+const stageVisibility = (index: number) => (index === 0 || index === STAGES.length - 1 ? 'hidden sm:table-cell' : '');
+
 const ProductionBoard: React.FC = () => {
   const headingId = React.useId();
   return (
@@ -21,49 +25,50 @@ const ProductionBoard: React.FC = () => {
     <SheetHeader id={headingId} title="動画の進行表" meta="12月分" />
     <div className="px-5 pb-5 sm:px-6">
     <div role="region" aria-labelledby={headingId} tabIndex={0} className={SCROLL_REGION_CLASS}>
-      <table aria-labelledby={headingId} className="w-full min-w-[26rem] border-collapse text-left text-sm">
+      <table aria-labelledby={headingId} className="w-full border-collapse text-left text-[13px] sm:min-w-[26rem] sm:text-sm">
         <thead>
           <tr className="whitespace-nowrap border-b border-slate-300 text-xs text-slate-600">
-            <th scope="col" className="py-2.5 pr-3 font-semibold">公開日</th>
-            <th scope="col" className="py-2.5 pr-3 font-semibold">動画</th>
-            {STAGES.map((stage) => (
-              <th key={stage} scope="col" className="w-12 py-2.5 text-center font-semibold">
+            <th scope="col" className="hidden py-2.5 pr-3 font-semibold sm:table-cell">公開日</th>
+            <th scope="col" className="py-2.5 pr-2 font-semibold sm:pr-3">動画</th>
+            {STAGES.map((stage, index) => (
+              <th key={stage} scope="col" className={`w-9 py-2.5 text-center font-semibold sm:w-12 ${stageVisibility(index)}`}>
                 {stage}
               </th>
             ))}
-            <th scope="col" className="py-2.5 pl-3 font-semibold">確認待ち</th>
+            <th scope="col" className="py-2.5 pl-2 font-semibold sm:pl-3">確認待ち</th>
           </tr>
         </thead>
         <tbody>
           {VIDEOS.map((video) => (
             <tr key={video.title} className="border-b border-slate-200">
-              <td className="py-3 pr-3 tabular-nums text-slate-600">{video.date}</td>
-              <th scope="row" className="whitespace-nowrap py-3 pr-3 font-semibold text-brand-ink">
+              <td className="hidden py-3 pr-3 tabular-nums text-slate-600 sm:table-cell">{video.date}</td>
+              <th scope="row" className="whitespace-nowrap py-3 pr-2 font-semibold text-brand-ink sm:pr-3">
                 {video.title}
+                <span className="block text-xs font-normal tabular-nums text-slate-600 sm:hidden">{video.date}公開</span>
               </th>
               {STAGES.map((stage, index) => {
                 if (index < video.stage) {
                   return (
-                    <td key={stage} className="py-3 text-center text-slate-700">
+                    <td key={stage} className={`py-3 text-center text-slate-700 ${stageVisibility(index)}`}>
                       済
                     </td>
                   );
                 }
                 if (index === video.stage) {
                   return (
-                    <td key={stage} className="whitespace-nowrap bg-brand-accent-50 py-3 text-center text-xs font-bold text-brand-accent-700">
+                    <td key={stage} className={`whitespace-nowrap bg-brand-accent-50 py-3 text-center text-xs font-bold text-brand-accent-700 ${stageVisibility(index)}`}>
                       作業中
                     </td>
                   );
                 }
                 return (
-                  <td key={stage} className="py-3 text-center text-slate-600">
+                  <td key={stage} className={`py-3 text-center text-slate-600 ${stageVisibility(index)}`}>
                     <span aria-hidden="true">—</span>
                     <span className="sr-only">未着手</span>
                   </td>
                 );
               })}
-              <td className="whitespace-nowrap py-3 pl-3 text-slate-700">{video.waiting}</td>
+              <td className="whitespace-nowrap py-3 pl-2 text-slate-700 sm:pl-3">{video.waiting}</td>
             </tr>
           ))}
         </tbody>

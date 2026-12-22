@@ -22,8 +22,8 @@ interface ServiceProcessStep {
 }
 
 interface ServiceMediaAssets {
+  // SNSや検索で共有されたときの画像（1200x630、scripts/render-social-images.py で書き出す）
   listImage: string;
-  galleryImages: string[];
 }
 
 interface ServiceFaqItem {
@@ -138,11 +138,7 @@ const serviceCatalogBase: ServiceCatalogItem[] = [
     ],
     techStack: ['YouTube Analytics', 'Google Sheets', 'Looker Studio', 'Discord'],
     media: {
-      listImage: 'images/services/sns-cover.webp',
-      galleryImages: [
-        'images/services/sns-gallery-1.webp',
-        'images/services/sns-gallery-2.webp',
-      ],
+      listImage: 'images/og/sns-management.jpg',
     },
   },
   {
@@ -231,11 +227,7 @@ const serviceCatalogBase: ServiceCatalogItem[] = [
     ],
     techStack: ['Google Sheets', 'Google Drive', '契約管理台帳', '公開前チェック表'],
     media: {
-      listImage: 'images/services/music-cover.webp',
-      galleryImages: [
-        'images/services/music-gallery-1.webp',
-        'images/services/music-gallery-2.webp',
-      ],
+      listImage: 'images/og/music-publishing.jpg',
     },
   },
   {
@@ -323,11 +315,7 @@ const serviceCatalogBase: ServiceCatalogItem[] = [
     ],
     techStack: ['Google Drive API', 'Google Sheets API', 'Discord Bot', 'n8n / GCP'],
     media: {
-      listImage: 'images/services/ai-cover.webp',
-      galleryImages: [
-        'images/services/ai-gallery-1.webp',
-        'images/services/ai-gallery-2.webp',
-      ],
+      listImage: 'images/og/workflow-automation.jpg',
     },
   },
 ];

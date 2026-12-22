@@ -8,115 +8,20 @@ const ssrEntryPath = path.resolve('dist-ssr', 'entry-server.js');
 const EMPTY_ROOT = '<div id="root"></div>';
 const siteUrl = 'https://www.regalocom.net';
 
+// 書き出すページ。タイトル・説明文・共有画像・構造化データは App.tsx の getRouteMeta と
+// getRouteStructuredData から作り、ブラウザで動くときと同じ内容にする（ここで文言を書かない）。
 const routeEntrypoints = [
-  {
-    path: 'company/index.html',
-    aliases: ['company.html'],
-    title: '会社情報 | Regalo',
-    description: '株式会社Regaloの会社概要、事業内容、代表者と公開情報をご案内します。',
-    canonicalPath: '/company',
-  },
-  {
-    path: 'contact/index.html',
-    aliases: ['contact.html'],
-    title: 'お問い合わせ | Regalo',
-    description:
-      '音楽出版・BGM制作、YouTube・SNS運用、制作進行、業務自動化についてご相談いただけます。',
-    canonicalPath: '/contact',
-  },
-  {
-    path: 'services/sns-management/index.html',
-    title: 'YouTube・SNS運用 | Regalo',
-    description:
-      'YouTubeを中心に、企画、制作進行、投稿管理、公開後の数値確認を支援します。',
-    canonicalPath: '/services/sns-management/',
-    imagePath: '/images/services/sns-cover.webp',
-    imageAlt: 'YouTube・SNS運用のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: 'YouTube・SNS運用',
-  },
-  {
-    path: 'services/music-publishing/index.html',
-    title: '音楽出版・BGM制作 | Regalo',
-    description: 'BGM制作、権利情報・契約情報の整理、利用条件の確認手順、管理台帳の整備に対応します。',
-    canonicalPath: '/services/music-publishing/',
-    imagePath: '/images/services/music-cover.webp',
-    imageAlt: '音楽出版・BGM制作のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: '音楽出版・BGM制作',
-  },
-  {
-    path: 'services/workflow-automation/index.html',
-    title: '制作進行・業務自動化 | Regalo',
-    description:
-      'レポート作成、進行共有、通知、確認依頼の自動化に対応し、運用手順と納品物を明確にします。',
-    canonicalPath: '/services/workflow-automation/',
-    imagePath: '/images/services/ai-cover.webp',
-    imageAlt: '制作進行・業務自動化のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: '制作進行・業務自動化',
-  },
-  // Legacy slugs resolve to the current service canonical URL.
-  {
-    path: 'services/sns-operations/index.html',
-    title: 'YouTube・SNS運用 | Regalo',
-    description:
-      'YouTubeを中心に、企画、制作進行、投稿管理、公開後の数値確認を支援します。',
-    canonicalPath: '/services/sns-management/',
-    imagePath: '/images/services/sns-cover.webp',
-    imageAlt: 'YouTube・SNS運用のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: 'YouTube・SNS運用',
-  },
-  {
-    path: 'services/music-publishing-bgm/index.html',
-    title: '音楽出版・BGM制作 | Regalo',
-    description: 'BGM制作、権利情報・契約情報の整理、利用条件の確認手順、管理台帳の整備に対応します。',
-    canonicalPath: '/services/music-publishing/',
-    imagePath: '/images/services/music-cover.webp',
-    imageAlt: '音楽出版・BGM制作のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: '音楽出版・BGM制作',
-  },
-  {
-    path: 'services/bgm-production/index.html',
-    title: '音楽出版・BGM制作 | Regalo',
-    description: 'BGM制作、権利情報・契約情報の整理、利用条件の確認手順、管理台帳の整備に対応します。',
-    canonicalPath: '/services/music-publishing/',
-    imagePath: '/images/services/music-cover.webp',
-    imageAlt: '音楽出版・BGM制作のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: '音楽出版・BGM制作',
-  },
-  {
-    path: 'services/rights-management/index.html',
-    title: '音楽出版・BGM制作 | Regalo',
-    description: 'BGM制作、権利情報・契約情報の整理、利用条件の確認手順、管理台帳の整備に対応します。',
-    canonicalPath: '/services/music-publishing/',
-    imagePath: '/images/services/music-cover.webp',
-    imageAlt: '音楽出版・BGM制作のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: '音楽出版・BGM制作',
-  },
-  {
-    path: 'services/ai-marketing-strategy/index.html',
-    title: '制作進行・業務自動化 | Regalo',
-    description:
-      'レポート作成、進行共有、通知、確認依頼の自動化に対応し、運用手順と納品物を明確にします。',
-    canonicalPath: '/services/workflow-automation/',
-    imagePath: '/images/services/ai-cover.webp',
-    imageAlt: '制作進行・業務自動化のサービス案内',
-    imageWidth: 1350,
-    imageHeight: 900,
-    serviceName: '制作進行・業務自動化',
-  },
+  { path: 'company/index.html', aliases: ['company.html'], source: '/company' },
+  { path: 'contact/index.html', aliases: ['contact.html'], source: '/contact' },
+  { path: 'services/sns-management/index.html', source: '/services/sns-management/' },
+  { path: 'services/music-publishing/index.html', source: '/services/music-publishing/' },
+  { path: 'services/workflow-automation/index.html', source: '/services/workflow-automation/' },
+  // 旧URLは今の事業ページの canonical を持つ（_redirects の301で移るため本文は書き出さない）
+  { path: 'services/sns-operations/index.html', source: '/services/sns-operations/' },
+  { path: 'services/music-publishing-bgm/index.html', source: '/services/music-publishing-bgm/' },
+  { path: 'services/bgm-production/index.html', source: '/services/bgm-production/' },
+  { path: 'services/rights-management/index.html', source: '/services/rights-management/' },
+  { path: 'services/ai-marketing-strategy/index.html', source: '/services/ai-marketing-strategy/' },
 ];
 
 const redirectAliases = {
@@ -150,54 +55,6 @@ const replaceMeta = (html, attribute, value, content) => {
   return html.replace(pattern, `<meta ${attribute}="${value}" content="${escapeHtml(content)}" />`);
 };
 
-const createRouteStructuredData = (route) => {
-  if (!route.serviceName) return null;
-
-  const serviceUrl = routeUrl(route.canonicalPath);
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: route.serviceName,
-      serviceType: route.serviceName,
-      description: route.description,
-      url: serviceUrl,
-      provider: {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-        name: '株式会社Regalo',
-        url: `${siteUrl}/`,
-      },
-      areaServed: {
-        '@type': 'Country',
-        name: '日本',
-      },
-      audience: {
-        '@type': 'BusinessAudience',
-        audienceType: '法人・制作会社',
-      },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Regalo',
-          item: `${siteUrl}/`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: route.serviceName,
-          item: serviceUrl,
-        },
-      ],
-    },
-  ];
-};
-
 const withRouteMeta = (html, route) => {
   const canonicalUrl = routeUrl(route.canonicalPath);
 
@@ -212,8 +69,6 @@ const withRouteMeta = (html, route) => {
     (value) => replaceMeta(value, 'name', 'twitter:description', route.description),
     (value) => route.imagePath ? replaceMeta(value, 'property', 'og:image', `${siteUrl}${route.imagePath}`) : value,
     (value) => route.imageAlt ? replaceMeta(value, 'property', 'og:image:alt', route.imageAlt) : value,
-    (value) => route.imageWidth ? replaceMeta(value, 'property', 'og:image:width', String(route.imageWidth)) : value,
-    (value) => route.imageHeight ? replaceMeta(value, 'property', 'og:image:height', String(route.imageHeight)) : value,
     (value) => route.imagePath ? replaceMeta(value, 'name', 'twitter:image', `${siteUrl}${route.imagePath}`) : value,
     (value) =>
       value.replace(
@@ -222,7 +77,7 @@ const withRouteMeta = (html, route) => {
       ),
   ].reduce((current, transform) => transform(current), html);
 
-  const structuredData = route.structuredData ?? createRouteStructuredData(route);
+  const structuredData = route.structuredData;
   if (!structuredData) return metaHtml;
 
   const serialized = JSON.stringify(structuredData).replace(/</g, '\\u003c');
@@ -277,20 +132,10 @@ const isCanonicalEntrypoint = (route) =>
 const createArticleEntrypoints = (articles) => {
   if (articles.length === 0) return [];
   return [
-    {
-      path: 'articles/index.html',
-      title: '記事 | Regalo',
-      description: 'BGMの権利やYouTube運用で、株式会社Regaloが実際に確認していることをまとめています。',
-      canonicalPath: '/articles/',
-      imageAlt: '株式会社Regaloの記事一覧',
-    },
+    { path: 'articles/index.html', source: '/articles/' },
     ...articles.map((article) => ({
       path: `articles/${article.slug}/index.html`,
-      title: `${article.title} | Regalo`,
-      description: article.description,
-      canonicalPath: `/articles/${article.slug}/`,
-      imageAlt: `${article.title}（株式会社Regaloの記事）`,
-      structuredData: [article.structuredData],
+      source: `/articles/${article.slug}/`,
       lastmod: article.updated ?? article.date,
     })),
   ];
@@ -310,14 +155,24 @@ const appendArticlesToSitemap = async (entrypoints) => {
 
 const main = async () => {
   const indexHtml = await readFile(indexHtmlPath, 'utf8');
-  const { render, getArticleEntrypoints } = await import(pathToFileURL(ssrEntryPath).href);
-  const articleEntrypoints = createArticleEntrypoints(getArticleEntrypoints(siteUrl));
+  const { render, getArticleEntrypoints, getRouteMeta, getRouteStructuredData } = await import(
+    pathToFileURL(ssrEntryPath).href
+  );
+  // source（サイト内のパス）から、ブラウザ側と同じメタ情報と構造化データを付ける
+  const resolveRoute = (entry) => ({
+    ...entry,
+    ...getRouteMeta(entry.source),
+    structuredData: getRouteStructuredData(entry.source, siteUrl),
+  });
+  const routes = routeEntrypoints.map(resolveRoute);
+  const articleEntrypoints = createArticleEntrypoints(getArticleEntrypoints(siteUrl)).map(resolveRoute);
 
-  await writeEntrypoint('services/index.html', indexHtml);
-  await writeFile(indexHtmlPath, withPrerenderedBody(indexHtml, render('/'), '/'), 'utf8');
+  // /services/ は事業一覧ページがないため HTML を書き出さず、_redirects の301でトップへ移す
+  const homeHtml = withRouteMeta(indexHtml, resolveRoute({ source: '/' }));
+  await writeFile(indexHtmlPath, withPrerenderedBody(homeHtml, render('/'), '/'), 'utf8');
   let prerenderedCount = 1;
 
-  for (const route of routeEntrypoints) {
+  for (const route of routes) {
     let routeHtml = withRouteMeta(indexHtml, route);
     if (isCanonicalEntrypoint(route)) {
       routeHtml = withPrerenderedBody(routeHtml, render(route.canonicalPath), route.canonicalPath);

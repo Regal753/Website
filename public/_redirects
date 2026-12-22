@@ -4,6 +4,10 @@
 /contact.html /contact 301
 /contact/ /contact 301
 
+# No service index page yet
+/services / 301
+/services/ / 301
+
 # Legacy service names
 /services/sns-operations /services/sns-management/ 301
 /services/sns-operations/ /services/sns-management/ 301

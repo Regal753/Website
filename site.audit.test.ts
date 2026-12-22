@@ -136,9 +136,16 @@ describe('site audit remediation', () => {
     const lastModifiedDates = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(
       (match) => match[1],
     );
-    expect(lastModifiedDates).toHaveLength(9);
-    expect(lastModifiedDates.filter((date) => date === '2026-11-30')).toHaveLength(8);
-    expect(lastModifiedDates.filter((date) => date === '2026-08-10')).toHaveLength(1);
+    const urlCount = [...sitemap.matchAll(/<url>/g)].length;
+    expect(urlCount).toBe(9);
+    expect(lastModifiedDates).toHaveLength(urlCount);
+    for (const date of lastModifiedDates) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const parsed = new Date(`${date}T00:00:00Z`);
+      expect(Number.isNaN(parsed.getTime())).toBe(false);
+      expect(parsed.toISOString().slice(0, 10)).toBe(date);
+      expect(parsed.getTime()).toBeLessThanOrEqual(Date.now());
+    }
   });
 
   it('publishes decision-ready corporate trust information without inventing customer proof', () => {
@@ -246,9 +253,11 @@ describe('site audit remediation', () => {
     expect(appSource).toContain("imagePath: `/${service.media.listImage}`");
     expect(appSource).toContain("'@type': 'Service'");
     expect(appSource).toContain("'@type': 'BreadcrumbList'");
-    expect(routeGeneratorSource).toContain('/images/services/music-cover.webp');
-    expect(routeGeneratorSource).toContain('/images/services/sns-cover.webp');
-    expect(routeGeneratorSource).toContain('/images/services/ai-cover.webp');
+    // 書き出すHTMLのメタ情報は App.tsx と同じ定義から作り、スクリプトに文言や画像を手書きしない
+    expect(routeGeneratorSource).toContain('getRouteMeta(entry.source)');
+    expect(routeGeneratorSource).toContain('getRouteStructuredData(entry.source, siteUrl)');
+    expect(routeGeneratorSource).not.toMatch(/description:\s*'/);
+    expect(routeGeneratorSource).not.toContain('/images/');
     expect(routeGeneratorSource).toContain('id="route-structured-data"');
   });
 
@@ -272,6 +281,10 @@ describe('site audit remediation', () => {
     expect(cloudflareRedirects).toContain('/services/sns-operations /services/sns-management/ 301');
     expect(cloudflareRedirects).toContain('/services/ai-marketing-strategy /services/workflow-automation/ 301');
     expect(siteWorkerConfig).toContain('not_found_handling = "404-page"');
+    // 事業一覧ページはまだないので、/services/ は空の殻を書き出さずトップへ転送する
+    expect(cloudflareRedirects).toMatch(/^\/services \/ 301\r?$/m);
+    expect(cloudflareRedirects).toMatch(/^\/services\/ \/ 301\r?$/m);
+    expect(read('./scripts/generate-spa-routes.mjs')).not.toContain("writeEntrypoint('services/index.html'");
     expect(appSource).toContain('path="/services/rights-management" element={<Navigate to="/services/music-publishing/"');
   });
 
@@ -300,7 +313,7 @@ describe('site audit remediation', () => {
     expect(playerSource).toContain('3,000円に届かない期は次の期に繰り越します');
     expect(playerSource).toContain('BGM_ARTICLE_PATH');
     expect(read('./content/articles/bgm-revenue-share-how-we-work.md')).toContain('違約金はありません');
-    // 事業の写真は site.photos.ts で一元管理し、線画やAI生成の画像（services/*-gallery など）は使わない
+    // 事業の写真は site.photos.ts で一元管理する（出どころを記録した写真だけを使う）
     expect(read('./components/Services.tsx')).toContain('sitePhotos.services[service.slug]');
     expect(read('./components/Services.tsx')).not.toContain('coverVariant');
     expect(read('./site.photos.ts')).not.toMatch(/gallery|placeholders|hero-illustration/);

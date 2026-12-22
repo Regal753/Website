@@ -91,7 +91,13 @@ export const cases: CaseStudy[] = [
 ];
 
 export const newsItems: NewsItem[] = [
-  { date: '2026.11.27', title: 'ホームページのデザインを刷新' },
+  { date: '2026.12.18', title: 'ホームページのデザインを刷新' },
+  {
+    date: '2026.12.12',
+    title: 'YouTubeチャンネル向けBGM提供の仕組みと条件を記事で公開',
+    href: '/articles/bgm-revenue-share-how-we-work/',
+  },
+  { date: '2026.11.27', title: 'ホームページの構成を更新' },
   { date: '2026.10.19', title: '会社情報にACRCloudとの事業協力を掲載' },
   {
     date: '2026.08.15',
@@ -135,7 +141,7 @@ export const siteConfig = {
   newsItems,
   navItems: [
     { label: 'ホーム', href: '/' },
-    { label: '音楽・権利情報', href: '/services/music-publishing/' },
+    { label: '音楽出版・BGM制作', href: '/services/music-publishing/' },
     { label: 'YouTube・SNS', href: '/services/sns-management/' },
     { label: '制作進行・自動化', href: '/services/workflow-automation/' },
     { label: '会社情報', href: '/company' },
