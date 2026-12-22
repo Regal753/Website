@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import siteWorker, { SECURITY_HEADERS, parseRange } from './infrastructure/cloudflare/site-worker/src/index';
+import siteWorker, {
+  ASSET_CACHE_CONTROL,
+  SECURITY_HEADERS,
+  parseRange,
+} from './infrastructure/cloudflare/site-worker/src/index';
 
 const audioBytes = new Uint8Array(1000).map((_, i) => i % 256);
 
@@ -15,6 +19,15 @@ const env = {
         return new Response(request.method === 'HEAD' ? null : audioBytes, {
           status: 200,
           headers: { 'Content-Type': 'audio/mpeg', ETag: '"abc"', 'Content-Length': '1000' },
+        });
+      }
+      if (path === '/assets/index-abc123.js') {
+        if (request.headers.get('If-None-Match') === '"js"') {
+          return new Response(null, { status: 304, headers: { ETag: '"js"' } });
+        }
+        return new Response('console.log(1)', {
+          status: 200,
+          headers: { 'Content-Type': 'text/javascript', ETag: '"js"' },
         });
       }
       if (path === '/articles/') return new Response('<html></html>', { status: 200 });
@@ -113,6 +126,40 @@ describe('site worker range support for /audio/', () => {
     expect((await get('/audio/samples/missing.mp3', { Range: 'bytes=0-1' })).status).toBe(404);
     expect((await get('/audio/samples/missing.mp3')).status).toBe(404);
     expect((await get('/articles/')).status).toBe(200);
+  });
+
+  it('caches hashed assets for a year but never caches a missing one', async () => {
+    const found = await get('/assets/index-abc123.js');
+    expect(found.status).toBe(200);
+    expect(found.headers.get('Cache-Control')).toBe(ASSET_CACHE_CONTROL.found);
+    expect(found.headers.get('Content-Type')).toBe('text/javascript');
+    expectSecurityHeaders(found);
+    expect(await found.text()).toBe('console.log(1)');
+
+    const revalidated = await get('/assets/index-abc123.js', { 'If-None-Match': '"js"' });
+    expect(revalidated.status).toBe(304);
+    expect(revalidated.headers.get('Cache-Control')).toBe(ASSET_CACHE_CONTROL.found);
+
+    const missing = await get('/assets/index-notyet.js');
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get('Cache-Control')).toBe(ASSET_CACHE_CONTROL.missing);
+    expectSecurityHeaders(missing);
+
+    const missingHead = await get('/assets/index-notyet.js', {}, 'HEAD');
+    expect(missingHead.headers.get('Cache-Control')).toBe(ASSET_CACHE_CONTROL.missing);
+  });
+
+  it('only exports objects or functions, which is all workerd accepts as named exports', async () => {
+    const mod = await import('./infrastructure/cloudflare/site-worker/src/index');
+    for (const [name, value] of Object.entries(mod)) {
+      expect([name, typeof value === 'object' || typeof value === 'function']).toEqual([name, true]);
+    }
+  });
+
+  it('routes /assets/* through the worker instead of a blanket _headers rule', () => {
+    const config = readFileSync('./infrastructure/cloudflare/site-worker/wrangler.toml', 'utf8');
+    expect(config).toMatch(/run_worker_first = \[[^\]]*"\/assets\/\*"/);
+    expect(readFileSync('./public/_headers', 'utf8')).not.toContain('immutable');
   });
 
   it('parses ranges defensively', () => {
