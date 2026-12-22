@@ -1,15 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { ARTICLE_FIGURES } from '../components/ArticleFigures';
 
 // 記事用の小さなMarkdown表示。使える書き方は content/articles/_template.md を参照。
 // 段落・見出し(## / ###)・箇条書き(- / 1.)・引用(>)・区切り線(---)・太字(**)・リンク([文字](URL))・
-// 試聴プレーヤー(@audio[ラベル](/audio/...mp3))だけを扱い、HTMLは文字としてそのまま表示する（埋め込まない）。
+// 試聴プレーヤー(@audio[ラベル](/audio/...mp3))・図(@figure[図の名前])だけを扱い、
+// HTMLは文字としてそのまま表示する（埋め込まない）。
 
 // サイト内の /audio/ 配下のMP3だけを再生できるようにする
 const AUDIO_LINE = /^@audio\[([^\]]+)\]\((\/audio\/[a-z0-9/_-]+\.mp3)\)\s*$/;
+// 図は components/ArticleFigures.tsx に登録したものだけを出す
+export const FIGURE_LINE = /^@figure\[([a-z0-9-]+)\]\s*$/;
 
 type Block =
   | { kind: 'audio'; label: string; src: string }
+  | { kind: 'figure'; name: string }
   | { kind: 'heading'; level: 2 | 3; text: string }
   | { kind: 'paragraph'; text: string }
   | { kind: 'list'; ordered: boolean; items: string[] }
@@ -29,6 +34,12 @@ export const parseBlocks = (markdown: string): Block[] => {
     const audio = line.trim().match(AUDIO_LINE);
     if (audio) {
       blocks.push({ kind: 'audio', label: audio[1].trim(), src: audio[2] });
+      i += 1;
+      continue;
+    }
+    const figure = line.trim().match(FIGURE_LINE);
+    if (figure) {
+      blocks.push({ kind: 'figure', name: figure[1] });
       i += 1;
       continue;
     }
@@ -73,7 +84,8 @@ export const parseBlocks = (markdown: string): Block[] => {
       !/^\s*([-*]|\d+\.)\s+/.test(lines[i]) &&
       !lines[i].startsWith('>') &&
       !/^-{3,}\s*$/.test(lines[i]) &&
-      !AUDIO_LINE.test(lines[i].trim())
+      !AUDIO_LINE.test(lines[i].trim()) &&
+      !FIGURE_LINE.test(lines[i].trim())
     ) {
       paragraph.push(lines[i].trim());
       i += 1;
@@ -160,6 +172,10 @@ export const Markdown: React.FC<{ source: string }> = ({ source }) => (
               </audio>
             </figure>
           );
+        case 'figure': {
+          const Figure = ARTICLE_FIGURES[block.name];
+          return Figure ? <Figure key={key} /> : null;
+        }
         default:
           return (
             <p key={key} className="mt-5 text-base leading-8 text-slate-700">{renderInline(block.text, key)}</p>
