@@ -7,7 +7,7 @@ import { trackEvent } from '../utils/analytics';
 // 数字や条件を変えるときは、記事と必ず一緒に直す。
 export const BGM_ARTICLE_PATH = '/articles/bgm-revenue-share-how-we-work/';
 
-const STEPS = [
+export const BGM_REVENUE_STEPS = [
   { who: 'チャンネル', what: '当社のBGMを使った動画を公開する' },
   { who: 'YouTube', what: '音楽著作権の管理団体に使用料を支払う' },
   { who: '管理団体', what: '手数料を差し引き、権利者である当社に分配する' },
@@ -27,8 +27,8 @@ const BgmRevenueFlow: React.FC<Props> = ({ placement }) => (
     </p>
 
     <ol className={`mt-10 grid gap-6 md:gap-x-0 ${placement === 'service_detail' ? 'md:grid-cols-2 md:gap-y-8' : 'md:grid-cols-4 md:gap-y-0'}`}>
-      {STEPS.map((step, index) => {
-        const isLast = index === STEPS.length - 1;
+      {BGM_REVENUE_STEPS.map((step, index) => {
+        const isLast = index === BGM_REVENUE_STEPS.length - 1;
         return (
           <li
             key={step.who}

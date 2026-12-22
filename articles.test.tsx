@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildArticleList, parseArticle, parseFrontmatter } from './utils/articles';
 import { Markdown, parseBlocks } from './utils/markdown';
+import { ARTICLE_FIGURES } from './components/ArticleFigures';
 
 const sample = `---
 title: "『90%還元』は何の90%？"
@@ -95,6 +96,19 @@ describe('articles', () => {
     ]) {
       expect(renderMarkdown(unsafe)).not.toContain('<audio');
     }
+  });
+
+  it('renders only registered figures and every figure used in an article exists', () => {
+    expect(renderMarkdown('@figure[bgm-money-flow]')).toContain('<figure');
+    expect(renderMarkdown('@figure[no-such-figure]')).toBe('');
+    expect(renderMarkdown('@figure[<script>]')).not.toContain('<script>');
+    const used = ['bgm-revenue-share-how-we-work', 'bgm-revenue-share'].flatMap((slug) =>
+      parseBlocks(parseFrontmatter(readFileSync(`content/articles/${slug}.md`, 'utf8')).body).flatMap((block) =>
+        block.kind === 'figure' ? [block.name] : [],
+      ),
+    );
+    expect(used).toEqual(['bgm-money-flow', 'bgm-payout-timeline', 'revenue-base-stages']);
+    for (const name of used) expect(Object.keys(ARTICLE_FIGURES)).toContain(name);
   });
 
   it('does not turn unsafe link targets into links', () => {
