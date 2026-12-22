@@ -10,7 +10,7 @@ import Process from '../components/Process';
 import Services from '../components/Services';
 import { trackEvent } from '../utils/analytics';
 
-// トップは会社全体の顔。見出しには今いちばん前に出す事業（BGM）の条件だけを書き、細かい条件や試聴は事業内容の枠・記事・各事業ページに置く。
+// トップは会社全体の顔。事業ごとの宣伝（BGMの試聴や条件など）は事業内容の枠と各事業ページに置く。
 // 順番：会社 → 事業と納品物 → 会社情報・協業 → 流れ・FAQ → 記事 → お知らせ → お問い合わせ
 // 背景は 白 → 灰 → 紺 → 白 → 灰 → 白 → 紺 と交互にして、文字だけの節が同じ色で続かないようにする
 const HomePage: React.FC = () => (

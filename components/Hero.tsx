@@ -8,10 +8,7 @@ import { SectionId } from '../types';
 import { trackEvent } from '../utils/analytics';
 import { SERVICE_EN } from '../utils/serviceLabels';
 
-// 条件・お金の流れ・入金までを1本にまとめた記事。見出しの「80%」が何に対する割合かも、ここで確かめられる
-const BGM_TERMS_PATH = '/articles/bgm-revenue-share-how-we-work/';
-
-// 会社の顔。見出しは今いちばん前に出す事業（BGM）の条件そのものを書き、ほかの事業は下の入口から選べるようにする
+// 会社全体の顔。全面の写真に紺を重ね、見出し・会社の説明・3事業への入口だけを出す
 const Hero: React.FC = () => {
   const photo = sitePhotos.hero;
   return (
@@ -38,15 +35,12 @@ const Hero: React.FC = () => {
           REGALO INC. — KYOTO
         </p>
         <h1 className="corporate-display mt-6 max-w-[14em] text-[2.1rem] font-bold leading-[1.25] tracking-[0.02em] min-[375px]:text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">
-          <span className="block">BGMを無料で作り、</span>
-          <span className="block">使用料の80%を</span>
-          <span className="block">お支払いします。</span>
+          <span className="block">音楽の権利も、</span>
+          <span className="block">YouTube運用も、</span>
+          <span className="block">透明に。</span>
         </h1>
-        <p className="mt-8 max-w-xl text-base leading-8 text-white/85">
-          {siteConfig.positioning.homepageOffer}
-        </p>
-        <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">
-          {siteConfig.positioning.homepageOtherServices}
+        <p className="mt-8 max-w-xl text-base leading-8 text-white/80">
+          {siteConfig.positioning.homepageSummary}
         </p>
         <div className="mb-16 mt-9 flex flex-wrap gap-4 md:mb-20">
           <Link
@@ -57,13 +51,13 @@ const Hero: React.FC = () => {
             お問い合わせ
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link
-            to={BGM_TERMS_PATH}
-            onClick={() => trackEvent('cta_click', { placement: 'hero_secondary', target: 'bgm_terms' })}
+          <a
+            href={`#${SectionId.SERVICES}`}
+            onClick={() => trackEvent('cta_click', { placement: 'hero_secondary', target: 'services' })}
             className="inline-flex items-center gap-3 border border-white/50 px-7 py-4 text-sm font-bold tracking-[0.08em] text-white transition-colors hover:bg-white hover:text-brand-night"
           >
-            BGMの条件を見る
-          </Link>
+            事業内容を見る
+          </a>
         </div>
 
         <nav aria-label="事業一覧" className="mt-auto grid border-t border-white/20 pt-0 md:grid-cols-3">
