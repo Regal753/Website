@@ -1,6 +1,9 @@
 // Workers Static Assets は Range リクエストに 206 で応えないため、
 // iPhone の Safari では <audio> が再生できない。/audio/* だけこの Worker を通し、
 // 静的アセットを取得してから要求された範囲を切り出して返す。
+// /assets/* もこの Worker を通し、ファイル名にハッシュが付いた実在のファイルだけを
+// 1年間キャッシュさせる。_headers で付けると 404 にも同じ指定が付き、公開直後に
+// まだ届いていない新しいファイルを開いたブラウザが、その 404 を1年間使い続けてしまう。
 // それ以外のパスは wrangler.toml の run_worker_first で静的配信に直接渡る。
 
 interface AssetsBinding {
@@ -41,6 +44,21 @@ export function parseRange(header: string, size: number): ByteRange {
   if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
   if (size === 0 || start >= size || start > end) return 'unsatisfiable';
   return { start, end };
+}
+
+// workerd は文字列の名前付き export を entrypoint とみなして起動に失敗するため、まとめて object で出す。
+export const ASSET_CACHE_CONTROL = {
+  found: 'public, max-age=31536000, immutable',
+  missing: 'no-store',
+};
+
+async function serveHashedAsset(request: Request, env: Env): Promise<Response> {
+  const source = await env.ASSETS.fetch(request);
+  const headers = new Headers(source.headers);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+  const found = source.status === 200 || source.status === 304;
+  headers.set('Cache-Control', found ? ASSET_CACHE_CONTROL.found : ASSET_CACHE_CONTROL.missing);
+  return new Response(source.body, { status: source.status, statusText: source.statusText, headers });
 }
 
 function withHeaders(response: Response): Headers {
@@ -99,6 +117,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/audio/') && (request.method === 'GET' || request.method === 'HEAD')) {
       return serveAudio(request, env);
+    }
+    if (url.pathname.startsWith('/assets/') && (request.method === 'GET' || request.method === 'HEAD')) {
+      return serveHashedAsset(request, env);
     }
     return env.ASSETS.fetch(request);
   },

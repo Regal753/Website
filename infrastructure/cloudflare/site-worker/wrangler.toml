@@ -11,5 +11,6 @@ zone_name = "regalocom.net"
 directory = "../../../dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-# iPhone の Safari は音声の部分取得（206）が必須。/audio/* だけ Worker で Range に応える
-run_worker_first = ["/audio/*"]
+# iPhone の Safari は音声の部分取得（206）が必須。/audio/* は Worker で Range に応える
+# /assets/* は実在のファイルだけ1年キャッシュし、404 には no-store を付ける
+run_worker_first = ["/audio/*", "/assets/*"]
