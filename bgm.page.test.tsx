@@ -50,7 +50,10 @@ describe('standalone YouTube BGM page', () => {
     const email = guide.match(/href="(mailto:[^"]+)"/)?.[1];
     expect(email).toBeTruthy();
     const url = new URL(email!.replaceAll('&amp;', '&'));
-    expect(url.pathname).toBe('contact@regalocom.net');
+    expect(url.pathname).toBe('support1@regalocom.net');
+    expect(guide).toContain('>support1@regalocom.net</span>');
+    expect(guide).toContain('聞き取れる音量で15秒以上');
+    expect(guide).toContain('インボイスの登録状況によって、実際の振込額は変わります。');
     expect(url.searchParams.get('body')).toContain('チャンネルURL');
     expect(url.searchParams.get('body')).not.toContain('ご案内ありがとうございます');
   });

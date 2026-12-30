@@ -158,8 +158,7 @@
   #bgm .mast-consult svg { width: 13px; }
   #bgm .mast nav a { gap: 5px; }
   #bgm .reply-sample { font-size: 13px; line-height: 1.65; }
-  #bgm .reply-sample { display: none; }
-  #bgm .reply.show-sample .reply-sample { display: block; }
+  #bgm .reply-sample { text-align: center; align-self: center; }
   #bgm .copy { min-height: 46px; }
   #bgm .terms { padding-top: 36px; }
   #bgm .questions summary { font-size: 14px; }
@@ -576,6 +575,7 @@
 #bgm .assurance p + p { margin-top: 10px; }
 #bgm .assurance strong { font-weight: 600; color: var(--ink); }
 #bgm .assurance .link { margin-top: 12px; }
+#bgm .bgm-address { display: block; width: fit-content; max-width: 100%; margin-top: 6px; color: var(--muted); font-size: 14px; user-select: all; overflow-wrap: anywhere; }
 #bgm .terms { padding-block: 52px 68px; }
 #bgm .share { margin-top: 32px; max-width: 350px; }
 #bgm .share figcaption { font-size: 14px; font-weight: 500; }

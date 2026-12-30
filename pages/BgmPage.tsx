@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Pause, Play, Plus } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
+import { makeBgmCounter, type CountBgm } from '../utils/bgmMetrics';
 import { getArticleBySlug } from '../utils/articles';
 import { markdownHeadingId, parseBlocks } from '../utils/markdown';
 import { BGM_ARTICLE_PATH } from '../components/BgmRevenueFlow';
@@ -25,6 +26,8 @@ const samples = blocks.filter((block) => block.kind === 'audio').map(({ src, lab
   };
 });
 type Sample = (typeof samples)[number];
+const bgmContact = 'support1@regalocom.net';
+type ReplyProps = { sample: Sample | null; count: CountBgm };
 
 const questions = [
   {
@@ -37,7 +40,7 @@ const questions = [
   },
   {
     label: 'どんな曲を、どの動画で使えますか？', heading: '使うときの条件',
-    answer: '試聴曲は曲調の見本です。ご契約後、ご希望を伺ってチャンネル専用に1曲を作り、修正にも応じます。契約期間中に新しく公開する動画で継続してお使いいただく想定です。普段使っている曲との併用や、使う動画の範囲は契約前にご確認いただけます。',
+    answer: '試聴曲は曲調の見本です。ご契約後、ご希望に合わせて専用の1曲を作り、修正にも応じます。契約期間中に新しく公開する対象動画では、BGMを聞き取れる音量で15秒以上お使いください。対象の範囲や普段の曲との併用は、契約前にご確認いただけます。',
   },
   {
     label: '80%は何を基準に計算しますか？', heading: 'お金の流れ',
@@ -45,7 +48,7 @@ const questions = [
   },
   {
     label: '支払額はどう確認できますか？', heading: 'お支払いについて',
-    answer: 'BGMを使った動画は当社で確認して、3か月ごとに一覧をお送りします。分配額が確定してから7日以内に、管理団体の公式の明細をお見せします。',
+    answer: 'BGMを使った動画は当社で確認し、3か月ごとに一覧をお送りします。分配額の確定から7日以内に、管理団体の公式の明細をお見せします。インボイスの登録状況によって、実際の振込額は変わります。',
   },
   {
     label: '最初の振り込みはいつですか？', heading: 'ご相談から最初の入金まで',
@@ -60,7 +63,7 @@ const questions = [
   return { label, answer, to: index < 0 ? BGM_ARTICLE_PATH : `${BGM_ARTICLE_PATH}#${markdownHeadingId(index)}` };
 });
 
-const ReplyExample: React.FC<{ sample: Sample | null }> = ({ sample }) => {
+const ReplyExample: React.FC<ReplyProps> = ({ sample, count }) => {
   const [result, setResult] = useState<'idle' | 'copied' | 'manual'>('idle');
   const text = sample ? `${sample.id}のような曲が気になります。` : 'チャンネル専用のBGMについて相談したいです。';
   const phrase = useRef<HTMLSpanElement>(null);
@@ -85,6 +88,7 @@ const ReplyExample: React.FC<{ sample: Sample | null }> = ({ sample }) => {
     try {
       await navigator.clipboard.writeText(text);
       setResult('copied');
+      count('copy', sample?.id);
       trackEvent('bgm_reply_copy', { placement: 'bgm', track: sample?.file });
     } catch {
       setResult('manual');
@@ -92,7 +96,7 @@ const ReplyExample: React.FC<{ sample: Sample | null }> = ({ sample }) => {
   };
 
   return (
-    <section className={`reply${result === 'manual' ? ' show-sample' : ''}`} id="reply" aria-label="メールの返信例">
+    <section className="reply" id="reply" aria-label="メールの返信例">
       <p className="reply-sample"><span ref={phrase}>{text}</span></p>
       <button type="button" className="copy" onClick={copyExample}>
         {result === 'copied' ? <Check aria-hidden="true" size={17} /> : <Copy aria-hidden="true" size={17} />}
@@ -106,7 +110,7 @@ const ReplyExample: React.FC<{ sample: Sample | null }> = ({ sample }) => {
   );
 };
 
-const Terms: React.FC<{ sample: Sample | null }> = ({ sample }) => {
+const Terms: React.FC<ReplyProps> = ({ sample, count }) => {
   const subject = encodeURIComponent('YouTubeチャンネルのBGMについて');
   const request = sample
     ? `試聴曲${sample.id}「${sample.title}」のような雰囲気のBGMについて相談したいです。`
@@ -119,10 +123,14 @@ const Terms: React.FC<{ sample: Sample | null }> = ({ sample }) => {
         <div>
           <p><strong>動画の広告収益は、これまでどおり受け取れます。</strong> 当社から広告収益を請求しないことを契約書に明記しています。チャンネルの管理権限やパスワードをお預かりすることもありません。</p>
           <p>ご案内が届いた方は、そのメールにご返信ください。曲調や利用条件をメールで確認し、ご納得いただいてから契約書を交わします。</p>
-          <a className="link" href={`mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`}
-            onClick={() => trackEvent('bgm_inquiry_open', { placement: 'bgm', track: sample?.file })}>
+          <a className="link" href={`mailto:${bgmContact}?subject=${subject}&body=${body}`}
+            onClick={() => {
+              count('compose', sample?.id);
+              trackEvent('bgm_inquiry_open', { placement: 'bgm', track: sample?.file });
+            }}>
             初めての方は新規メールで相談する <ArrowUpRight size={16} aria-hidden="true" />
           </a>
+          <span className="bgm-address">{bgmContact}</span>
         </div>
       </section>
       <section className="terms" id="terms" aria-labelledby="bgm-terms">
@@ -167,6 +175,7 @@ const Terms: React.FC<{ sample: Sample | null }> = ({ sample }) => {
 
 const BgmPage: React.FC = () => {
   const player = useRef<HTMLAudioElement>(null);
+  const [count] = useState(makeBgmCounter);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState('');
   const [lastSample, setLastSample] = useState<Sample | null>(null);
@@ -176,6 +185,7 @@ const BgmPage: React.FC = () => {
   const audible = playing === current.path;
 
   useEffect(() => {
+    count('view');
     const audio = player.current;
     const pause = () => audio?.pause();
     const onVisibility = () => { if (document.hidden) pause(); };
@@ -186,7 +196,7 @@ const BgmPage: React.FC = () => {
       document.removeEventListener('visibilitychange', onVisibility);
       pause();
     };
-  }, []);
+  }, [count]);
 
   const select = (next: number, browseOnly = false) => {
     const audio = player.current;
@@ -301,15 +311,17 @@ const BgmPage: React.FC = () => {
               if (!sample || currentTarget.paused) return;
               setPlaying(sample.path);
               setLastSample(sample);
+              count('listen');
+              count('play', sample.id);
               trackEvent('sample_play', { placement: 'bgm', track: sample.file });
             }}
           />
         </section>
       </div>
       <div className="wrap">
-        <ReplyExample key={lastSample?.path ?? 'initial'} sample={lastSample} />
+        <ReplyExample key={lastSample?.path ?? 'initial'} sample={lastSample} count={count} />
       </div>
-      <Terms sample={lastSample} />
+      <Terms sample={lastSample} count={count} />
     </article>
   );
 };
