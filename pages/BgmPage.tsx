@@ -1,289 +1,321 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Check, Copy, Headphones, Mail, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Pause, Play, Plus } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
 import { getArticleBySlug } from '../utils/articles';
 import { markdownHeadingId, parseBlocks } from '../utils/markdown';
 import { BGM_ARTICLE_PATH } from '../components/BgmRevenueFlow';
-import { SHEET_CLASS } from '../components/Sheet';
 import { siteConfig } from '../site.config';
-import { photoAt, photoSrcSet, sitePhotos } from '../site.photos';
+import recordStyle from '../styles/bgm-record.css?inline';
 
-const photo = sitePhotos.services['music-publishing'];
-
-// 案内記事と同じ曲順・見出しを使い、「3曲目」のような返信でも曲が一致するようにする。
-const articleSlug = 'bgm-revenue-share-how-we-work';
-const blocks = parseBlocks(getArticleBySlug(articleSlug)?.body ?? '');
+// 案内記事の掲載順がメールで受け取る曲番号。ジャケットは音源ファイル名に対応させる。
+const blocks = parseBlocks(getArticleBySlug('bgm-revenue-share-how-we-work')?.body ?? '');
 const samples = blocks.filter((block) => block.kind === 'audio').map(({ src, label }, index) => {
   const [title, usage] = label.replace(/）$/, '').split('（');
+  const file = src.split('/').pop()!.replace('.mp3', '');
   return {
     number: index + 1,
+    id: String(index + 1).padStart(2, '0'),
     path: import.meta.env.BASE_URL + src.slice(1),
+    cover: import.meta.env.BASE_URL + 'images/bgm-record/' + file.replace(/^sample-/, '') + '.svg',
+    file,
     title,
     label,
     usage: usage?.replace(/の動画に$/, ''),
   };
 });
 type Sample = (typeof samples)[number];
+
 const questions = [
   {
     label: 'なぜ無料で作れるのですか？', heading: 'なぜ無料でできるのか',
-    answer: 'BGMの著作権は当社が持ち、管理団体に登録します。YouTubeから管理団体を通じて当社が受け取る使用料のうち、20%で運営費をまかないます。',
+    answer: 'BGMの著作権は当社が持ち、管理団体に登録します。YouTubeから管理団体を通じて当社が受け取る著作権使用料のうち、20%で運営費をまかないます。制作費・利用料・月額費は無料です。',
+  },
+  {
+    label: '動画の広告収益や管理権限はどうなりますか？', heading: '広告収益とチャンネルの権限',
+    answer: '動画の広告収益はこれまでどおりチャンネルでお受け取りください。当社が広告収益を受け取ったり、請求したりしないことを契約書に明記しています。チャンネルの管理権限やパスワードも不要です。',
+  },
+  {
+    label: 'どんな曲を、どの動画で使えますか？', heading: '使うときの条件',
+    answer: '試聴曲は曲調の見本です。ご契約後、ご希望を伺ってチャンネル専用に1曲を作り、修正にも応じます。契約期間中に新しく公開する動画で継続してお使いいただく想定です。普段使っている曲との併用や、使う動画の範囲は契約前にご確認いただけます。',
   },
   {
     label: '80%は何を基準に計算しますか？', heading: 'お金の流れ',
-    answer: '管理団体が手数料を引いた後、対象のBGMについて当社に分配した額の80%です。広告収益はこれまでどおりチャンネルで受け取れます。使用料は再生数や使い方、時期で変わります。',
+    answer: '対象のBGMの利用実績に応じて、管理団体から当社に分配された著作権使用料の80%です。再生数、BGMの使い方や時期で金額は変わります。金額の保証はありません。',
   },
   {
-    label: 'いつ振り込まれますか？', heading: 'ご相談から最初の入金まで',
-    answer: '四半期ごとに明細をお見せしてお支払いします。集計に時間がかかり、例えば1〜3月の再生分は翌年1月末のお支払いです。3,000円に届かない期は次の期に繰り越します。',
+    label: '支払額はどう確認できますか？', heading: 'お支払いについて',
+    answer: 'BGMを使った動画は当社で確認して、3か月ごとに一覧をお送りします。分配額が確定してから7日以内に、管理団体の公式の明細をお見せします。',
   },
   {
-    label: '途中で解約できますか？', heading: '解約について',
-    answer: '契約は1年ごとの自動更新で、いつでも違約金なしで解約できます。公開済みの動画はそのまま残せます。解約後の再生分はお支払いの対象外です。',
+    label: '最初の振り込みはいつですか？', heading: 'ご相談から最初の入金まで',
+    answer: '管理団体の集計後、四半期ごとにお支払いします。例えば1〜3月の再生分は翌年1月末のお支払いです。3,000円に届かない期は次の期に繰り越します。振込手数料は当社が負担します。',
+  },
+  {
+    label: '解約後も公開済みの動画を残せますか？', heading: '解約について',
+    answer: '公開済みの動画はBGMを入れたまま残せます。契約は1年ごとの自動更新で、いつでも違約金なしで解約できます。解約後の再生分はお支払いの対象外です。',
   },
 ].map(({ label, heading, answer }) => {
   const index = blocks.findIndex((block) => block.kind === 'heading' && block.text === heading);
   return { label, answer, to: index < 0 ? BGM_ARTICLE_PATH : `${BGM_ARTICLE_PATH}#${markdownHeadingId(index)}` };
 });
 
-const SampleList: React.FC<{ onListen: (sample: Sample) => void }> = ({ onListen }) => {
-  const player = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState('');
-  const [failed, setFailed] = useState('');
-  const [elapsed, setElapsed] = useState(0);
-
-  useEffect(() => {
-    const audio = player.current;
-    return () => audio?.pause();
-  }, []);
-
-  const toggle = (src: string) => {
-    const audio = player.current;
-    if (!audio) return;
-    if (audio.getAttribute('src') === src && !audio.paused) {
-      audio.pause();
-      return;
-    }
-    setFailed('');
-    if (audio.getAttribute('src') !== src || audio.error) {
-      setPlaying('');
-      setElapsed(0);
-      audio.src = src;
-    }
-    void audio.play().catch((error: Error) => {
-      if (error.name !== 'AbortError' && audio.getAttribute('src') === src) setFailed(src);
-    });
-  };
-
-  return (
-    <div className={SHEET_CLASS}>
-      <div className="flex items-center justify-between gap-3 bg-brand-night px-4 py-3 text-white sm:px-6 sm:py-4">
-        <h2 className="flex items-center gap-2 font-bold">
-          <Headphones aria-hidden="true" size={19} className="text-brand-accent-300" /> BGMを試聴する
-        </h2>
-        <span className="text-xs font-medium text-brand-primary-100">{samples.length}曲・各30秒</span>
-      </div>
-      <ol className="divide-y divide-slate-200 px-4 sm:px-6">
-        {samples.map(({ path, title, usage, label, number }) => {
-          const active = playing === path;
-          return (
-            <li key={path}>
-              <button
-                type="button"
-                onClick={() => toggle(path)}
-                aria-label={`${number}曲目、${label}を${active ? '一時停止' : '試聴'}`}
-                className="group relative flex w-full items-center gap-3 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary-700 sm:gap-4 sm:py-4"
-              >
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center ${active ? 'bg-brand-accent-300 text-brand-night' : 'bg-brand-night text-white group-hover:bg-brand-primary-700'}`}>
-                  {active ? <Pause aria-hidden="true" size={17} /> : <Play aria-hidden="true" size={17} />}
-                </span>
-                <span>
-                  <span className="block text-sm font-bold text-brand-ink">{title}</span>
-                  {usage && <span className="mt-1 block text-xs text-slate-600">{usage}</span>}
-                </span>
-                <span aria-hidden="true" className="ml-auto shrink-0 text-sm font-semibold tabular-nums text-brand-accent-700">
-                  {active ? `0:${String(Math.floor(elapsed)).padStart(2, '0')}` : String(number).padStart(2, '0')}
-                </span>
-                {active && (
-                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand-accent-500"
-                    style={{ transform: `scaleX(${Math.min(1, elapsed / 30)})` }} />
-                )}
-              </button>
-              {failed === path && (
-                <p role="alert" className="pb-3 text-sm text-brand-ink">
-                  再生できませんでした。<a href={path} className="underline">音源を直接開く</a>
-                </p>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-      <audio
-        ref={player}
-        preload="none"
-        onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)}
-        onPause={() => setPlaying('')}
-        onEnded={() => setPlaying('')}
-        onError={(event) => {
-          setPlaying('');
-          setFailed(event.currentTarget.getAttribute('src') ?? '');
-        }}
-        onPlaying={(event) => {
-          const src = event.currentTarget.getAttribute('src') ?? '';
-          const sample = samples.find((item) => item.path === src);
-          if (!sample) return;
-          onListen(sample);
-          setPlaying(src);
-          trackEvent('sample_play', { placement: 'bgm', track: src.split('/').pop()?.replace('.mp3', '') });
-        }}
-      />
-      <p className="border-t border-slate-200 bg-paper-alt px-4 py-3 text-xs leading-6 text-slate-700 sm:px-6 sm:py-4">
-        <strong className="block text-sm text-brand-ink">制作費・利用料・月額費は無料です。</strong>
-        ご契約後、チャンネルに合わせて一から作曲します。
-      </p>
-    </div>
-  );
-};
-
 const ReplyExample: React.FC<{ sample: Sample | null }> = ({ sample }) => {
   const [result, setResult] = useState<'idle' | 'copied' | 'manual'>('idle');
-  const request = sample
-    ? `${sample.number}曲目の「${sample.title}」に近い雰囲気のBGMを希望しています。`
-    : 'チャンネル専用のBGMについて相談したいです。';
-  const example = `ご案内ありがとうございます。${request}`;
-  const subject = encodeURIComponent('YouTubeチャンネルのBGMについて');
-  const body = encodeURIComponent(`${request}\n\nチャンネルURL：\n月の投稿本数と動画の長さ：\n今のBGMの使い方：`);
+  const text = sample ? `${sample.id}のような曲が気になります。` : 'チャンネル専用のBGMについて相談したいです。';
+  const phrase = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (result !== 'copied') return;
-    const timer = window.setTimeout(() => setResult('idle'), 3000);
+    const timer = window.setTimeout(() => setResult('idle'), 3500);
     return () => window.clearTimeout(timer);
+  }, [result]);
+
+  useEffect(() => {
+    if (result === 'manual' && phrase.current) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(phrase.current);
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+    }
   }, [result]);
 
   const copyExample = async () => {
     try {
-      await navigator.clipboard.writeText(example);
+      await navigator.clipboard.writeText(text);
       setResult('copied');
+      trackEvent('bgm_reply_copy', { placement: 'bgm', track: sample?.file });
     } catch {
       setResult('manual');
     }
   };
 
   return (
-    <section aria-labelledby="consult-title" className="border-l-2 border-brand-accent-500 bg-paper-alt p-4 sm:px-7 sm:py-6">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <h2 id="consult-title" className="flex items-center gap-2 text-lg font-bold text-brand-ink sm:text-xl">
-          <Mail aria-hidden="true" size={20} className="shrink-0 text-brand-primary-700" />
-          メールだけで相談できます
-        </h2>
-        <p className="text-sm leading-6 text-slate-700">面談は不要です。ご案内が届いた方は、そのメールにご返信ください。</p>
+    <section className={`reply${result === 'manual' ? ' show-sample' : ''}`} id="reply" aria-labelledby="consult-title">
+      <div className="reply-info">
+        <h2 id="consult-title">気になる曲の番号をご返信ください。</h2>
+        <p>面談は不要です。ご返信だけで契約は成立しません。</p>
       </div>
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="flex-1 border border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-brand-ink">
-          <span className="block text-xs font-semibold text-slate-600">
-            返信例{!sample && '（試聴した曲に合わせて変わります）'}
-          </span>
-          <p className="mt-1 select-all" aria-live="polite">{example}</p>
-        </div>
-        <button
-          type="button"
-          onClick={copyExample}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 bg-brand-night px-5 py-3 text-sm font-semibold text-white hover:bg-brand-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary-700"
-        >
-          {result === 'copied' ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
-          <span aria-live="polite">{result === 'copied' ? 'コピーしました' : '返信例をコピー'}</span>
+      <div className="reply-action">
+        <p className="reply-sample"><span ref={phrase}>{text}</span></p>
+        <button type="button" className="copy" onClick={copyExample}>
+          {result === 'copied' ? <Check aria-hidden="true" size={17} /> : <Copy aria-hidden="true" size={17} />}
+          <span>{result === 'copied' ? 'コピーしました' : `${sample ? sample.id + 'の' : ''}返信例をコピー`}</span>
         </button>
       </div>
-      {result === 'manual' && <p role="status" className="mt-2 text-sm text-brand-ink">返信例の文章を選んでコピーしてください。</p>}
-      <a
-        href={`mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`}
-        className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-primary-700 underline underline-offset-4 hover:text-brand-primary-800"
-      >
-        初めての方は新規メールで相談する <ArrowRight aria-hidden="true" size={15} />
-      </a>
+      <p className="feedback" role="status">
+        {result === 'copied' && '元のメールへの返信にお使いください。'}
+        {result === 'manual' && '返信例を選んでコピーしてください。'}
+      </p>
     </section>
   );
 };
 
-const BgmPage: React.FC = () => {
-  const [lastSample, setLastSample] = useState<Sample | null>(null);
+const Terms: React.FC<{ sample: Sample | null }> = ({ sample }) => {
+  const subject = encodeURIComponent('YouTubeチャンネルのBGMについて');
+  const request = sample
+    ? `試聴曲${sample.id}「${sample.title}」のような雰囲気のBGMについて相談したいです。`
+    : 'チャンネル専用のBGMについて相談したいです。';
+  const body = encodeURIComponent(`${request}\n\nチャンネルURL：\n月の投稿本数と動画の長さ：\n今のBGMの使い方：`);
   return (
-    <article id="bgm" aria-labelledby="bgm-title">
-      <div className="relative isolate overflow-hidden bg-brand-night">
-        <img
-          src={photoAt(photo, 1600)}
-          srcSet={photoSrcSet(photo)}
-          sizes="100vw"
-          alt=""
-          fetchPriority="high"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-night via-brand-night/90 to-brand-night/60 md:bg-gradient-to-r md:via-brand-night/85 md:to-brand-night/40" />
-        <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 pb-9 pt-28 sm:px-6 md:grid-cols-[1.1fr_1fr] md:gap-8 md:pb-16 md:pt-36 lg:gap-16 lg:px-8 xl:gap-24 xl:pb-20 xl:pt-40">
-          <div className="text-white">
-            <p className="flex items-center gap-3 text-sm font-bold tracking-[0.05em] text-brand-accent-300">
-              <span aria-hidden="true" className="h-px w-7 shrink-0 bg-brand-accent-300" />
-              YouTubeチャンネル向けBGM収益化
-            </p>
-            <h1 id="bgm-title" className="mt-4 text-[clamp(1.5rem,7.4vw,2.5rem)] font-bold leading-[1.3] md:text-[3.5vw] xl:text-5xl xl:leading-[1.3]">
-              広告収益はそのまま。<br />BGMで新たな収益を。
-            </h1>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-white/90 lg:text-base lg:leading-8">
-              新しい動画でチャンネル専用のBGMを使うと、利用実績に応じて著作権使用料も受け取れます。
-            </p>
-            <figure className="mt-5 max-w-lg border-t border-white/25 pt-4 md:mt-7">
-              <figcaption className="sr-only">BGMの著作権使用料の分け方</figcaption>
-              <dl className="flex items-end justify-between gap-3 text-xs font-semibold sm:text-sm">
-                <div className="flex flex-col-reverse gap-1 lg:flex-row-reverse lg:items-baseline lg:gap-3">
-                  <dt>チャンネル運営者へ</dt>
-                  <dd className="text-4xl font-bold leading-none text-brand-accent-300 lg:text-5xl">80%</dd>
-                </div>
-                <div className="flex flex-col-reverse gap-1 text-right lg:flex-row lg:items-baseline lg:gap-2">
-                  <dt>当社の運営費</dt>
-                  <dd className="text-xl font-bold leading-none lg:text-2xl">20%</dd>
-                </div>
-              </dl>
-              <div aria-hidden="true" className="mt-3 flex h-2 bg-white/60">
-                <span className="w-4/5 border-r-2 border-brand-night bg-brand-accent-300" />
-              </div>
-              <p className="mt-2 text-xs leading-6 text-white/90">管理団体の手数料を引いた後の当社受取額が基準です。</p>
-            </figure>
-          </div>
-          <SampleList onListen={setLastSample} />
+    <div className="wrap">
+      <section className="assurance" aria-labelledby="before-consult">
+        <h2 id="before-consult">ご相談の前に</h2>
+        <div>
+          <p><strong>動画の広告収益は、これまでどおり受け取れます。</strong> 当社から広告収益を請求しないことを契約書に明記しています。チャンネルの管理権限やパスワードをお預かりすることもありません。</p>
+          <p>ご案内が届いた方は、そのメールにご返信ください。曲調や利用条件をメールで確認し、ご納得いただいてから契約書を交わします。</p>
+          <a className="link" href={`mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`}
+            onClick={() => trackEvent('bgm_inquiry_open', { placement: 'bgm', track: sample?.file })}>
+            初めての方は新規メールで相談する <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
-      </div>
+      </section>
+      <section className="terms" id="terms" aria-labelledby="bgm-terms">
+        <div className="terms-intro">
+          <h2 id="bgm-terms">仕組みと条件</h2>
+          <figure className="share">
+            <figcaption>BGMの著作権使用料の分け方</figcaption>
+            <dl>
+              <div><dt>チャンネル運営者へ</dt><dd>80%</dd></div>
+              <div><dt>当社の運営費</dt><dd>20%</dd></div>
+            </dl>
+            <div className="bar" aria-hidden="true" />
+            <p>管理団体の手数料を引いた後の当社受取額が基準です。</p>
+          </figure>
+          <Link className="link" to={BGM_ARTICLE_PATH}>仕組みと契約条件を詳しく読む <ArrowRight aria-hidden="true" size={16} /></Link>
+        </div>
+        <div className="questions">
+          {questions.map(({ label, answer, to }) => (
+            <details key={label}>
+              <summary>{label}<Plus aria-hidden="true" size={18} /></summary>
+              <p>{answer}<Link className="more" to={to} aria-label={`${label} 詳しい説明`}>詳しく読む</Link></p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <footer className="foot">
+        <div className="operator">
+          <strong>{siteConfig.companyProfile.legalName}</strong>
+          <a href={siteConfig.verificationLinks.corporateRegistry} target="_blank" rel="noreferrer">
+            法人番号 {siteConfig.companyProfile.corporateNumber}（国税庁）<ArrowUpRight aria-hidden="true" size={13} />
+          </a>
+        </div>
+        <nav aria-label="関連ページ">
+          <Link to="/company">会社情報</Link>
+          <Link to="/privacy">プライバシー</Link>
+          <Link to="/bgm/" aria-current="page" onClick={() => window.scrollTo(0, 0)}>BGM収益化 <ArrowUp aria-hidden="true" size={14} /></Link>
+        </nav>
+      </footer>
+    </div>
+  );
+};
 
-      <div className="mx-auto max-w-7xl px-4 pb-14 pt-7 sm:px-6 md:pb-20 md:pt-10 lg:px-8">
-        <ReplyExample key={lastSample?.path ?? 'initial'} sample={lastSample} />
-        <section className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-[1fr_2fr] lg:gap-16" aria-labelledby="bgm-terms">
-          <div>
-            <h2 id="bgm-terms" className="text-2xl font-bold text-brand-ink md:text-3xl">ご利用条件</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-700">
-              契約期間中に新しく公開する動画が対象です。チャンネルの管理権限やパスワードも不要です。
-            </p>
-            <Link to={BGM_ARTICLE_PATH} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-primary-700 underline underline-offset-4 hover:text-brand-primary-800">
-              仕組みと契約条件を詳しく読む <ArrowRight aria-hidden="true" size={16} />
-            </Link>
+const BgmPage: React.FC = () => {
+  const player = useRef<HTMLAudioElement>(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState('');
+  const [lastSample, setLastSample] = useState<Sample | null>(null);
+  const [failed, setFailed] = useState('');
+  const [elapsed, setElapsed] = useState(0);
+  const current = samples[index];
+  const audible = playing === current.path;
+
+  useEffect(() => {
+    const audio = player.current;
+    const pause = () => audio?.pause();
+    const onVisibility = () => { if (document.hidden) pause(); };
+    window.addEventListener('pagehide', pause);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', pause);
+      document.removeEventListener('visibilitychange', onVisibility);
+      pause();
+    };
+  }, []);
+
+  const select = (next: number, browseOnly = false) => {
+    const audio = player.current;
+    if (!audio) return;
+    const { path } = samples[next];
+    const sameTrack = audio.getAttribute('src') === path && !audio.error;
+    if (sameTrack && !audio.paused) {
+      audio.pause();
+      return;
+    }
+    setIndex(next);
+    setFailed('');
+    if (next !== index) setElapsed(0);
+    // Browsing the jackets before listening should not start or download a track.
+    if (browseOnly && audio.paused) return;
+    if (!sameTrack) {
+      setPlaying('');
+      setElapsed(0);
+      audio.src = path;
+    } else if (audio.ended) {
+      audio.currentTime = 0;
+    }
+    void audio.play().catch((error: Error) => {
+      if (error.name !== 'AbortError' && audio.getAttribute('src') === path) setFailed(path);
+    });
+  };
+  const step = (delta: number) => select((index + delta + samples.length) % samples.length, true);
+
+  return (
+    <article id="bgm" aria-labelledby="bgm-title" data-index={index} className={audible ? 'audible' : undefined}>
+      <style>{recordStyle}</style>
+      <header className="mast">
+        <div className="wrap mast-row">
+          <Link className="mast-logo" to="/" aria-label="Regalo トップページ">
+            <img src={import.meta.env.BASE_URL + 'images/logo-80.webp'} width="39" height="39" alt="" />
+            <span>Regalo</span>
+          </Link>
+          <nav aria-label="BGMページ内の案内">
+            <a href="#terms">仕組みと条件</a>
+            <a className="mast-consult" href="#reply">メールで相談 <ArrowUpRight aria-hidden="true" size={15} /></a>
+          </nav>
+        </div>
+      </header>
+      <div className="wrap edition">
+        <div className="press-intro">
+          <p className="eyebrow"><span aria-hidden="true" />YouTubeチャンネル向けBGM収益化</p>
+          <h1 id="bgm-title">あなたの動画に、<br />一曲書き下ろします。</h1>
+          <p className="pitch">
+            チャンネル専用のBGMを無料で制作します。<br />
+            広告収益はそのまま。当社が受け取る<br className="pitch-break" />
+            著作権使用料の<strong>80<span>%</span></strong>を還元します。
+          </p>
+        </div>
+        <figure className="album">
+          <div className="pack">
+            <div className="disc" aria-hidden="true">
+              <div className="grooves" />
+              <div className="label"><span>Regalo</span><b>{current.id}</b></div>
+            </div>
+            <div className="sleeve" aria-hidden="true">
+              {samples.map(({ cover }, i) => (
+                <img key={cover} className={`art art${i}`} width="600" height="600" alt="" src={cover} />
+              ))}
+              <div className="spine" />
+            </div>
+            <button type="button" data-disc="" onClick={() => select(index)} aria-pressed={audible}
+              aria-label={`ジャケットの曲 ${current.id}「${current.title}」を${audible ? '一時停止' : '試聴'}`} />
           </div>
-          <dl className="divide-y divide-slate-200 border-y border-slate-300">
-            {questions.map(({ label, answer, to }) => (
-              <div key={label} className="pb-5 pt-2">
-                <dt>
-                  <Link
-                    to={to}
-                    onClick={() => trackEvent('article_click', { placement: 'bgm', target: articleSlug, section: label })}
-                    className="flex min-h-11 items-center justify-between gap-3 text-base font-bold leading-6 text-brand-ink hover:text-brand-primary-700 hover:underline"
-                  >
-                    {label} <ArrowRight aria-hidden="true" size={18} className="shrink-0 text-brand-accent-700" />
-                  </Link>
-                </dt>
-                <dd className="mt-1 text-sm leading-7 text-slate-700">{answer}</dd>
-              </div>
-            ))}
-          </dl>
+          <figcaption>
+            <button type="button" onClick={() => step(-1)} aria-label="前の曲のジャケット"><ArrowLeft aria-hidden="true" size={20} /></button>
+            <span className="album-caption" aria-live="polite"><em>{current.id}</em><span>{current.title}</span></span>
+            <button type="button" onClick={() => step(1)} aria-label="次の曲のジャケット"><ArrowRight aria-hidden="true" size={20} /></button>
+          </figcaption>
+        </figure>
+        <section className="press-list" aria-labelledby="listen-title">
+          <h2 id="listen-title" className="list-head"><span>試聴する</span><span>全{samples.length}曲・各30秒</span></h2>
+          <ol>
+            {samples.map(({ id, number, title, label, path, usage }, i) => {
+              const active = playing === path;
+              const showTime = i === index && (active || elapsed > 0);
+              const Icon = active ? Pause : Play;
+              return (
+                <li key={path}>
+                  <button type="button" onClick={() => select(i)} aria-pressed={active}
+                    className={i === index ? 'track current' : 'track'}
+                    aria-label={`${number}曲目、${label}を${active ? '一時停止' : '試聴'}`}>
+                    <span className="control"><Icon aria-hidden="true" size={14} fill="currentColor" strokeWidth={1} /></span>
+                    <span className="num">{id}</span>
+                    <span className="track-name">{title}</span>
+                    <span className="use">{usage}</span>
+                    <span className="clock time" aria-hidden="true">
+                      {showTime ? `0:${String(Math.floor(elapsed)).padStart(2, '0')}` : '0:30'}
+                    </span>
+                    <span className="progress" aria-hidden="true" style={{ width: showTime ? `${Math.min(100, elapsed / 30 * 100)}%` : '0%' }} />
+                  </button>
+                  {failed === path && <p className="playback-error" role="alert">再生できませんでした。<a href={path}>音源を直接開く</a></p>}
+                </li>
+              );
+            })}
+          </ol>
+          <audio
+            ref={player}
+            preload="none"
+            onTimeUpdate={({ currentTarget }) => {
+              if (currentTarget.getAttribute('src') === current.path) setElapsed(currentTarget.ended ? 0 : currentTarget.currentTime);
+            }}
+            onPause={() => setPlaying('')}
+            onEnded={() => { setPlaying(''); setElapsed(0); }}
+            onError={({ currentTarget }) => { setPlaying(''); setFailed(currentTarget.getAttribute('src') ?? ''); }}
+            onPlaying={({ currentTarget }) => {
+              const sample = samples.find((item) => item.path === currentTarget.getAttribute('src'));
+              if (!sample || currentTarget.paused) return;
+              setPlaying(sample.path);
+              setLastSample(sample);
+              trackEvent('sample_play', { placement: 'bgm', track: sample.file });
+            }}
+          />
         </section>
       </div>
+      <div className="wrap">
+        <ReplyExample key={lastSample?.path ?? 'initial'} sample={lastSample} />
+      </div>
+      <Terms sample={lastSample} />
     </article>
   );
 };

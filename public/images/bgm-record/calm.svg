@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600"><defs>
+ <filter id="print1"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path d="M0 0H600V600H0Z" fill="#325674"/><circle cx="409" cy="241" r="120" fill="#eabe7c"/>
+  <path d="M0 364L75 345 219 302 294 318 427 271 500 305 600 290V600H0Z" fill="#8fadb4"/>
+  <path d="M0 390L168 338 310 370 482 326 600 355V627H0Z" fill="#122c46"/>
+  <path d="M323 355h165" stroke="#f5d195" stroke-width="2" />
+  <path d="M354.9758974227001 367h146.6120922347256" stroke="#f5d195" stroke-width="3" />
+  <path d="M357.5533022193759 379h108.3541265381143" stroke="#f5d195" stroke-width="4" />
+  <path d="M328.36256030627493 391h85.40030013598218" stroke="#f5d195" stroke-width="2" />
+  <path d="M294.2415051782987 403h98.85425516545553" stroke="#f5d195" stroke-width="3" />
+  <path d="M286.5608775628007 415h136.34648741852905" stroke="#f5d195" stroke-width="4" />
+  <path d="M312.3822110684408 427h163.40681146601463" stroke="#f5d195" stroke-width="2" />
+  <path d="M347.965490751314 439h155.1560901737322" stroke="#f5d195" stroke-width="3" />
+  <path d="M360.5956133716885 451h119.17999864765545" stroke="#f5d195" stroke-width="4" />
+  <path d="M338.66050243918676 463h88.55478952461291" stroke="#f5d195" stroke-width="2" />
+  <path d="M302.32719778620395 475h91.4371388369419" stroke="#f5d195" stroke-width="3" />
+  <path d="M285.0003721510733 487h125.17702791952203" stroke="#f5d195" stroke-width="4" />
+  <path d="M302.6102291159835 499h158.7541583492997" stroke="#f5d195" stroke-width="2" />
+  <path d="M338.96634739941237 511h161.29787125800783" stroke="#f5d195" stroke-width="3" />
+  <path d="M360.64307951640507 523h130.46948872831334" stroke="#f5d195" stroke-width="4" />
+  <path d="M347.7109379259704 535h94.61248348564715" stroke="#f5d195" stroke-width="2" />
+  <path d="M312.05967396672753 547h86.69362078706462" stroke="#f5d195" stroke-width="3" />
+  <path d="M286.46689530857685 559h113.99346647793612" stroke="#f5d195" stroke-width="4" />
+  <path d="M56 438L224 438L206 455H72Z M149 431V171L54 422Z M162 236V424L225 428Z" fill="#e5ecda"/>
+  <path d="M159 165L219 190L159 198Z" fill="#e78c48"/>
+  <path d="M-10 514Q79 485 199 514T405 515T611 503" stroke="#e5ecda" fill="none" stroke-width="3"/>
+ <g fill="#e5ecda"><text x="26" y="91" style="font:italic bold 88px Georgia,serif;letter-spacing:-6px;" fill="#e5ecda">Regalo</text>
+ <text x="564" y="49" text-anchor="end" style="font:500 16px Arial,sans-serif;letter-spacing:3px;" fill="#e5ecda">STEREO</text>
+ <text x="565" y="81" text-anchor="end" style="font:600 24px Arial,sans-serif;letter-spacing:1px;" fill="#e5ecda">RGL–02</text>
+ </g>
+ <rect width="600" height="600" filter="url(#print1)" opacity=".25" style="mix-blend-mode:multiply"/>
+</svg>
