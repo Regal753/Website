@@ -1,5 +1,5 @@
 import React from 'react';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
@@ -32,8 +32,9 @@ describe('standalone YouTube BGM page', () => {
     expect(existsSync('public' + meta.imagePath)).toBe(true);
     expect(page.match(/<h1[ >]/g)).toHaveLength(1);
     const activeLinks = Array.from(page.matchAll(/<a [^>]*aria-current="page"[^>]*>/g), ([tag]) => tag);
-    expect(activeLinks).toHaveLength(2);
+    expect(activeLinks).toHaveLength(1);
     for (const tag of activeLinks) expect(tag).toContain('href="/bgm/"');
+    expect(guide).toMatch(/<header[\s\S]*?href="\/"[\s\S]*?href="#terms"[\s\S]*?href="#reply"/);
     expect(page).toMatch(/<footer[\s\S]*href="\/bgm\/"/);
     expect(guide).not.toContain('会社概要');
     for (const path of ['/', '/services/music-publishing/']) {
@@ -75,6 +76,36 @@ describe('standalone YouTube BGM page', () => {
     expect(guide).not.toContain('type="submit"');
   });
 
+  it('keeps the record design and its navigation local to the BGM route', () => {
+    expect(guide).toContain('あなたの動画に、');
+    expect(guide).toContain('一曲書き下ろします。');
+    expect(guide).toContain('class="sleeve"');
+    for (const path of ['/', '/company', '/contact', '/services/music-publishing/', BGM_ARTICLE_PATH]) {
+      const other = renderPage(path);
+      expect(other).not.toMatch(/images\/bgm-record|一曲書き下ろします|bgm-disc-turn/);
+      expect(other).toMatch(/<header[\s\S]*?href="\/bgm\/"[\s\S]*?<\/header>/);
+      expect(other).toMatch(/<footer[\s\S]*?href="\/bgm\/"/);
+    }
+  });
+
+  it('explains how to verify the offer before making any commitment', () => {
+    expect(guide.indexOf('class="press-list"')).toBeLessThan(guide.indexOf('id="reply"'));
+    expect(guide.indexOf('id="reply"')).toBeLessThan(guide.indexOf('id="terms"'));
+    expect(guide).toContain('ご返信だけで契約は成立しません');
+    expect(guide).toContain('当社から広告収益を請求しないことを契約書に明記');
+    expect(guide).toContain('管理団体の公式の明細');
+    expect(guide).toContain('金額の保証はありません');
+    expect(guide).toContain('href="/company"');
+    expect(guide).toContain('https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4130001077277');
+    expect(guide.match(/<details>/g)).toHaveLength(7);
+  });
+
+  it('only allows record rotation when the user accepts motion', () => {
+    const css = readFileSync(new URL('./styles/bgm-record.css', import.meta.url), 'utf8');
+    expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*#bgm\.audible \.label\s*\{\s*animation:\s*bgm-disc-turn/);
+    expect(css.match(/animation:\s*bgm-disc-turn/g)).toHaveLength(1);
+  });
+
   it('uses the published article’s sample order with a single idle player', () => {
     const article = getArticleBySlug('bgm-revenue-share-how-we-work')!;
     const tracks = parseBlocks(article.body).filter((block) => block.kind === 'audio');
@@ -83,6 +114,10 @@ describe('standalone YouTube BGM page', () => {
     tracks.forEach(({ label, src }, index) => {
       expect(guide).toContain(`aria-label="${index + 1}曲目、${label}を試聴"`);
       expect(existsSync(`public${src}`)).toBe(true);
+      const cover = src.replace('/audio/samples/sample-', '/images/bgm-record/').replace('.mp3', '.svg');
+      expect(guide).toContain(`src="${cover}"`);
+      expect(existsSync(`public${cover}`)).toBe(true);
+      expect(guide).toContain(`class="num">0${index + 1}<`);
     });
     expect(guide.match(/<audio /g)).toHaveLength(1);
     expect(guide).toContain('preload="none"');
@@ -91,7 +126,7 @@ describe('standalone YouTube BGM page', () => {
 
   it('takes readers straight to each relevant heading in the published article', () => {
     const article = renderPage(BGM_ARTICLE_PATH);
-    for (const heading of ['なぜ無料でできるのか', 'お金の流れ', 'ご相談から最初の入金まで', '解約について']) {
+    for (const heading of ['なぜ無料でできるのか', '広告収益とチャンネルの権限', '使うときの条件', 'お金の流れ', 'お支払いについて', 'ご相談から最初の入金まで', '解約について']) {
       const id = article.match(new RegExp(`<h2 id="([^"]+)"[^>]*>${heading}</h2>`))?.[1];
       expect(id, heading).toBeTruthy();
       expect(guide).toContain(`href="${BGM_ARTICLE_PATH}#${id}"`);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useMatch } from 'react-router';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import { getServiceBySlug } from './services.catalog';
@@ -346,6 +346,7 @@ const ScrollOnRouteChange: React.FC = () => {
 
 // ルーターの外側（BrowserRouter / StaticRouter）を差し替えられるよう、画面本体を分けておく
 export function AppRoutes() {
+  const isBgmPage = Boolean(useMatch('/bgm'));
   return (
     <>
       <ScrollOnRouteChange />
@@ -357,7 +358,7 @@ export function AppRoutes() {
         >
           本文へスキップ
         </a>
-        <Header />
+        {!isBgmPage && <Header />}
         <main id="main-content">
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -384,7 +385,7 @@ export function AppRoutes() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
-        <Footer />
+        {!isBgmPage && <Footer />}
       </div>
     </>
   );

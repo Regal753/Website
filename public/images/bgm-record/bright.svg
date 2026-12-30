@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600"><defs>
+ <filter id="print0"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path d="M0 0H600V600H0Z" fill="#ef522c"/><circle cx="411" cy="365" r="207" fill="#ffefcc"/>
+  <path d="M-8 366C105 295 176 350 264 414C395 510 496 405 611 384V606H-8Z" fill="#271e19"/>
+  <path d="M-4 500Q178 387 363 471T665 451V620H-4Z" fill="#ef522c"/>
+  <path d="M-8 502Q178 389 363 473T665 453" stroke="#271e19" stroke-width="6" fill="none"/>
+  <path d="M-8 515Q178 402 363 486T665 466" stroke="#271e19" stroke-width="6.26" fill="none"/>
+  <path d="M-8 528Q178 415 363 499T665 479" stroke="#271e19" stroke-width="6.52" fill="none"/>
+  <path d="M-8 541Q178 428 363 512T665 492" stroke="#271e19" stroke-width="6.78" fill="none"/>
+  <path d="M-8 554Q178 441 363 525T665 505" stroke="#271e19" stroke-width="7.04" fill="none"/>
+  <path d="M-8 567Q178 454 363 538T665 518" stroke="#271e19" stroke-width="7.3" fill="none"/>
+  <path d="M-8 580Q178 467 363 551T665 531" stroke="#271e19" stroke-width="7.5600000000000005" fill="none"/>
+  <path d="M-8 593Q178 480 363 564T665 544" stroke="#271e19" stroke-width="7.82" fill="none"/>
+  <path d="M-8 606Q178 493 363 577T665 557" stroke="#271e19" stroke-width="8.08" fill="none"/>
+  <path d="M49 145C160 158 234 190 276 247Q310 224 339 237L373 238L343 251C321 261 288 305 244 310Q211 317 169 343L184 318L146 328L202 280C180 242 127 196 49 145Z" fill="#271e19"/>
+  <path d="M257 258Q338 113 558 103Q421 157 299 284Z" fill="#271e19"/>
+  <path d="M128 254Q163 269 187 281Q154 279 124 270Z" fill="#ef522c"/>
+  <path d="M357 309Q398 308 421 327Q458 294 512 296Q464 309 432 345L416 347Q389 321 357 309Z" fill="#271e19"/>
+ <g fill="#ffefcc"><text x="26" y="91" style="font:italic bold 88px Georgia,serif;letter-spacing:-6px;" fill="#ffefcc">Regalo</text>
+ <text x="564" y="49" text-anchor="end" style="font:500 16px Arial,sans-serif;letter-spacing:3px;" fill="#ffefcc">STEREO</text>
+ <text x="565" y="81" text-anchor="end" style="font:600 24px Arial,sans-serif;letter-spacing:1px;" fill="#ffefcc">RGL–01</text>
+ </g>
+ <rect width="600" height="600" filter="url(#print0)" opacity=".25" style="mix-blend-mode:multiply"/>
+</svg>

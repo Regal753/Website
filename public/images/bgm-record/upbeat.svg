@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600"><defs>
+ <filter id="print2"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path d="M0 0H600V600H0Z" fill="#e7bb3a"/><g transform="rotate(-28 300 320)">
+  <path d="M-140 128H180 Q270 128 320 217T547 238H784" fill="none" stroke="#bd3b29" stroke-width="30"/>
+  <path d="M-140 166H185 Q270 166 320 250T547 269H784" fill="none" stroke="#bd3b29" stroke-width="30"/>
+  <path d="M-140 204H190 Q270 204 320 283T547 300H784" fill="none" stroke="#bd3b29" stroke-width="30"/>
+  <path d="M-140 242H195 Q270 242 320 316T547 331H784" fill="none" stroke="#bd3b29" stroke-width="30"/>
+  <path d="M-140 280H200 Q270 280 320 349T547 362H784" fill="none" stroke="#bd3b29" stroke-width="30"/>
+  <path d="M-140 318H205 Q270 318 320 382T547 393H784" fill="none" stroke="#33231b" stroke-width="30"/>
+  <path d="M-140 356H210 Q270 356 320 415T547 424H784" fill="none" stroke="#33231b" stroke-width="30"/>
+  <path d="M-140 394H215 Q270 394 320 448T547 455H784" fill="none" stroke="#33231b" stroke-width="30"/>
+  <path d="M-140 432H220 Q270 432 320 481T547 486H784" fill="none" stroke="#33231b" stroke-width="30"/>
+  <path d="M-140 470H225 Q270 470 320 514T547 517H784" fill="none" stroke="#33231b" stroke-width="30"/></g>
+ <circle cx="190" cy="414" r="90" fill="#f8edcd"/><circle cx="190" cy="414" r="31" fill="#33231b"/>
+ <g fill="#f8edcd"><text x="26" y="91" style="font:italic bold 88px Georgia,serif;letter-spacing:-6px;" fill="#33231b">Regalo</text>
+ <text x="564" y="49" text-anchor="end" style="font:500 16px Arial,sans-serif;letter-spacing:3px;" fill="#33231b">STEREO</text>
+ <text x="565" y="81" text-anchor="end" style="font:600 24px Arial,sans-serif;letter-spacing:1px;" fill="#33231b">RGL–03</text>
+ </g>
+ <rect width="600" height="600" filter="url(#print2)" opacity=".25" style="mix-blend-mode:multiply"/>
+</svg>
