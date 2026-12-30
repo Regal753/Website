@@ -6,11 +6,14 @@
 // まだ届いていない新しいファイルを開いたブラウザが、その 404 を1年間使い続けてしまう。
 // それ以外のパスは wrangler.toml の run_worker_first で静的配信に直接渡る。
 
+import { serveBgmCounts, type BgmEnv } from './bgm';
+export { BgmTotals } from './bgm';
+
 interface AssetsBinding {
   fetch(request: Request): Promise<Response>;
 }
 
-export interface Env {
+export interface Env extends BgmEnv {
   ASSETS: AssetsBinding;
 }
 
@@ -115,6 +118,14 @@ async function serveAudio(request: Request, env: Env): Promise<Response> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/api/bgm-count') {
+      const result = await serveBgmCounts(request, env).catch(() => new Response(null, { status: 503 }));
+      const headers = new Headers(result.headers);
+      for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+      headers.set('Cache-Control', 'private, no-store');
+      headers.set('X-Robots-Tag', 'noindex');
+      return new Response(result.body, { status: result.status, headers });
+    }
     if (url.pathname.startsWith('/audio/') && (request.method === 'GET' || request.method === 'HEAD')) {
       return serveAudio(request, env);
     }
