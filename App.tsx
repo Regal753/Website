@@ -4,9 +4,11 @@ import Footer from './components/Footer';
 import Header from './components/Header';
 import { getServiceBySlug } from './services.catalog';
 import { siteConfig } from './site.config';
+import { sitePhotos } from './site.photos';
 import { getArticleBySlug, hasArticles } from './utils/articles';
 import ArticlePage from './pages/ArticlePage';
 import ArticlesPage from './pages/ArticlesPage';
+import BgmPage from './pages/BgmPage';
 import CompanyPage from './pages/CompanyPage';
 import ContactPage from './pages/ContactPage';
 import HomePage from './pages/HomePage';
@@ -141,6 +143,15 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
         canonicalPath: '/',
         imagePath: '/images/og/home.jpg',
         imageAlt: '株式会社Regalo',
+      };
+    case '/bgm':
+      return {
+        title: `YouTube向けBGM収益化・無料試聴 | ${siteConfig.companyName}`,
+        description:
+          'YouTubeの広告収益はそのままに、専用BGMの著作権使用料から当社受取額の80%をチャンネル運営者へ。無料制作の仕組みや入金・解約条件を確認し、3曲を試聴できます。',
+        canonicalPath: '/bgm/',
+        imagePath: '/images/photos/music-publishing-1600.jpg',
+        imageAlt: sitePhotos.services['music-publishing'].alt,
       };
     case '/company':
       return {
@@ -350,6 +361,7 @@ export function AppRoutes() {
         <main id="main-content">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/bgm" element={<BgmPage />} />
             <Route path="/company" element={<CompanyPage />} />
             <Route path="/company.html" element={<Navigate to="/company" replace />} />
             <Route path="/contact" element={<ContactPage />} />
