@@ -317,12 +317,18 @@ const RouteTracker: React.FC = () => {
   return null;
 };
 
-const ScrollToTopOnRouteChange: React.FC = () => {
+const ScrollOnRouteChange: React.FC = () => {
   const location = useLocation();
 
   React.useEffect(() => {
+    // メールから直接開いた見出しも、初回描画後にページ先頭へ戻さない。
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) {
+      target.scrollIntoView();
+      return;
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return null;
 };
@@ -331,7 +337,7 @@ const ScrollToTopOnRouteChange: React.FC = () => {
 export function AppRoutes() {
   return (
     <>
-      <ScrollToTopOnRouteChange />
+      <ScrollOnRouteChange />
       <RouteTracker />
       <div className="min-h-screen bg-paper text-slate-800 selection:bg-[#e7e6d6]">
         <a
