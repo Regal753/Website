@@ -184,8 +184,8 @@
   #bgm .copy { font-size: 13px; padding: 0 12px; }
 }
 
-@media (prefers-reduced-motion:reduce) {
-  #bgm *,#bgm *:before,#bgm *:after { transition: none; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  #bgm *, #bgm *::before, #bgm *::after { transition: none !important; }
 }
 
 #bgm {
@@ -335,7 +335,9 @@
 #bgm .label b { font: 500 11px var(--nums); }
 #bgm .label:before { content: ""; inset: 46%; background: var(--paper); box-shadow: inset 1px 2px 2px #0009; }
 #bgm .label:after { content: ""; inset: 20%; border: 1px solid #4e1a1040; }
-#bgm.audible .label { animation: bgm-disc-turn 9.5s linear infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  #bgm.audible .label { animation: bgm-disc-turn 9.5s linear infinite; }
+}
 
 @keyframes bgm-disc-turn {
   to { transform: rotate(360deg); }
@@ -532,7 +534,9 @@
 #bgm .album .pack [data-disc] { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; border-radius: 0; }
 #bgm .album .pack [data-disc]:hover { background: transparent; }
 #bgm .pack { transition: transform .3s; }
-#bgm .pack:has([data-disc]:hover) { transform: rotate(-3deg) translate(1%,-2.4%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #bgm .pack:has([data-disc]:hover) { transform: rotate(-3deg) translate(1%,-2.4%); }
+}
 
 @media (min-width: 1151px) {
   #bgm .reply-sample { font-size: 14px; }
@@ -623,7 +627,4 @@
 }
 @media (max-width: 375px) {
   #bgm .reply-info p { letter-spacing: 0; }
-}
-@media (hover: none) {
-  #bgm .pack:has([data-disc]:hover) { transform: rotate(-4deg) translate(1%,-1.5%); }
 }

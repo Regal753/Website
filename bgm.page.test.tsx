@@ -1,5 +1,5 @@
 import React from 'react';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
@@ -98,6 +98,12 @@ describe('standalone YouTube BGM page', () => {
     expect(guide).toContain('href="/company"');
     expect(guide).toContain('https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4130001077277');
     expect(guide.match(/<details>/g)).toHaveLength(7);
+  });
+
+  it('only allows record rotation when the user accepts motion', () => {
+    const css = readFileSync(new URL('./styles/bgm-record.css', import.meta.url), 'utf8');
+    expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*#bgm\.audible \.label\s*\{\s*animation:\s*bgm-disc-turn/);
+    expect(css.match(/animation:\s*bgm-disc-turn/g)).toHaveLength(1);
   });
 
   it('uses the published article’s sample order with a single idle player', () => {
