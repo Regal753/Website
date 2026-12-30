@@ -41,7 +41,7 @@ const questions = [
   },
   {
     label: '80%は何を基準に計算しますか？', heading: 'お金の流れ',
-    answer: '対象のBGMの利用実績に応じて、管理団体から当社に分配された著作権使用料の80%です。再生数、BGMの使い方や時期で金額は変わります。金額の保証はありません。',
+    answer: '対象のBGMの利用実績に応じて、管理団体から当社に分配された著作権使用料の80%です。再生数、BGMの使い方や時期で金額は変わります。',
   },
   {
     label: '支払額はどう確認できますか？', heading: 'お支払いについて',
@@ -92,18 +92,12 @@ const ReplyExample: React.FC<{ sample: Sample | null }> = ({ sample }) => {
   };
 
   return (
-    <section className={`reply${result === 'manual' ? ' show-sample' : ''}`} id="reply" aria-labelledby="consult-title">
-      <div className="reply-info">
-        <h2 id="consult-title">気になる曲の番号をご返信ください。</h2>
-        <p>面談は不要です。ご返信だけで契約は成立しません。</p>
-      </div>
-      <div className="reply-action">
-        <p className="reply-sample"><span ref={phrase}>{text}</span></p>
-        <button type="button" className="copy" onClick={copyExample}>
-          {result === 'copied' ? <Check aria-hidden="true" size={17} /> : <Copy aria-hidden="true" size={17} />}
-          <span>{result === 'copied' ? 'コピーしました' : `${sample ? sample.id + 'の' : ''}返信例をコピー`}</span>
-        </button>
-      </div>
+    <section className={`reply${result === 'manual' ? ' show-sample' : ''}`} id="reply" aria-label="メールの返信例">
+      <p className="reply-sample"><span ref={phrase}>{text}</span></p>
+      <button type="button" className="copy" onClick={copyExample}>
+        {result === 'copied' ? <Check aria-hidden="true" size={17} /> : <Copy aria-hidden="true" size={17} />}
+        <span>{result === 'copied' ? 'コピーしました' : `${sample ? sample.id + 'の' : ''}返信例をコピー`}</span>
+      </button>
       <p className="feedback" role="status">
         {result === 'copied' && '元のメールへの返信にお使いください。'}
         {result === 'manual' && '返信例を選んでコピーしてください。'}

@@ -42,10 +42,10 @@ describe('standalone YouTube BGM page', () => {
     }
   });
 
-  it('lets recipients reply and new visitors start an email without a meeting', () => {
+  it('lets recipients reply and new visitors start an email', () => {
     expect(guide).toContain('YouTubeチャンネル向けBGM収益化');
     expect(guide).toContain('そのメールにご返信ください');
-    expect(guide).toContain('面談は不要');
+    expect(guide).toContain('id="reply" aria-label="メールの返信例"');
     expect(guide).not.toMatch(/<form|href="\/contact/);
     const email = guide.match(/href="(mailto:[^"]+)"/)?.[1];
     expect(email).toBeTruthy();
@@ -91,10 +91,11 @@ describe('standalone YouTube BGM page', () => {
   it('explains how to verify the offer before making any commitment', () => {
     expect(guide.indexOf('class="press-list"')).toBeLessThan(guide.indexOf('id="reply"'));
     expect(guide.indexOf('id="reply"')).toBeLessThan(guide.indexOf('id="terms"'));
-    expect(guide).toContain('ご返信だけで契約は成立しません');
+    expect(guide).not.toMatch(/気になる曲の番号をご返信ください|面談は不要|ご返信だけで契約は成立しません|consult-title/);
     expect(guide).toContain('当社から広告収益を請求しないことを契約書に明記');
     expect(guide).toContain('管理団体の公式の明細');
-    expect(guide).toContain('金額の保証はありません');
+    expect(guide).toContain('再生数、BGMの使い方や時期で金額は変わります。');
+    expect(guide).not.toContain('金額の保証はありません');
     expect(guide).toContain('href="/company"');
     expect(guide).toContain('https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4130001077277');
     expect(guide.match(/<details>/g)).toHaveLength(7);

@@ -65,11 +65,8 @@
   padding: 28px 0 30px;
   border-block: 1px solid var(--line);
 }
-#bgm .reply-info h2 { font-size: 18px; font-weight: 600; }
-#bgm .reply-info p,#bgm .reply-sample,#bgm .terms-intro p { font-size: 14px; line-height: 1.9; color: var(--muted); }
-#bgm .reply-info p { margin-top: 5px; }
+#bgm .reply-sample,#bgm .terms-intro p { font-size: 14px; line-height: 1.9; color: var(--muted); }
 #bgm .reply-sample { font-size: 13px; letter-spacing: .02em; user-select: all; text-align: left; }
-#bgm .reply-action { display: flex; align-items: center; gap: 20px; }
 #bgm .copy {
   flex: none;
   gap: 11px;
@@ -85,7 +82,7 @@
 #bgm .copy:hover { opacity: .88; }
 #bgm .feedback { font-size: 13px; color: var(--muted); }
 #bgm .feedback:empty { display: none; }
-#bgm .feedback:not(:empty) { position: absolute; right: 0; bottom: 1px; }
+#bgm .feedback:not(:empty) { position: absolute; left: 0; bottom: 1px; }
 #bgm .terms { display: grid; grid-template-columns: .9fr 1.5fr; gap: 8%; padding-top: 80px; padding-bottom: 90px; }
 #bgm .terms h2 { font-size: 26px; font-weight: 600; }
 #bgm .terms-intro p { margin-top: 20px; max-width: 29em; }
@@ -129,9 +126,7 @@
 
 @media (max-width: 1150px) {
   #bgm { --g: 4.6vw; }
-  #bgm .reply-action { flex-direction: column-reverse; gap: 3px; align-items: flex-end; }
   #bgm .reply-sample { font-size: 12px; }
-  #bgm .reply-info h2 { font-size: 17px; }
 }
 
 @media (max-width: 800px) {
@@ -143,10 +138,7 @@
   #bgm .mast-logo span { font-size: 25px; }
   #bgm .mast-logo { gap: 7px; }
   #bgm .reply { flex-direction: column; gap: 12px; align-items: stretch; padding: 23px 0 25px; }
-  #bgm .reply-info p { font-size: 13px; }
-  #bgm .reply-action { align-items: stretch; gap: 8px; flex-direction: column; }
   #bgm .reply-sample { font-size: 13px; }
-  #bgm .reply-info h2 { font-size: 16px; text-wrap: pretty; }
   #bgm .feedback:not(:empty) { position: static; }
   #bgm .terms { grid-template-columns: 1fr; gap: 25px; padding: 46px 0 55px; }
   #bgm .terms h2 { font-size: 23px; }
@@ -165,8 +157,7 @@
   #bgm .mast nav a { font-size: 12px; }
   #bgm .mast-consult svg { width: 13px; }
   #bgm .mast nav a { gap: 5px; }
-  #bgm .reply-info p,#bgm .reply-sample { font-size: 13px; line-height: 1.65; }
-  #bgm .reply-info p { margin-top: 4px; }
+  #bgm .reply-sample { font-size: 13px; line-height: 1.65; }
   #bgm .reply-sample { display: none; }
   #bgm .reply.show-sample .reply-sample { display: block; }
   #bgm .copy { min-height: 46px; }
@@ -380,8 +371,7 @@
 #bgm .track.current .progress { width: var(--progress,0); }
 #bgm .track.current .num { color: var(--accent); }
 #bgm .reply { border-top-color: var(--ink); }
-#bgm .reply-info h2,#bgm .terms h2 { font-family: var(--serif); font-weight: 600; }
-#bgm .reply-info h2 { font-size: clamp(16px,1.46vw,21px); }
+#bgm .terms h2 { font-family: var(--serif); font-weight: 600; }
 #bgm .reply-sample { max-width: 23em; }
 #bgm .copy { background: #24231f; }
 #bgm .copy:hover { background: var(--accent); opacity: 1; }
@@ -424,8 +414,6 @@
   #bgm .label b { font-size: 8px; }
   #bgm .pitch { font-size: 13px; }
   #bgm .press-list { padding-top: 18px; }
-  #bgm .reply-info h2 { font-size: 19px; }
-  #bgm .reply-action { max-width: 480px; }
 }
 
 @media (max-width: 680px) {
@@ -454,21 +442,17 @@
   #bgm .press-list li:last-child .track { border-bottom: 0; }
   #bgm .edition { padding-bottom: 5px; }
   #bgm .reply { padding: 17px 0 20px; gap: 11px; }
-  #bgm .reply-info h2 { font-size: 16px; letter-spacing: .01em; }
-  #bgm .reply-info p { font-size: 12px; letter-spacing: .01em; }
 }
 
 @media (max-width: 389px) {
   #bgm .track { gap: 9px; }
   #bgm .track .use { font-size: 10.7px; }
   #bgm .pitch { font-size: 13px; }
-  #bgm .reply-info h2 { font-size: 15px; }
   #bgm .mast nav a { font-size: 11px; }
 }
 
 @media (max-width: 360px) {
   #bgm .track .use { display: none; }
-  #bgm .reply-info h2 { font-size: 14px; }
   #bgm .eyebrow { font-size: 11px; }
   #bgm .mast nav { gap: 9px; }
   #bgm .mast nav a { font-size: 11px; }
@@ -520,7 +504,6 @@
   #bgm .album { width: 54%; margin-top: 12px; }
   #bgm .press-list { padding-top: 6px; }
   #bgm .track { min-height: 45px; }
-  #bgm .reply-info p { display: none; }
   #bgm .reply { gap: 8px; }
   #bgm .pitch { font-size: 13px; }
   #bgm .copy { min-height: 44px; }
@@ -540,7 +523,6 @@
 
 @media (min-width: 1151px) {
   #bgm .reply-sample { font-size: 14px; }
-  #bgm .reply-info p { font-size: 14px; }
 }
 
 @media (min-width: 981px) and (max-width: 1190px) {
@@ -562,7 +544,6 @@
 }
 
 @media (max-width: 680px) and (max-height: 720px) {
-  #bgm .reply-info p { display: block; font-size: 12px; }
   #bgm .album { width: min(50%,182px); margin-top: 10px; }
   #bgm .reply { padding-top: 10px; gap: 6px; }
 }
@@ -570,7 +551,6 @@
 @media (max-width: 680px) and (max-height: 677px) {
   #bgm .edition { padding-top: 12px; }
   #bgm .press-list { padding-top: 4px; }
-  #bgm .reply-info p { line-height: 1.5; }
   #bgm .mast-row { min-height: 49px; }
 }
 
@@ -624,7 +604,4 @@
   #bgm .foot { align-items: flex-start; flex-direction: column; }
   #bgm .foot nav { width: 100%; justify-content: space-between; gap: 10px; }
   #bgm .share { max-width: none; }
-}
-@media (max-width: 375px) {
-  #bgm .reply-info p { letter-spacing: 0; }
 }
