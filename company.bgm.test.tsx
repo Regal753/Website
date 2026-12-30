@@ -27,17 +27,28 @@ describe('company page BGM guide', () => {
   });
 
   it('distinguishes advertising revenue from the share of net royalties', () => {
-    expect(guide).toContain('YouTubeの広告収益');
-    expect(guide).toMatch(/管理団体が手数料を引いて当社に分配した著作権使用料の<strong[^>]*>80%<\/strong>/);
+    expect(guide).toContain('YouTubeの広告収益はこれまでどおり');
+    expect(guide).toContain('利用実績に応じて');
+    expect(guide).toContain('BGMの著作権使用料の分け方');
+    expect(guide).toMatch(/<dt>チャンネル運営者へ<\/dt><dd[^>]*>80%<\/dd>/);
+    expect(guide).toMatch(/<dt>当社の運営費<\/dt><dd[^>]*>20%<\/dd>/);
+    expect(guide).toContain('管理団体の手数料を引いた後の当社受取額が基準です');
     expect(guide).toContain('制作費・利用料・月額費は無料');
     expect(guide).toContain('チャンネルの管理権限やパスワードも不要');
+  });
+
+  it('offers a copyable inquiry without assuming a track choice or a contract', () => {
+    expect(guide).toContain('返信例をコピー');
+    expect(guide).toContain('チャンネル専用のBGMについて相談したいです');
+    expect(guide).not.toMatch(/\d曲目の「/);
+    expect(guide).not.toContain('type="submit"');
   });
 
   it('uses the published article’s sample order with a single idle player', () => {
     const article = getArticleBySlug('bgm-revenue-share-how-we-work')!;
     const tracks = parseBlocks(article.body).filter((block) => block.kind === 'audio');
     expect(tracks).toHaveLength(3);
-    expect(guide.match(/<button /g)).toHaveLength(tracks.length);
+    expect(guide.match(/<button [^>]*aria-label="\d+曲目、/g)).toHaveLength(tracks.length);
     tracks.forEach(({ label, src }, index) => {
       expect(guide).toContain(`aria-label="${index + 1}曲目、${label}を試聴"`);
       expect(existsSync(`public${src}`)).toBe(true);
