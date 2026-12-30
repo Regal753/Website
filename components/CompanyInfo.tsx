@@ -1,12 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { ArrowDown, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { companyProfile, siteConfig } from '../site.config';
 import { serviceCatalog } from '../services.catalog';
 import { SectionId } from '../types';
 import { sitePhotos } from '../site.photos';
 import PageHero from './PageHero';
-import CompanyBgmGuide from './CompanyBgmGuide';
 
 const rows = [
   { label: '法人名', value: companyProfile.legalName },
@@ -23,17 +22,12 @@ const rows = [
 const CompanyInfo: React.FC = () => (
   <section id={SectionId.COMPANY} className="bg-paper pb-20 md:pb-24">
     <PageHero eyebrow="COMPANY" title="会社情報" lead={siteConfig.positioning.companySummary} photo={sitePhotos.hero}>
-      <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-        <Link
-          to="/contact"
-          className="inline-flex items-center gap-3 bg-brand-accent-500 px-6 py-3.5 text-sm font-bold tracking-[0.06em] text-brand-night transition-colors hover:bg-brand-accent-400"
-        >
-          お問い合わせ <ArrowRight className="h-4 w-4" />
-        </Link>
-        <a href="#bgm" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-brand-accent-300 underline-offset-[6px] hover:text-brand-accent-300">
-          BGMのご案内を受け取った方へ <ArrowDown aria-hidden="true" className="h-4 w-4" />
-        </a>
-      </div>
+      <Link
+        to="/contact"
+        className="mt-8 inline-flex items-center gap-3 bg-brand-accent-500 px-6 py-3.5 text-sm font-bold tracking-[0.06em] text-brand-night transition-colors hover:bg-brand-accent-400"
+      >
+        お問い合わせ <ArrowRight className="h-4 w-4" />
+      </Link>
     </PageHero>
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -68,8 +62,6 @@ const CompanyInfo: React.FC = () => (
           </div>
         </aside>
       </div>
-
-      <CompanyBgmGuide />
 
       <section className="border-t border-slate-300 py-12 md:py-16" aria-labelledby="company-services-title">
         <h2 id="company-services-title" className="mt-3 text-2xl font-semibold text-brand-ink">事業内容</h2>

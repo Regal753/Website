@@ -119,6 +119,12 @@ const BgmSamplePlayer: React.FC<Props> = ({ placement }) => {
           実際の曲は、チャンネルに合わせて一から制作します。契約は1年の自動更新で、3,000円に届かない期は次の期に繰り越します。
         </p>
         <Link
+          to="/bgm/"
+          className="mt-5 flex min-h-11 items-center justify-between gap-2 bg-brand-primary-700 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-primary-800"
+        >
+          3曲を試聴してメールで相談する <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </Link>
+        <Link
           to={BGM_ARTICLE_PATH}
           onClick={() => trackEvent('article_click', { placement: `bgm_player_${placement}`, target: 'bgm-revenue-share-how-we-work' })}
           className="mt-4 inline-flex items-center gap-2 border-b border-brand-ink pb-0.5 text-sm font-semibold text-brand-ink hover:border-brand-accent-600 hover:text-brand-accent-700"

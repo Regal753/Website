@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
-import { AppRoutes } from './App';
+import { AppRoutes, getRouteMeta } from './App';
 import { BGM_ARTICLE_PATH } from './components/BgmRevenueFlow';
 import { getArticleBySlug } from './utils/articles';
 import { parseBlocks } from './utils/markdown';
@@ -12,22 +12,50 @@ const renderPage = (path: string) => renderToStaticMarkup(
   <MemoryRouter initialEntries={[path]}><AppRoutes /></MemoryRouter>,
 );
 
-describe('company page BGM guide', () => {
+describe('standalone YouTube BGM page', () => {
   const company = renderPage('/company');
-  const guide = company.match(/<section id="bgm"[^>]*>([\s\S]+?)<\/section>/)?.[1] ?? '';
+  const page = renderPage('/bgm/');
+  const guide = page.match(/<article id="bgm"[^>]*>([\s\S]+?)<\/article>/)?.[1] ?? '';
 
-  it('keeps the company facts and gives email recipients a direct, unique destination', () => {
+  it('leaves only the usual site navigation to BGM on the company page', () => {
     expect(company).toContain('会社概要');
-    expect(company).toContain('href="#bgm"');
-    expect(company.match(/id="bgm"/g)).toHaveLength(1);
-    expect(guide).toContain('BGMのご案内メールを受け取った方へ');
-    expect(guide).toContain('届いたメールにそのままご返信ください');
+    const main = company.match(/<main[^>]*>([\s\S]+?)<\/main>/)?.[1];
+    expect(main).toContain('会社情報');
+    expect(main).not.toMatch(/id="bgm"|href="[^"]*bgm[/"]|BGMのご案内|<audio|返信例|80%/);
+  });
+
+  it('has its own canonical route, title, navigation and share image', () => {
+    expect(getRouteMeta('/bgm')).toEqual(getRouteMeta('/bgm/'));
+    const meta = getRouteMeta('/bgm/');
+    expect(meta.canonicalPath).toBe('/bgm/');
+    expect(meta.title).toContain('BGM収益化');
+    expect(existsSync('public' + meta.imagePath)).toBe(true);
+    expect(page.match(/<h1[ >]/g)).toHaveLength(1);
+    const activeLinks = Array.from(page.matchAll(/<a [^>]*aria-current="page"[^>]*>/g), ([tag]) => tag);
+    expect(activeLinks).toHaveLength(2);
+    for (const tag of activeLinks) expect(tag).toContain('href="/bgm/"');
+    expect(page).toMatch(/<footer[\s\S]*href="\/bgm\/"/);
+    expect(guide).not.toContain('会社概要');
+    for (const path of ['/', '/services/music-publishing/']) {
+      expect(renderPage(path)).toMatch(/<a [^>]*href="\/bgm\/"[^>]*>3曲を試聴してメールで相談する/);
+    }
+  });
+
+  it('lets recipients reply and new visitors start an email without a meeting', () => {
+    expect(guide).toContain('YouTubeチャンネル向けBGM収益化');
+    expect(guide).toContain('そのメールにご返信ください');
     expect(guide).toContain('面談は不要');
-    expect(guide).not.toMatch(/<form|href="mailto:|href="\/contact/);
+    expect(guide).not.toMatch(/<form|href="\/contact/);
+    const email = guide.match(/href="(mailto:[^"]+)"/)?.[1];
+    expect(email).toBeTruthy();
+    const url = new URL(email!.replaceAll('&amp;', '&'));
+    expect(url.pathname).toBe('contact@regalocom.net');
+    expect(url.searchParams.get('body')).toContain('チャンネルURL');
+    expect(url.searchParams.get('body')).not.toContain('ご案内ありがとうございます');
   });
 
   it('distinguishes advertising revenue from the share of net royalties', () => {
-    expect(guide).toContain('YouTubeの広告収益はこれまでどおり');
+    expect(guide).toContain('広告収益はそのまま');
     expect(guide).toContain('利用実績に応じて');
     expect(guide).toContain('BGMの著作権使用料の分け方');
     expect(guide).toMatch(/<dt>チャンネル運営者へ<\/dt><dd[^>]*>80%<\/dd>/);
@@ -35,6 +63,9 @@ describe('company page BGM guide', () => {
     expect(guide).toContain('管理団体の手数料を引いた後の当社受取額が基準です');
     expect(guide).toContain('制作費・利用料・月額費は無料');
     expect(guide).toContain('チャンネルの管理権限やパスワードも不要');
+    expect(guide).toContain('翌年1月末');
+    expect(guide).toContain('3,000円に届かない期は次の期に繰り越します');
+    expect(guide).toContain('解約後の再生分はお支払いの対象外');
   });
 
   it('offers a copyable inquiry without assuming a track choice or a contract', () => {

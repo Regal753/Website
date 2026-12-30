@@ -21,6 +21,9 @@ const Footer: React.FC = () => {
             <Link to="/services/music-publishing/" className="py-2 text-white/70 transition-colors hover:text-white">
               音楽出版・BGM制作
             </Link>
+            <Link to="/bgm/" className="py-2 text-white/70 transition-colors hover:text-white">
+              YouTube向けBGM収益化
+            </Link>
             <Link to="/services/sns-management/" className="py-2 text-white/70 transition-colors hover:text-white">
               YouTube・SNS運用
             </Link>

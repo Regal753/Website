@@ -137,7 +137,8 @@ describe('site audit remediation', () => {
       (match) => match[1],
     );
     const urlCount = [...sitemap.matchAll(/<url>/g)].length;
-    expect(urlCount).toBe(9);
+    expect(urlCount).toBe(10);
+    expect(sitemap).toContain('<loc>https://www.regalocom.net/bgm/</loc>');
     expect(lastModifiedDates).toHaveLength(urlCount);
     for (const date of lastModifiedDates) {
       expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);

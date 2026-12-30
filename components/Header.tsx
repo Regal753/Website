@@ -32,7 +32,7 @@ const Header: React.FC = () => {
   const isActive = (href: string, matchPrefix?: boolean) => {
     if (href === '/') return location.pathname === '/';
     if (matchPrefix) return location.pathname.startsWith(href);
-    return location.pathname === href;
+    return location.pathname.replace(/\/$/, '') === href.replace(/\/$/, '');
   };
 
   return (
@@ -63,11 +63,12 @@ const Header: React.FC = () => {
         </Link>
 
         <div className="hidden lg:flex items-center gap-3 xl:gap-4">
-          <nav className="flex items-center gap-5 xl:gap-7">
+          <nav className="flex items-center gap-4 xl:gap-7">
             {navItems.filter((item) => item.href !== '/').map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
+                aria-current={isActive(item.href, item.matchPrefix) ? 'page' : undefined}
                 onClick={handleNavClick}
                 className={`border-b-2 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                   isActive(item.href, item.matchPrefix)
@@ -109,7 +110,7 @@ const Header: React.FC = () => {
         id="mobile-navigation"
         className={`absolute top-full left-0 right-0 origin-top overflow-hidden transition-[max-height,opacity,transform] duration-300 lg:hidden ${
           isMobileMenuOpen
-            ? 'visible max-h-[520px] translate-y-0 opacity-100'
+            ? 'visible max-h-[calc(100dvh-5rem)] translate-y-0 overflow-y-auto opacity-100'
             : 'invisible max-h-0 -translate-y-2 opacity-0 pointer-events-none'
         }`}
         aria-hidden={!isMobileMenuOpen}
@@ -119,6 +120,7 @@ const Header: React.FC = () => {
             <Link
               key={item.href}
               to={item.href}
+              aria-current={isActive(item.href, item.matchPrefix) ? 'page' : undefined}
               onClick={handleNavClick}
               className={`border-b border-slate-100 p-2.5 text-left text-sm font-semibold transition-colors ${
                 isActive(item.href, item.matchPrefix)

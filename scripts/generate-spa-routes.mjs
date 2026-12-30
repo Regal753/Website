@@ -11,6 +11,7 @@ const siteUrl = 'https://www.regalocom.net';
 // 書き出すページ。タイトル・説明文・共有画像・構造化データは App.tsx の getRouteMeta と
 // getRouteStructuredData から作り、ブラウザで動くときと同じ内容にする（ここで文言を書かない）。
 const routeEntrypoints = [
+  { path: 'bgm/index.html', source: '/bgm/' },
   { path: 'company/index.html', aliases: ['company.html'], source: '/company' },
   { path: 'contact/index.html', aliases: ['contact.html'], source: '/contact' },
   { path: 'services/sns-management/index.html', source: '/services/sns-management/' },
