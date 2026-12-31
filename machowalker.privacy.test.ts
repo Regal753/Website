@@ -19,6 +19,9 @@ describe('MachoWalker app privacy page', () => {
     expect(privacyPage).toContain('contact@regalocom.net');
     expect(privacyPage).toContain('Motion &amp; Fitness');
     expect(privacyPage).toContain('Appleの共有シート');
+    expect(privacyPage).toContain('「号外をシェア」を選んだ場合に限り');
+    expect(privacyPage).toContain('歩数、日付、端末識別子は含みません');
+    expect(privacyPage).not.toContain('完成歩数');
     expect(privacyPage).toContain('本アプリが自動的に送信することはありません');
   });
 });
